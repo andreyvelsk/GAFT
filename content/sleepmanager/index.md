@@ -4,6 +4,9 @@ description: "Android sleep/wake manager that cuts standby battery drain on the 
 date: "2026-09-27 18:22"
 slug: "sleepmanager"
 category: "tool"
+tags:
+  - battery
+  - system utility
 generated: "ai"
 media:
   - type: "video"

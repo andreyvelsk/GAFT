@@ -4,6 +4,11 @@ description: "A modified Dolphin emulator that brings Resident Evil 2 to the AYN
 date: "2026-10-22 06:53"
 slug: "re2ds"
 category: "emulator"
+tags:
+  - resident evil
+  - survival horror
+  - gamecube
+  - map
 generated: "ai"
 media:
   - type: "image"

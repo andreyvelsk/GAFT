@@ -4,6 +4,10 @@ description: "An unofficial native Android client for FusionFall with optional d
 date: "2026-10-26 07:28"
 slug: "openfusion-pocket"
 category: "game"
+tags:
+  - fusionfall
+  - mmo
+  - port
 generated: "ai"
 media:
   - type: "image"

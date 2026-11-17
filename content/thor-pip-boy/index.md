@@ -4,6 +4,10 @@ description: "A live Pip-Boy companion for Fallout 4 on the AYN Thor's second sc
 date: "2026-11-10 06:58"
 slug: "thor-pip-boy"
 category: "companion"
+tags:
+  - fallout
+  - pip boy
+  - hud
 generated: "ai"
 media:
   - type: "video"

@@ -4,6 +4,11 @@ description: "An Android port of Harvest Moon 64: Recompiled, the static recompi
 date: "2026-08-11 20:09"
 slug: "harvest-moon"
 category: "game"
+tags:
+  - harvest moon
+  - farming
+  - simulation
+  - n64
 media:
   - type: "image"
     url: "/content/harvest-moon/preview.webp"

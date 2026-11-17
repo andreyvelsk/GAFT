@@ -4,6 +4,10 @@ description: "A dual-screen comic reader for Android with native controller supp
 date: "2026-11-17 16:57"
 slug: "giraffic"
 category: "app"
+tags:
+  - comics
+  - reader
+  - controller
 generated: "ai"
 media: []
 source: "https://www.reddit.com/r/AynThor/comments/1xxoqq6/giraffic_dual_screen_comic_reader_with_controller/"

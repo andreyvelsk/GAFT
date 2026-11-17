@@ -4,6 +4,10 @@ description: "Play GBA, GBC and GB games on the top screen with a live, customiz
 date: "2026-10-16 07:30"
 slug: "gba-duo"
 category: "companion"
+tags:
+  - gba
+  - gbc
+  - second screen
 generated: "ai"
 media:
   - type: "image"

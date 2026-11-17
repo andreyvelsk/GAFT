@@ -4,6 +4,10 @@ description: "A Zeewolf-style low-poly helicopter game with bullet time, built f
 date: "2026-10-29 06:58"
 slug: "zeewolf-style-helicopter-game"
 category: "game"
+tags:
+  - zeewolf
+  - shooter
+  - retro
 generated: "ai"
 media: []
 source: https://www.reddit.com/r/AynThor/comments/1xi1dit/zeewolfstyle_lowpoly_helicopter_game_using_thors/

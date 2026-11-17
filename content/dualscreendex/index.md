@@ -16,9 +16,7 @@ media:
 tags:
   - pokemon
   - pokedex
-  - ayn-thor
-  - retroarch
-  - dual-screen
+  - map
 project_page: "https://github.com/enrique-paulino/DualScreenDex"
 ---
 

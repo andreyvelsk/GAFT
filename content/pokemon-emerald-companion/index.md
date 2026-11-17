@@ -4,6 +4,11 @@ description: "Companion app for the Thor's bottom screen that reads Pokémon Eme
 date: "2026-09-26 09:53"
 slug: "pokemon-emerald-companion"
 category: "companion"
+tags:
+  - pokemon
+  - gba
+  - hud
+  - map
 media:
   - type: "image"
     url: "/content/pokemon-emerald-companion/preview.webp"

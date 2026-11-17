@@ -4,6 +4,10 @@ description: "Android app that translates and explains foreign-language game scr
 date: "2026-06-15 14:00"
 slug: "thortranslate"
 category: "companion"
+tags:
+  - translation
+  - ai
+  - ocr
 media:
   - type: "image"
     url: "/content/thortranslate/preview.webp"

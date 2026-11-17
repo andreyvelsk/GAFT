@@ -4,6 +4,9 @@ description: "A Nintendo Switch emulator for dual-screen Android handhelds that 
 date: "2026-09-27 18:26"
 slug: "eden-duo"
 category: "emulator"
+tags:
+  - switch
+  - second screen
 generated: "ai"
 media:
   - type: "image"

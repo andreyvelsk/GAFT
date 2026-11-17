@@ -4,6 +4,10 @@ description: "An Android-focused fork of the Eden emulator with a dedicated dual
 date: "2026-08-29 12:59"
 slug: "eden-ds"
 category: "emulator"
+tags:
+  - switch
+  - zelda
+  - second screen
 media:
   - type: "image"
     url: "/content/eden-ds/preview.webp"

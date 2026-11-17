@@ -4,6 +4,10 @@ description: "Playing game using official companion game app - looks perfect on 
 date: "2026-06-15 10:00"
 slug: "fallout-4"
 category: "companion"
+tags:
+  - fallout
+  - pip boy
+  - map
 media:
   - type: "video"
     url: "https://www.youtube.com/watch?v=hJZytgCXtF8&t=205s"

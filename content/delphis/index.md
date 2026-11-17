@@ -4,6 +4,10 @@ description: "A companion app for the Dolphin emulator that auto-maps your contr
 date: "2026-11-06 08:03"
 slug: "delphis"
 category: "companion"
+tags:
+  - dolphin
+  - touch controls
+  - hud
 generated: "ai"
 media:
   - type: "image"

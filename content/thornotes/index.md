@@ -4,6 +4,9 @@ description: "Small bottom-screen notebook app"
 date: "2026-06-19 13:44"
 slug: "thornotes"
 category: "companion"
+tags:
+  - notes
+  - offline
 media:
   - type: "image"
     url: "/content/thornotes/preview.webp"

@@ -4,6 +4,10 @@ description: "Native Android Pokémon Showdown! client for the AYN Thor dual scr
 date: "2026-09-26 10:23"
 slug: "showdown-ds"
 category: "companion"
+tags:
+  - pokemon
+  - competitive
+  - second screen
 media:
   - type: "image"
     url: "/content/showdown-ds/preview.webp"

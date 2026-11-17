@@ -4,6 +4,11 @@ description: "A second-screen for OpenMW on the AYN Thor handheld. The game play
 date: "2026-07-27 09:44"
 slug: "morrowind"
 category: "game"
+tags:
+  - the elder scrolls
+  - morrowind
+  - openmw
+  - rpg
 media:
   - type: "image"
     url: "/content/morrowind/preview.webp"

@@ -4,6 +4,11 @@ description: "A native Android port of the Metroid Prime Hunters recompilation w
 date: "2026-09-05 07:00"
 slug: "metroid-prime-hunters"
 category: "game"
+tags:
+  - metroid
+  - fps
+  - ds
+  - port
 media:
   - type: "video"
     url: "https://www.youtube.com/watch?v=tvqnW6J6KU0"

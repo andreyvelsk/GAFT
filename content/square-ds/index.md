@@ -4,6 +4,10 @@ description: "An unofficial Spotify Premium and YouTube Music client with a Liqu
 date: "2026-10-21 06:47"
 slug: "square-ds"
 category: "app"
+tags:
+  - music
+  - spotify
+  - streaming
 generated: "ai"
 media:
   - type: "image"

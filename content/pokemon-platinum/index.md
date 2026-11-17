@@ -4,6 +4,11 @@ description: "A native port of Pokémon Platinum for the AYN Thor that runs the 
 date: "2026-11-02 06:46"
 slug: "pokemon-platinum"
 category: "game"
+tags:
+  - pokemon
+  - ds
+  - port
+  - second screen
 generated: "ai"
 media:
   - type: "image"

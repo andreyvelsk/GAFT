@@ -4,6 +4,11 @@ description: "A dual-screen companion mod for Stardew Valley that shows your bag
 date: "2026-11-17 16:57"
 slug: "stardual-valley"
 category: "companion"
+tags:
+  - stardew valley
+  - mod
+  - farming
+  - second screen
 generated: "ai"
 media:
   - type: "image"

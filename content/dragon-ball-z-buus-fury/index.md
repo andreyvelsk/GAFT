@@ -4,6 +4,11 @@ description: "A native Android ARM64 port of Dragon Ball Z: Buu's Fury with dual
 date: "2026-11-14 07:16"
 slug: "dragon-ball-z-buus-fury"
 category: "game"
+tags:
+  - dragon ball z
+  - action rpg
+  - gba
+  - port
 generated: "ai"
 media:
   - type: "image"

@@ -4,6 +4,11 @@ description: "Play your own Steam copy of Skyrim Special Edition on the AYN Thor
 date: "2026-11-06 08:04"
 slug: "skyrimse-dualscreen"
 category: "companion"
+tags:
+  - the elder scrolls
+  - skyrim
+  - rpg
+  - second screen
 generated: "ai"
 media:
   - type: "image"

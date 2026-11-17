@@ -4,6 +4,10 @@ description: "A modern ZX Spectrum emulator for Android with full dual-screen su
 date: "2026-09-01 09:35"
 slug: "zedex"
 category: "emulator"
+tags:
+  - zx spectrum
+  - retro
+  - second screen
 media:
   - type: "image"
     url: "/content/zedex/preview.webp"

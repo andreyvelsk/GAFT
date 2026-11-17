@@ -4,6 +4,10 @@ description: "Diablo II: Lord of Destruction 1.13d on the AYN Thor with a live d
 date: "2026-11-05 06:50"
 slug: "thor-d2"
 category: "game"
+tags:
+  - diablo
+  - action rpg
+  - port
 generated: "ai"
 media:
   - type: "video"

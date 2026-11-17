@@ -4,6 +4,11 @@ description: "A port of Zelda3 to Android with a second screen mod for dual scre
 date: "2026-07-10 13:59"
 slug: "zelda-link-to-the-past"
 category: "game"
+tags:
+  - zelda
+  - a link to the past
+  - snes
+  - port
 media:
   - type: "image"
     url: "/content/zelda-link-to-the-past/preview.webp"

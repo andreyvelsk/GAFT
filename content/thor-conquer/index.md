@@ -4,6 +4,11 @@ description: "Native dual-screen port of Command &amp; Conquer Red Alert and Tib
 date: "2026-11-02 06:45"
 slug: "thor-conquer"
 category: "game"
+tags:
+  - command and conquer
+  - rts
+  - strategy
+  - port
 generated: "ai"
 media:
   - type: "video"

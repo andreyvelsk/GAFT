@@ -4,6 +4,10 @@ description: "This project is a fork of the original Dusklight project, specific
 date: "2026-07-27 08:59"
 slug: "dusklught-ds"
 category: "game"
+tags:
+  - zelda
+  - action adventure
+  - port
 media:
   - type: "video"
     url: "https://www.youtube.com/watch?v=JfCHTzwi9Ik"

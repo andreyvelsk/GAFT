@@ -4,6 +4,10 @@ description: "A customizable back-button utility for the AYN Thor Android handhe
 date: "2026-10-31 09:38"
 slug: "thor-back-button-hero"
 category: "tool"
+tags:
+  - customization
+  - buttons
+  - system utility
 generated: "ai"
 media: []
 source: "https://www.reddit.com/r/AynThor/comments/1xjw6mi/thor_back_button_hero_v140_out_now/"

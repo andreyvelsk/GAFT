@@ -4,6 +4,10 @@ description: "A free WinDirStat for the AYN Thor that shows exactly what's filli
 date: "2026-10-11 06:18"
 slug: "thordirstat"
 category: "app"
+tags:
+  - storage
+  - disk usage
+  - system utility
 generated: "ai"
 media:
   - type: "image"

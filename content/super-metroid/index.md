@@ -4,6 +4,11 @@ description: "An Android port of Super Metroid with a second screen mod for dual
 date: "2026-08-02 20:00"
 slug: "super-metroid"
 category: "game"
+tags:
+  - metroid
+  - metroidvania
+  - snes
+  - port
 media:
   - type: "image"
     url: "/content/super-metroid/preview.webp"

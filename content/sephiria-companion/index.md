@@ -4,6 +4,10 @@ description: "A second-screen companion for the PC game Sephiria that shows a li
 date: "2026-10-21 16:42"
 slug: "sephiria-companion"
 category: "companion"
+tags:
+  - sephiria
+  - rpg
+  - hud
 generated: "ai"
 media:
   - type: "image"

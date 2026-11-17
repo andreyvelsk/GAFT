@@ -4,6 +4,11 @@ description: "A native Android port of Command & Conquer: Generals Zero Hour for
 date: "2026-10-15 09:09"
 slug: "thor-rts"
 category: "game"
+tags:
+  - command and conquer
+  - generals
+  - rts
+  - port
 generated: "ai"
 media:
   - type: "image"

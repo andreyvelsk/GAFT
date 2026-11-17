@@ -4,6 +4,10 @@ description: "A fork of PPSSPP that keeps the game on the main screen and puts m
 date: "2026-10-03 06:19"
 slug: "ppsspp-duo"
 category: "emulator"
+tags:
+  - psp
+  - second screen
+  - touch controls
 generated: "ai"
 media:
   - type: "image"

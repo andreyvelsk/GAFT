@@ -4,6 +4,11 @@ description: "Native dual-screen Half-Life port for the AYN Thor with the full H
 date: "2026-11-04 07:35"
 slug: "thor-halflife"
 category: "game"
+tags:
+  - half life
+  - fps
+  - hud
+  - port
 generated: "ai"
 media:
   - type: "video"

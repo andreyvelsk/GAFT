@@ -4,6 +4,10 @@ description: "Play Balatro across both screens of a dual-screen Android handheld
 date: "2026-08-02 18:59"
 slug: "balatro"
 category: "game"
+tags:
+  - balatro
+  - card game
+  - roguelike
 media:
   - type: "image"
     url: "/content/balatro/preview.webp"

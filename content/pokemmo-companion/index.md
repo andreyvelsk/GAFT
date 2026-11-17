@@ -4,6 +4,10 @@ description: "A companion app for PokeMMO that watches the game on the Thor's to
 date: "2026-10-03 06:20"
 slug: "pokemmo-companion"
 category: "companion"
+tags:
+  - pokemon
+  - mmo
+  - alerts
 generated: "ai"
 media:
   - type: "image"

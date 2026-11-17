@@ -4,6 +4,11 @@ description: "A native Android port of Hollow Knight for the AYN Thor with a ful
 date: "2026-08-29 12:54"
 slug: "dualsouls"
 category: "game"
+tags:
+  - hollow knight
+  - metroidvania
+  - platformer
+  - port
 media:
   - type: "image"
     url: "/content/dualsouls/preview.webp"

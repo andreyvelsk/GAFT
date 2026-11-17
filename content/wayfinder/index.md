@@ -4,6 +4,10 @@ description: "Wayfinder moves apps between the AYN Thor's two screens, sends the
 date: "2026-09-29 06:17"
 slug: "wayfinder"
 category: "tool"
+tags:
+  - launcher
+  - customization
+  - window management
 generated: "ai"
 media:
   - type: "image"

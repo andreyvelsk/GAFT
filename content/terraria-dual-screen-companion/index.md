@@ -4,6 +4,11 @@ description: "A live, touch-controlled second-screen companion for Terraria on t
 date: "2026-11-13 13:02"
 slug: "terraria-dual-screen-companion"
 category: "companion"
+tags:
+  - terraria
+  - sandbox
+  - survival
+  - second screen
 generated: "ai"
 media: []
 source: "https://www.reddit.com/r/AynThor/comments/1xujisj/i_turned_terraria_into_a_true_dualscreen_game_on/"

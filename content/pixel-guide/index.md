@@ -4,6 +4,11 @@ description: "A free companion app that shows guides, PDFs, maps, manuals and we
 date: "2026-10-04 08:40"
 slug: "pixel-guide"
 category: "companion"
+tags:
+  - guides
+  - walkthrough
+  - maps
+  - offline
 generated: "ai"
 media:
   - type: "image"

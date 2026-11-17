@@ -4,6 +4,11 @@ description: "Android port of BanjoRecomp, with dual-screen support"
 date: "2026-06-16 13:59"
 slug: "banjo-kazooie"
 category: "game"
+tags:
+  - banjo kazooie
+  - platformer
+  - n64
+  - recomp
 media:
   - type: "image"
     url: "/content/banjo-kazooie/preview.webp"

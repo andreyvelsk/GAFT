@@ -4,6 +4,11 @@ description: "A native Android recompilation of Tomba! 2 with a live second-scre
 date: "2026-09-12 04:05"
 slug: "tomba-2"
 category: "game"
+tags:
+  - tomba
+  - platformer
+  - ps1
+  - recomp
 media:
   - type: "image"
     url: "/content/tomba-2/preview.webp"

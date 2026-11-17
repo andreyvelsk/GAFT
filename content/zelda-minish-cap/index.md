@@ -4,6 +4,11 @@ description: "The handheld's bottom panel becomes a live map, quest status and t
 date: "2026-08-01 13:59"
 slug: "zelda-minish-cap"
 category: "game"
+tags:
+  - zelda
+  - minish cap
+  - gba
+  - port
 media:
   - type: "image"
     url: "/content/zelda-minish-cap/preview.webp"

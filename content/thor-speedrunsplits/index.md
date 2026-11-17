@@ -10,8 +10,7 @@ media:
   
 tags:
   - speedrunning
-  - games
-  - companion
+  - timer
 project_page: "https://github.com/JonJon2005/Thor-SpeedrunSplits"
 ---
 

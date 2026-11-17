@@ -4,6 +4,11 @@ description: "Minecraft Second Screen app and mod for Minecraft!"
 date: "2026-08-11 20:11"
 slug: "minecraft"
 category: "companion"
+tags:
+  - minecraft
+  - sandbox
+  - survival
+  - map
 media:
   - type: "image"
     url: "/content/minecraft/preview.webp"

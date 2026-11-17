@@ -12,9 +12,9 @@ media:
   - type: "image"
     url: "/content/chronoduo/forest.webp"
 tags:
-  - chrono-trigger
-  - dual-screen
-  - companion
+  - chrono trigger
+  - jrpg
+  - second screen
 source: "https://github.com/kalenjohnson/chrono-duo"
 project_page: "https://github.com/kalenjohnson/chrono-duo"
 ---

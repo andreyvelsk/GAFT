@@ -4,6 +4,11 @@ description: "Native port of Crash Team Racing with a second screen companion di
 date: "2026-08-31 13:46"
 slug: "ctr"
 category: "game"
+tags:
+  - crash bandicoot
+  - racing
+  - ps1
+  - port
 media:
   - type: "video"
     url: "https://www.youtube.com/watch?v=z-IvchKvkf4"

@@ -4,6 +4,11 @@ description: "A dual-screen build of the Bloodborne Android port that runs the g
 date: "2026-11-01 06:54"
 slug: "bloodborne-thor-companion"
 category: "game"
+tags:
+  - bloodborne
+  - souls like
+  - action rpg
+  - port
 generated: "ai"
 media: []
 source: "https://www.reddit.com/r/AynThor/comments/1xkrajs/best_halloween_gaming_bloodborne_running/"

@@ -4,6 +4,11 @@ description: "An experimental Android port of LoreanXavier's native PC version o
 date: "2026-10-11 06:20"
 slug: "pt-for-android"
 category: "game"
+tags:
+  - pt
+  - silent hill
+  - horror
+  - port
 generated: "ai"
 media:
   - type: "image"

@@ -4,6 +4,11 @@ description: "Native lower-screen companion for Stardew Valley on the AYN Thor: 
 date: "2026-08-29 21:35"
 slug: "stardew"
 category: "game"
+tags:
+  - stardew valley
+  - farming
+  - simulation
+  - map
 media:
   - type: "image"
     url: "/content/stardew-valley/preview.webp"
