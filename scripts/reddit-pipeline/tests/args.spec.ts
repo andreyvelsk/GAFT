@@ -38,6 +38,8 @@ function makeConfig(overrides: Partial<AppConfig['reddit']> = {}): AppConfig {
       maxPosts: 0,
       dryRun: false,
       prefilter: true,
+      tagsMax: 5,
+      tagsAllowNew: true,
       mode: 'review',
       ...overrides,
     },
@@ -244,6 +246,8 @@ describe('applyArgs', () => {
       maxPosts: 5,
       dryRun: true,
       prefilter: true,
+      tagsMax: 5,
+      tagsAllowNew: true,
       mode: 'review',
     });
     expect(result.backends).toEqual({

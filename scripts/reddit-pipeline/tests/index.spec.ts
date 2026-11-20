@@ -35,6 +35,8 @@ function makeConfig(overrides: Partial<AppConfig['reddit']> = {}): AppConfig {
       maxPosts: 0,
       dryRun: false,
       prefilter: true,
+      tagsMax: 5,
+      tagsAllowNew: true,
       mode: 'review',
       ...overrides,
     },

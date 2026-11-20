@@ -60,6 +60,12 @@ export interface RedditConfig {
 
   /** Pipeline execution mode. */
   mode: PipelineMode;
+
+  /** Maximum number of tags a page may carry (defaults to 5). */
+  tagsMax: number;
+
+  /** Whether the agents may propose new tags beyond the vocabulary. */
+  tagsAllowNew: boolean;
 }
 
 /** Pull request settings consumed by the CI workflow. */

@@ -3,6 +3,7 @@ import type { LanguageModel } from 'ai';
 import { mediaFileName, selectImages } from '../../../content/media';
 import {
   CATEGORY_PROMPT_GUIDE,
+  TAG_PROMPT_GUIDE,
   dropNonFactualSections,
   normalizeReleaseLinks,
   normalizeSectionBody,
@@ -84,6 +85,10 @@ export const CREATE_SYSTEM_PROMPT = [
   '  compress a rich project into a couple of lines.',
   '- "category": exactly one of the following project categories:',
   CATEGORY_PROMPT_GUIDE,
+  '- "tags": 2 to 5 tags for the page. Prefer known tags from the vocabulary',
+  '  below; you MAY propose new tags (lowercase, single spaces) when no',
+  '  existing tag fits. Never use a category name as a tag.',
+  TAG_PROMPT_GUIDE,
   '- "slug": a kebab-case slug derived from the project name (not the post title).',
   '- "project_url": the canonical link to the project (repository, store page',
   '  or official site) taken from the post or README. Omit it when there is no',
@@ -448,6 +453,7 @@ export function buildCreatePageInput(
       slug,
       category: draft.category,
       media,
+      ...(draft.tags !== undefined ? { tags: draft.tags } : {}),
     },
     sections: {
       sourceUrl: entry.permalink,
@@ -476,6 +482,9 @@ export function sanitizeCreateDraft(draft: CreateDraft): CreateDraft {
       body: stripMarkdownEscapes(section.body),
     })),
     media: draft.media.map((url) => stripMarkdownEscapes(url)),
+    ...(draft.tags !== undefined
+      ? { tags: draft.tags.map((tag) => stripMarkdownEscapes(tag)) }
+      : {}),
   };
 }
 

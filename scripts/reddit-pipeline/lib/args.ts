@@ -317,6 +317,8 @@ export function applyArgs(config: AppConfig, args: CliArgs): AppConfig {
       maxPosts: args.maxPosts ?? config.reddit.maxPosts,
       dryRun: args.dryRun ?? config.reddit.dryRun,
       prefilter: args.prefilter ?? config.reddit.prefilter,
+      tagsMax: config.reddit.tagsMax,
+      tagsAllowNew: config.reddit.tagsAllowNew,
       mode: args.mode ?? config.reddit.mode,
     },
   };

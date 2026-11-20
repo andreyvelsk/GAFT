@@ -80,6 +80,8 @@ function makeConfig(overrides: Partial<AppConfig['reddit']> = {}): AppConfig {
       maxPosts: 0,
       dryRun: false,
       prefilter: true,
+      tagsMax: 5,
+      tagsAllowNew: true,
       // The default is `review`; the existing tests exercise the full cycle.
       mode: 'full',
       ...overrides,

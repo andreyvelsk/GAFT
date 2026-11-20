@@ -9,6 +9,7 @@ const KEY_ORDER = [
   'date',
   'slug',
   'category',
+  'tags',
   'generated',
   'media',
 ] as const;
@@ -79,6 +80,10 @@ function serializeArray(items: unknown[], indent: string): string[] {
       for (const [key, value] of entries.slice(1)) {
         lines.push(`${indent}  ${key}: ${serializeScalar(value)}`);
       }
+    } else if (typeof item === 'string') {
+      // Plain string scalars (e.g. tags) are written unquoted to match the
+      // hand-written content convention.
+      lines.push(`${indent}- ${item}`);
     } else {
       lines.push(`${indent}- ${serializeScalar(item)}`);
     }
