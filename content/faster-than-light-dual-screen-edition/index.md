@@ -8,7 +8,6 @@ tags:
   - roguelike
   - strategy
   - port
-  - second screen
 category: "game"
 generated: "ai"
 media:

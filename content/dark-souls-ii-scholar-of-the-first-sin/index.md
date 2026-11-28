@@ -8,7 +8,6 @@ tags:
   - souls like
   - action rpg
   - port
-  - second screen
 category: "game"
 generated: "ai"
 media: []

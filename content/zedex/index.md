@@ -7,7 +7,6 @@ category: "emulator"
 tags:
   - zx spectrum
   - retro
-  - second screen
 media:
   - type: "image"
     url: "/content/zedex/preview.webp"

@@ -70,7 +70,7 @@ describe('tag vocabulary', () => {
   it('reports membership through isKnownTag', () => {
     expect(isKnownTag('zelda')).toBe(true);
     expect(isKnownTag('the elder scrolls')).toBe(true);
-    expect(isKnownTag('second screen')).toBe(true);
+    expect(isKnownTag('second screen')).toBe(false);
     expect(isKnownTag('unknown-tag')).toBe(false);
     expect(isKnownTag('')).toBe(false);
   });

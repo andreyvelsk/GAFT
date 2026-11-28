@@ -7,7 +7,6 @@ category: "companion"
 tags:
   - gba
   - gbc
-  - second screen
 generated: "ai"
 media:
   - type: "image"

@@ -8,7 +8,6 @@ tags:
   - pokemon
   - gen 1
   - map
-  - second screen
 media:
   - type: "image"
     url: "/content/kanto-gear/preview.webp"

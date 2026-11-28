@@ -8,7 +8,6 @@ tags:
   - stardew valley
   - mod
   - farming
-  - second screen
 generated: "ai"
 media:
   - type: "image"

@@ -7,7 +7,6 @@ category: "companion"
 tags:
   - pokemon
   - competitive
-  - second screen
 media:
   - type: "image"
     url: "/content/showdown-ds/preview.webp"

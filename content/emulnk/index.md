@@ -7,7 +7,6 @@ category: "emulator"
 tags:
   - dashboard
   - customization
-  - second screen
 media:
   - type: "video"
     url: "https://www.youtube.com/watch?v=u7MSK2YUFw8"

@@ -8,7 +8,6 @@ tags:
   - project zomboid
   - survival
   - map
-  - second screen
 generated: "ai"
 media:
   - type: "image"

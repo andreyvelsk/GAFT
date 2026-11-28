@@ -7,7 +7,6 @@ tags:
   - zelda
   - n64
   - randomizer
-  - second screen
 category: "game"
 generated: "ai"
 media:

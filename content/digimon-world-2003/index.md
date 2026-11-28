@@ -8,7 +8,6 @@ tags:
   - digimon
   - jrpg
   - ps2
-  - second screen
 generated: "ai"
 media:
   - type: "image"

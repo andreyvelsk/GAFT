@@ -8,7 +8,6 @@ tags:
   - gba
   - strategy
   - recomp
-  - second screen
 category: "game"
 generated: "ai"
 media: []

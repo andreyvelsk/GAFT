@@ -8,7 +8,6 @@ tags:
   - ps1
   - map
   - retro
-  - second screen
 category: "emulator"
 generated: "ai"
 media:

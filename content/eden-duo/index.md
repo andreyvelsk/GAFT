@@ -6,7 +6,6 @@ slug: "eden-duo"
 category: "emulator"
 tags:
   - switch
-  - second screen
 generated: "ai"
 media:
   - type: "image"

@@ -19,7 +19,6 @@ project_page: "https://github.com/CHINW3/ThorSport"
 tags:
   - sports
   - scores
-  - second screen
 ---
 
 ## Description

@@ -8,7 +8,6 @@ tags:
   - pokemon
   - ds
   - port
-  - second screen
 generated: "ai"
 media:
   - type: "image"

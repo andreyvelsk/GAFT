@@ -6,7 +6,6 @@ slug: "thor-reader"
 tags:
   - reader
   - comics
-  - second screen
 category: "app"
 generated: "ai"
 media: []

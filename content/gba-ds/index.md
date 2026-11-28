@@ -14,7 +14,6 @@ media:
     url: "https://raw.githubusercontent.com/kyannon/gba-ds/main/docs/mario-kart-race.png"
 tags:
   - gba
-  - second screen
 source: "https://github.com/kyannon/gba-ds"
 project_page: "https://github.com/kyannon/gba-ds"
 ---

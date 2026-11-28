@@ -6,7 +6,6 @@ slug: "ppsspp-duo"
 category: "emulator"
 tags:
   - psp
-  - second screen
   - touch controls
 generated: "ai"
 media:

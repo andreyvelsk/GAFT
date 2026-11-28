@@ -6,7 +6,6 @@ slug: "thor-command-panel"
 tags:
   - customization
   - dashboard
-  - second screen
   - system utility
 category: "tool"
 generated: "ai"

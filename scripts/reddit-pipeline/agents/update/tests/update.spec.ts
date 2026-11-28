@@ -266,7 +266,6 @@ describe('UPDATE_SYSTEM_PROMPT', () => {
 
   it('injects the tag vocabulary and the new-tag rule', () => {
     expect(UPDATE_SYSTEM_PROMPT).toContain('"zelda"');
-    expect(UPDATE_SYSTEM_PROMPT).toContain('"second screen"');
     expect(UPDATE_SYSTEM_PROMPT).toContain('MAY propose new tags');
     expect(UPDATE_SYSTEM_PROMPT).toContain('Never use a category name as a tag');
   });
@@ -333,10 +332,10 @@ describe('updatePatchSchema', () => {
 
   it('accepts known tags and normalizes them', () => {
     const patch = updatePatchSchema.parse({
-      tags: ['  Zelda ', 'Second   Screen'],
+      tags: ['  Zelda ', 'Pip  Boy'],
       reason: 'r',
     });
-    expect(patch.tags).toEqual(['zelda', 'second screen']);
+    expect(patch.tags).toEqual(['zelda', 'pip boy']);
   });
 
   it('accepts new (unknown) tags so the vocabulary can grow', () => {
@@ -554,13 +553,13 @@ describe('applyPatch', () => {
   it('replaces the tags when the patch provides new ones', () => {
     const applied = applyPatch(
       makeRichPage(),
-      { tags: ['zelda', 'second screen'], reason: 'retag' },
+      { tags: ['zelda', 'pip boy'], reason: 'retag' },
       makeEntry(),
       makeContext(),
       new Date('2026-09-26T10:16:00Z'),
     );
 
-    expect(applied.page.frontmatter.tags).toEqual(['zelda', 'second screen']);
+    expect(applied.page.frontmatter.tags).toEqual(['zelda', 'pip boy']);
     expect(applied.changed).toContain('tags');
   });
 

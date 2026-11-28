@@ -68,7 +68,6 @@ media:
 tags:
   - zelda
   - map
-  - second screen
 ---
 
 ## Setup guide

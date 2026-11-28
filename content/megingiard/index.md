@@ -8,7 +8,6 @@ tags:
   - customization
   - macros
   - touch controls
-  - second screen
 generated: "ai"
 media:
   - type: "video"

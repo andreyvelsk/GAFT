@@ -7,7 +7,6 @@ category: "companion"
 tags:
   - civilization
   - strategy
-  - second screen
 media:
   - type: "image"
     url: "/content/civilization-6/preview.webp"

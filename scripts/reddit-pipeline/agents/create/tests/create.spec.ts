@@ -215,7 +215,6 @@ describe('CREATE_SYSTEM_PROMPT', () => {
 
   it('injects the tag vocabulary and the new-tag rule', () => {
     expect(CREATE_SYSTEM_PROMPT).toContain('"zelda"');
-    expect(CREATE_SYSTEM_PROMPT).toContain('"second screen"');
     expect(CREATE_SYSTEM_PROMPT).toContain('MAY propose new tags');
     expect(CREATE_SYSTEM_PROMPT).toContain('Never use a category name as a tag');
   });
@@ -416,9 +415,9 @@ describe('createDraftSchema', () => {
 
   it('accepts known tags and normalizes them', () => {
     const draft = createDraftSchema.parse(
-      makeDraft({ tags: ['  Zelda ', 'Second   Screen'] }),
+      makeDraft({ tags: ['  Zelda ', 'Pip  Boy'] }),
     );
-    expect(draft.tags).toEqual(['zelda', 'second screen']);
+    expect(draft.tags).toEqual(['zelda', 'pip boy']);
   });
 
   it('accepts new (unknown) tags so the vocabulary can grow', () => {
@@ -494,7 +493,7 @@ describe('buildCreatePageInput', () => {
 
   it('carries the draft tags into the frontmatter', () => {
     const page = buildCreatePageInput({
-      draft: makeDraft({ tags: ['pokemon', 'map', 'second screen'] }),
+      draft: makeDraft({ tags: ['pokemon', 'map', 'pip boy'] }),
       entry: makeEntry(),
       context: makeContext(),
       mediaUrls: [],
@@ -502,7 +501,7 @@ describe('buildCreatePageInput', () => {
       now: new Date('2026-09-26T10:16:00Z'),
     });
 
-    expect(page.frontmatter.tags).toEqual(['pokemon', 'map', 'second screen']);
+    expect(page.frontmatter.tags).toEqual(['pokemon', 'map', 'pip boy']);
   });
 
   it('omits the tags key when the draft has no tags', () => {

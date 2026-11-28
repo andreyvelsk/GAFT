@@ -167,7 +167,6 @@ export const TAG_VOCABULARY: Record<string, TagGroup> = {
   mod: 'project-type',
   launcher: 'project-type',
   // features
-  'second screen': 'feature',
   'pip boy': 'feature',
   map: 'feature',
   maps: 'feature',

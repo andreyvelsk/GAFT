@@ -14,7 +14,6 @@ media:
 tags:
   - chrono trigger
   - jrpg
-  - second screen
 source: "https://github.com/kalenjohnson/chrono-duo"
 project_page: "https://github.com/kalenjohnson/chrono-duo"
 ---

@@ -6,7 +6,6 @@ slug: "flycast-dual-screen"
 tags:
   - dreamcast
   - retro
-  - second screen
 category: "emulator"
 generated: "ai"
 media:

@@ -7,7 +7,6 @@ category: "companion"
 tags:
   - walkthor
   - guides
-  - second screen
 generated: "ai"
 media:
   - type: "image"

@@ -6,7 +6,6 @@ slug: "dualscreen-launcher"
 category: "tool"
 tags:
   - launcher
-  - second screen
   - mod
 media:
   - type: "video"

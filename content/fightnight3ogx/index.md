@@ -7,7 +7,6 @@ tags:
   - fight night
   - fighting
   - recomp
-  - second screen
 category: "game"
 generated: "ai"
 media:

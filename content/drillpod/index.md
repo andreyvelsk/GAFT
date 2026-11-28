@@ -8,7 +8,6 @@ tags:
   - simulation
   - launcher
   - touch controls
-  - second screen
 category: "game"
 generated: "ai"
 media:

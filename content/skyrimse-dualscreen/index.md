@@ -8,7 +8,6 @@ tags:
   - the elder scrolls
   - skyrim
   - rpg
-  - second screen
 generated: "ai"
 media:
   - type: "image"

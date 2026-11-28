@@ -7,7 +7,6 @@ category: "emulator"
 tags:
   - switch
   - zelda
-  - second screen
 media:
   - type: "image"
     url: "/content/eden-ds/preview.webp"

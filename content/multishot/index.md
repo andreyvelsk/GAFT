@@ -7,7 +7,6 @@ category: "tool"
 project_page: "https://github.com/mkaflowski/MultiShot/releases/latest"
 tags:
   - screenshot
-  - second screen
 ---
 
 ## Description

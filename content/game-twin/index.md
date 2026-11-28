@@ -8,7 +8,6 @@ tags:
   - guides
   - walkthrough
   - offline
-  - second screen
 generated: "ai"
 media: []
 source: "https://www.reddit.com/r/AynThor/comments/1xvh9on/ive_spent_a_year_building_game_twin_an_app_for/"

@@ -8,7 +8,6 @@ tags:
   - terraria
   - sandbox
   - survival
-  - second screen
 generated: "ai"
 media:
   - type: "image"

@@ -8,7 +8,6 @@ tags:
   - ff8
   - jrpg
   - recomp
-  - second screen
 category: "game"
 generated: "ai"
 media:

@@ -12,7 +12,6 @@ tags:
   - itch io
   - pc
   - gamepad
-  - second screen
 ---
 
 Gameplay is a free, open-source fork of [GameNative](https://github.com/utkarshdalal/GameNative). On the AYN Thor, the lower display shows the selected game's card while you browse. During a Windows game, you can open a touchpad on the lower screen to move the pointer on the upper one.

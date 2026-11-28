@@ -6,7 +6,6 @@ slug: "wiids"
 category: "game"
 tags:
   - wii
-  - second screen
   - motion controls
 generated: "ai"
 media:
