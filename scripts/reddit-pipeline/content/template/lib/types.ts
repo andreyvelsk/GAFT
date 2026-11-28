@@ -5,6 +5,7 @@ import {
   PAGE_CATEGORIES,
   PROJECT_CATEGORIES,
 } from '../../../../../lib/categories';
+import { normalizeTag } from '../../../../../lib/tags';
 import { MEDIA_LIMITS } from '../../../shared/lib/constants';
 
 export {
@@ -20,6 +21,15 @@ export {
   type ProjectCategory,
   type SystemCategory,
 } from '../../../../../lib/categories';
+export {
+  ALL_TAGS,
+  TAG_GROUPS,
+  TAG_PROMPT_GUIDE,
+  TAG_VOCABULARY,
+  isKnownTag,
+  normalizeTag,
+  type TagGroup,
+} from '../../../../../lib/tags';
 
 /** A single media entry of a page. */
 export const mediaItemSchema = z.object({
@@ -117,6 +127,15 @@ export const pageFrontmatterSchema = z
       .array(mediaItemSchema)
       .nullish()
       .transform((value) => value ?? []),
+    /**
+     * Tags of the page. Not an `z.enum` on purpose: unknown-but-valid tags
+     * pass validation and are folded into `TAG_VOCABULARY` over time (the
+     * `tags.spec.ts` test fails until they are added there).
+     */
+    tags: z
+      .array(z.string().min(1).max(40).transform(normalizeTag))
+      .max(5)
+      .optional(),
   })
   .superRefine((value, ctx) => {
     const images = value.media.filter((item) => item.type === 'image').length;

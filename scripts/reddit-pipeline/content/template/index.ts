@@ -10,6 +10,7 @@ export {
   withoutMediaFiles,
 } from './lib/helpers';
 export {
+  ALL_TAGS,
   CATEGORY_DEFINITIONS,
   CATEGORY_LABELS,
   CATEGORY_PROMPT_GUIDE,
@@ -18,11 +19,16 @@ export {
   PROJECT_CATEGORIES,
   REQUIRED_SECTION_HEADINGS,
   SYSTEM_CATEGORIES,
+  TAG_GROUPS,
+  TAG_PROMPT_GUIDE,
+  TAG_VOCABULARY,
+  isKnownTag,
   isPageCategory,
   isProjectCategory,
   isSystemCategory,
   mediaItemSchema,
   missingRequiredSections,
+  normalizeTag,
   pageCategorySchema,
   pageFrontmatterSchema,
   pageSectionSchema,
@@ -36,4 +42,5 @@ export {
   type PageSections,
   type ProjectCategory,
   type SystemCategory,
+  type TagGroup,
 } from './lib/types';

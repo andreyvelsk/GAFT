@@ -4,6 +4,9 @@ description: "WiiDS brings Wii games to the AYN Thor and puts the handheld's bot
 date: "2026-10-23 06:59"
 slug: "wiids"
 category: "game"
+tags:
+  - wii
+  - motion controls
 generated: "ai"
 media:
   - type: "image"

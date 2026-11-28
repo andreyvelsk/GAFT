@@ -4,6 +4,11 @@ description: "A free, open-source live second-screen companion showing your map,
 date: "2026-10-23 06:48"
 slug: "ffxii-thor-companion"
 category: "companion"
+tags:
+  - final fantasy
+  - ff12
+  - jrpg
+  - hud
 generated: "ai"
 media: []
 source: "https://www.reddit.com/r/AynThor/comments/1xcfl3f/i_made_a_live_secondscreen_companion_for_final/"

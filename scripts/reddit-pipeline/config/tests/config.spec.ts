@@ -16,6 +16,8 @@ describe('loadConfig', () => {
     expect(config.reddit.batchSize).toBe(10);
     expect(config.reddit.maxPosts).toBe(0);
     expect(config.reddit.dryRun).toBe(false);
+    expect(config.reddit.tagsMax).toBe(5);
+    expect(config.reddit.tagsAllowNew).toBe(true);
     expect(config.reddit.mode).toBe('review');
     expect(config.models.filter).toBe(DEFAULT_MODELS.filter);
     expect(config.models.match).toBe(DEFAULT_MODELS.match);
@@ -49,6 +51,8 @@ describe('loadConfig', () => {
       REDDIT_BATCH_SIZE: '5',
       REDDIT_MAX_POSTS: '2',
       REDDIT_DRY_RUN: 'true',
+      REDDIT_TAGS_MAX: '3',
+      REDDIT_TAGS_ALLOW_NEW: 'false',
       REDDIT_FILTER_MODEL: 'custom/filter-model',
       PR_LABELS: 'automation, reddit , ',
     });
@@ -59,6 +63,8 @@ describe('loadConfig', () => {
     expect(config.reddit.batchSize).toBe(5);
     expect(config.reddit.maxPosts).toBe(2);
     expect(config.reddit.dryRun).toBe(true);
+    expect(config.reddit.tagsMax).toBe(3);
+    expect(config.reddit.tagsAllowNew).toBe(false);
     expect(config.models.filter).toBe('custom/filter-model');
     expect(config.pr.labels).toEqual(['automation', 'reddit']);
   });
@@ -87,6 +93,11 @@ describe('loadConfig', () => {
 
   it('throws a zod error for an invalid number', () => {
     expect(() => loadConfig({ REDDIT_LOOKBACK_HOURS: 'abc' })).toThrow();
+  });
+
+  it('throws a zod error for an invalid tags max', () => {
+    expect(() => loadConfig({ REDDIT_TAGS_MAX: '0' })).toThrow();
+    expect(() => loadConfig({ REDDIT_TAGS_MAX: '11' })).toThrow();
   });
 
   it('throws a zod error for an invalid boolean', () => {

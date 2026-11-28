@@ -4,6 +4,10 @@ description: "A dual-screen port of Diablo III for the AYN Thor with a touch con
 date: "2026-11-08 06:31"
 slug: "thor-edition-for-d3"
 category: "game"
+tags:
+  - diablo
+  - action rpg
+  - port
 generated: "ai"
 media:
   - type: "video"

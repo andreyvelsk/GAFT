@@ -4,6 +4,11 @@ description: "Hollow Knight: Silksong with an interactive map, inventory, crests
 date: "2026-08-29 12:56"
 slug: "silksong"
 category: "game"
+tags:
+  - hollow knight
+  - silksong
+  - metroidvania
+  - platformer
 media:
   - type: "image"
     url: "/content/silksong/preview.webp"

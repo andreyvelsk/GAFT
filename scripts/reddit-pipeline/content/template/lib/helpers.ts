@@ -236,6 +236,7 @@ function toFrontmatterData(
     media: frontmatter.media,
     source: frontmatter.source ?? sections.sourceUrl,
     project_page: frontmatter.project_page ?? sections.projectUrl,
+    ...(frontmatter.tags !== undefined ? { tags: frontmatter.tags } : {}),
   };
   if (extra !== undefined) {
     for (const [key, value] of Object.entries(extra)) {

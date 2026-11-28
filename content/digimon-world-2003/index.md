@@ -4,6 +4,10 @@ description: "An Android DS companion for Digimon World 2003 (PAL) + Flawe's Mod
 date: "2026-09-05 12:40"
 slug: "digimon-world-2003"
 category: "game"
+tags:
+  - digimon
+  - jrpg
+  - ps2
 generated: "ai"
 media:
   - type: "image"

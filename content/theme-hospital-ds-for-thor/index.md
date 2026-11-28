@@ -4,6 +4,10 @@ description: "A dual-screen port of Theme Hospital for the AYN Thor with touch c
 date: "2026-11-17 16:57"
 slug: "theme-hospital-ds-for-thor"
 category: "game"
+tags:
+  - theme hospital
+  - simulation
+  - port
 generated: "ai"
 media:
   - type: "image"

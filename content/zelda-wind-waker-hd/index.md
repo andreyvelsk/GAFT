@@ -4,6 +4,11 @@ description: "A native Android port of The Wind Waker HD (Wii U) that runs the g
 date: "2026-10-15 06:04"
 slug: "zelda-wind-waker-hd"
 category: "game"
+tags:
+  - zelda
+  - wind waker
+  - wii u
+  - port
 generated: "ai"
 media:
   - type: "video"

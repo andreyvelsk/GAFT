@@ -3,6 +3,10 @@ title: "SoH Dual Screen Rando"
 description: "A Ship of Harkinian build for the AYN Thor that runs Ocarina of Time on the top screen with a randomizer tracker on the bottom screen."
 date: "2026-11-18 13:50"
 slug: "soh-dual-screen-rando"
+tags:
+  - zelda
+  - n64
+  - randomizer
 category: "game"
 generated: "ai"
 media:

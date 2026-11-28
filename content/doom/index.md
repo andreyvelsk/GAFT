@@ -4,6 +4,11 @@ description: "Implementation of UZDoom android port for dual-screen devices"
 date: "2026-06-16 12:44"
 slug: "doom"
 category: "game"
+tags:
+  - doom
+  - fps
+  - boomer shooter
+  - port
 media:
   - type: "video"
     url: "https://www.youtube.com/watch?v=FAGRYqWGUQw"

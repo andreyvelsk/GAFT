@@ -66,8 +66,8 @@ media:
   - type: "video"
     url: "https://www.youtube.com/watch?v=VIDEO_ID"
 tags:
-  - tag1
-  - tag2
+  - zelda
+  - map
 ---
 
 ## Setup guide

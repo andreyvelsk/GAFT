@@ -9,8 +9,8 @@ media:
   - type: "image"
     url: "https://github.com/user-attachments/assets/9dda553b-d0d0-40d0-80a0-05c2506df88f"
 tags:
-  - itch.io
-  - pc-games
+  - itch io
+  - pc
   - gamepad
 ---
 

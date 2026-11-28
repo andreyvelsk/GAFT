@@ -4,6 +4,11 @@ description: "Play Heroes of Might and Magic III on the AYN Thor with the advent
 date: "2026-11-09 07:15"
 slug: "heroes-of-might-and-magic-iii"
 category: "game"
+tags:
+  - heroes of might and magic
+  - strategy
+  - rts
+  - port
 generated: "ai"
 media:
   - type: "video"

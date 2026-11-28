@@ -3,6 +3,10 @@ title: "FightNight3OGX"
 description: "A dual-screen recompilation of the original Xbox Fight Night Round 3 for ARM64 Android, built around the AYN Thor's second display."
 date: "2026-11-24 17:35"
 slug: "fightnight3ogx"
+tags:
+  - fight night
+  - fighting
+  - recomp
 category: "game"
 generated: "ai"
 media:

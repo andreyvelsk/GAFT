@@ -4,6 +4,9 @@ description: "Setup for playing Civilization 6 with an offline companion app"
 date: "2026-06-15 14:31"
 slug: "civilization-6"
 category: "companion"
+tags:
+  - civilization
+  - strategy
 media:
   - type: "image"
     url: "/content/civilization-6/preview.webp"

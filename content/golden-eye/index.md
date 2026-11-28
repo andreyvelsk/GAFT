@@ -4,6 +4,11 @@ description: "A native PC port of GoldenEye 007 (Xbox 360 / XBLA)"
 date: "2026-08-11 20:13"
 slug: "golden-eye-007"
 category: "game"
+tags:
+  - goldeneye 007
+  - fps
+  - n64
+  - port
 media:
   - type: "image"
     url: "/content/golden-eye-007/preview.webp"

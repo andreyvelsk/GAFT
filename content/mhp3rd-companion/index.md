@@ -4,6 +4,10 @@ description: "An offline companion app for Monster Hunter Portable 3rd that puts
 date: "2026-10-09 06:17"
 slug: "mhp3rd-companion"
 category: "companion"
+tags:
+  - monster hunter
+  - psp
+  - offline
 generated: "ai"
 media:
   - type: "image"

@@ -4,6 +4,10 @@ description: "A live HUD companion that shows your GTA IV and V stats on the AYN
 date: "2026-10-12 06:31"
 slug: "grand-theft-companion"
 category: "companion"
+tags:
+  - gta
+  - hud
+  - map
 generated: "ai"
 media:
   - type: "image"

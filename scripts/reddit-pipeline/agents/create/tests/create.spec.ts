@@ -213,6 +213,12 @@ describe('CREATE_SYSTEM_PROMPT', () => {
     expect(CREATE_SYSTEM_PROMPT).toContain('latest release');
   });
 
+  it('injects the tag vocabulary and the new-tag rule', () => {
+    expect(CREATE_SYSTEM_PROMPT).toContain('"zelda"');
+    expect(CREATE_SYSTEM_PROMPT).toContain('MAY propose new tags');
+    expect(CREATE_SYSTEM_PROMPT).toContain('Never use a category name as a tag');
+  });
+
   it('requires a short description and the controlled category vocabulary', () => {
     expect(CREATE_SYSTEM_PROMPT).toContain('ONE short sentence');
     expect(CREATE_SYSTEM_PROMPT).toContain('"companion"');
@@ -406,6 +412,31 @@ describe('createDraftSchema', () => {
       }),
     ).toThrow();
   });
+
+  it('accepts known tags and normalizes them', () => {
+    const draft = createDraftSchema.parse(
+      makeDraft({ tags: ['  Zelda ', 'Pip  Boy'] }),
+    );
+    expect(draft.tags).toEqual(['zelda', 'pip boy']);
+  });
+
+  it('accepts new (unknown) tags so the vocabulary can grow', () => {
+    const draft = createDraftSchema.parse(
+      makeDraft({ tags: ['brand new tag', 'zelda'] }),
+    );
+    expect(draft.tags).toEqual(['brand new tag', 'zelda']);
+  });
+
+  it('rejects more than five tags', () => {
+    const tags = ['a', 'b', 'c', 'd', 'e', 'f'];
+    expect(() => createDraftSchema.parse({ ...makeDraft(), tags })).toThrow();
+  });
+
+  it('rejects an empty tag', () => {
+    expect(() =>
+      createDraftSchema.parse({ ...makeDraft(), tags: [''] }),
+    ).toThrow();
+  });
 });
 
 describe('buildMediaPlan', () => {
@@ -458,6 +489,32 @@ describe('buildCreatePageInput', () => {
         body: '1. Download the APK from the latest release.',
       },
     ]);
+  });
+
+  it('carries the draft tags into the frontmatter', () => {
+    const page = buildCreatePageInput({
+      draft: makeDraft({ tags: ['pokemon', 'map', 'pip boy'] }),
+      entry: makeEntry(),
+      context: makeContext(),
+      mediaUrls: [],
+      slug: 'pixel-navigator',
+      now: new Date('2026-09-26T10:16:00Z'),
+    });
+
+    expect(page.frontmatter.tags).toEqual(['pokemon', 'map', 'pip boy']);
+  });
+
+  it('omits the tags key when the draft has no tags', () => {
+    const page = buildCreatePageInput({
+      draft: makeDraft(),
+      entry: makeEntry(),
+      context: makeContext(),
+      mediaUrls: [],
+      slug: 'pixel-navigator',
+      now: new Date('2026-09-26T10:16:00Z'),
+    });
+
+    expect(page.frontmatter).not.toHaveProperty('tags');
   });
 
   it('drops non-factual sections such as Status', () => {

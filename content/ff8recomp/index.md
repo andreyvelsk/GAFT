@@ -3,6 +3,11 @@ title: "FF8Recomp"
 description: "FINAL FANTASY VIII (2013 or Remastered) recompiled to native ARM64 Android, built on your device from your own copy."
 date: "2026-11-23 19:08"
 slug: "ff8recomp"
+tags:
+  - final fantasy
+  - ff8
+  - jrpg
+  - recomp
 category: "game"
 generated: "ai"
 media:

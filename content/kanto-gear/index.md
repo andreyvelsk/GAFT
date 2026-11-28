@@ -4,6 +4,10 @@ description: "A Nintendo DS-style second screen for Pokémon Red, Blue and Yello
 date: "2026-08-11 19:59"
 slug: "kanto-gear"
 category: "game"
+tags:
+  - pokemon
+  - gen 1
+  - map
 media:
   - type: "image"
     url: "/content/kanto-gear/preview.webp"

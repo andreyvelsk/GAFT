@@ -3,6 +3,11 @@ title: "DrillPod"
 description: "An unofficial Android launcher for Motherload (XGen Studios, 2004) with gamepad, touch controls and an AYN Thor second-screen dashboard."
 date: "2026-11-18 13:50"
 slug: "drillpod"
+tags:
+  - motherload
+  - simulation
+  - launcher
+  - touch controls
 category: "game"
 generated: "ai"
 media:

@@ -4,6 +4,11 @@ description: "A dual-screen Android adaptation of Ratchet & Clank (2002) built f
 date: "2026-10-19 06:46"
 slug: "rerac-for-android-dual-screen-mod"
 category: "emulator"
+tags:
+  - ratchet and clank
+  - ps2
+  - platformer
+  - mod
 generated: "ai"
 media: []
 source: "https://www.reddit.com/r/AynThor/comments/1x9la7y/ratchet_and_clank_1_dual_screen_mod_rerac_fork/"

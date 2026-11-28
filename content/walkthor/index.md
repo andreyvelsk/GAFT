@@ -4,6 +4,9 @@ description: "A free, open-source companion app that turns the AYN Thor's bottom
 date: "2026-10-27 07:40"
 slug: "walkthor"
 category: "companion"
+tags:
+  - walkthor
+  - guides
 generated: "ai"
 media:
   - type: "image"

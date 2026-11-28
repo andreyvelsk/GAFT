@@ -3,6 +3,7 @@ import { z } from 'zod';
 
 import type { MediaPlanItem } from '../../../content/media';
 import {
+  normalizeTag,
   pageSectionsSchema,
   projectCategorySchema,
   type PageInput,
@@ -46,6 +47,17 @@ export const updatePatchSchema = z.object({
 
   /** New image URLs chosen from the post, when the media changes. */
   media: z.array(z.string()).optional(),
+
+  /**
+   * New tags of the page (2–5), when they change. Prefer known tags from the
+   * vocabulary; new tags are allowed and are folded into `TAG_VOCABULARY`
+   * over time. Never use a category name as a tag.
+   */
+  tags: z
+    .array(z.string().min(1).max(40).transform(normalizeTag))
+    .min(2)
+    .max(5)
+    .optional(),
 
   /** Short English explanation of the update. */
   reason: z.string().min(1),

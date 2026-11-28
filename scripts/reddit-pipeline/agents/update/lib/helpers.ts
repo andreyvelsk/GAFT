@@ -9,6 +9,7 @@ import {
 } from '../../../content/media';
 import {
   CATEGORY_PROMPT_GUIDE,
+  TAG_PROMPT_GUIDE,
   dropNonFactualSections,
   isPageCategory,
   mediaItemSchema,
@@ -84,6 +85,7 @@ const KNOWN_FRONTMATTER_KEYS = new Set([
   'slug',
   'category',
   'media',
+  'tags',
 ]);
 
 /** System prompt describing the page-update task. */
@@ -103,6 +105,10 @@ export const UPDATE_SYSTEM_PROMPT = [
   '  as much detail as the sources support.',
   '- "category": exactly one of the following project categories:',
   CATEGORY_PROMPT_GUIDE,
+  '- "tags": 2 to 5 tags for the page, when they change. Prefer known tags',
+  '  from the vocabulary below; you MAY propose new tags (lowercase, single',
+  '  spaces) when no existing tag fits. Never use a category name as a tag.',
+  TAG_PROMPT_GUIDE,
   '- "media": an array of image URLs from the post. Only used when the page',
   '  has no images yet; existing screenshots are never replaced.',
   '- "project_url": the canonical link to the project (repository, store page',
@@ -169,6 +175,18 @@ function readString(
 function readMedia(data: FrontmatterData): MediaItem[] {
   const parsed = mediaArraySchema.safeParse(data.media);
   return parsed.success ? parsed.data : [];
+}
+
+/** Read the tags of an existing page, ignoring invalid entries. */
+function readTags(data: FrontmatterData): string[] | undefined {
+  const value = data.tags;
+  if (!Array.isArray(value)) {
+    return undefined;
+  }
+  const tags = value
+    .map((tag) => (typeof tag === 'string' ? tag.trim() : ''))
+    .filter((tag) => tag !== '');
+  return tags.length > 0 ? tags : undefined;
 }
 
 /** Collect the frontmatter keys that are not managed by the template. */
@@ -537,6 +555,13 @@ export function applyPatch(
     currentBody.sourceUrl !== '' ? currentBody.sourceUrl : entry.permalink;
   const date = readString(data, 'date', formatPageDate(now));
 
+  const tags = pickChanged(
+    'tags',
+    patch.tags,
+    readTags(data),
+    changed,
+  );
+
   const pageInput: PageInput = {
     frontmatter: {
       title,
@@ -545,6 +570,7 @@ export function applyPatch(
       slug: page.slug,
       category,
       media: mediaItems,
+      ...(tags !== undefined ? { tags } : {}),
     },
     sections: {
       sourceUrl,
@@ -593,6 +619,9 @@ export function sanitizeUpdatePatch(patch: UpdatePatch): UpdatePatch {
       : {}),
     ...(patch.media !== undefined
       ? { media: patch.media.map((url) => stripMarkdownEscapes(url)) }
+      : {}),
+    ...(patch.tags !== undefined
+      ? { tags: patch.tags.map((tag) => stripMarkdownEscapes(tag)) }
       : {}),
   };
 }

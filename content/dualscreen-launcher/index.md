@@ -4,6 +4,9 @@ description: "An Android game launcher that adds dual-screen mods and configs fo
 date: "2026-09-07 15:00"
 slug: "dualscreen-launcher"
 category: "tool"
+tags:
+  - launcher
+  - mod
 media:
   - type: "video"
     url: "https://www.youtube.com/watch?v=sxXRPmRHnT8"

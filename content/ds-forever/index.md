@@ -4,6 +4,10 @@ description: "A two-screen, controller-first companion that brings World of Warc
 date: "2026-10-14 07:45"
 slug: "ds-forever"
 category: "companion"
+tags:
+  - world of warcraft
+  - mmo
+  - hud
 generated: "ai"
 media: []
 source: "https://www.reddit.com/r/AynThor/comments/1xpmb14/wow_forever_dual_screen/"

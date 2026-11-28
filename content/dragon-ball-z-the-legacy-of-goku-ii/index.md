@@ -4,6 +4,11 @@ description: "A native Android port of Dragon Ball Z: The Legacy of Goku II with
 date: "2026-11-17 16:57"
 slug: "dragon-ball-z-the-legacy-of-goku-ii"
 category: "game"
+tags:
+  - dragon ball z
+  - action rpg
+  - gba
+  - port
 generated: "ai"
 media:
   - type: "image"

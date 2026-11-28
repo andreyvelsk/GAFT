@@ -4,6 +4,11 @@ description: "Android map companion for emulated games — maps, player tracking
 date: "2026-09-26 10:16"
 slug: "pixel-navigator"
 category: "companion"
+tags:
+  - pokemon
+  - rom hacks
+  - maps
+  - walkthrough
 media:
   - type: "image"
     url: "/content/pixel-navigator/preview.webp"

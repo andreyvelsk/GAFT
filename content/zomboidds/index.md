@@ -4,6 +4,10 @@ description: "Dual-screen companion app for Project Zomboid (Build 42) via Zomdr
 date: "2026-09-26 09:47"
 slug: "zomboidds"
 category: "companion"
+tags:
+  - project zomboid
+  - survival
+  - map
 generated: "ai"
 media:
   - type: "image"

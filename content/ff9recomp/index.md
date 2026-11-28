@@ -4,6 +4,11 @@ description: "FINAL FANTASY IX (PC) running natively on Android with Memoria and
 date: "2026-11-17 16:56"
 slug: "ff9recomp"
 category: "game"
+tags:
+  - final fantasy
+  - ff9
+  - jrpg
+  - recomp
 generated: "ai"
 media:
   - type: "image"

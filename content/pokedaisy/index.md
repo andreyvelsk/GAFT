@@ -4,6 +4,11 @@ description: "A Game Boy, Game Boy Color, GBA and DS player for Android handheld
 date: "2026-10-07 06:21"
 slug: "pokedaisy"
 category: "emulator"
+tags:
+  - pokemon
+  - gb
+  - gba
+  - ds
 generated: "ai"
 media:
   - type: "image"

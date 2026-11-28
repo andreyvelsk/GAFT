@@ -4,6 +4,11 @@ description: "A live companion deck for Final Fantasy IX on the AYN Thor's secon
 date: "2026-11-13 13:02"
 slug: "thor-ffix"
 category: "companion"
+tags:
+  - final fantasy
+  - ff9
+  - jrpg
+  - hud
 generated: "ai"
 media:
   - type: "image"

@@ -4,6 +4,10 @@ description: "An interactive Pip-Boy style companion that runs on the Thor's low
 date: "2026-11-17 16:56"
 slug: "fnvds"
 category: "companion"
+tags:
+  - fallout
+  - new vegas
+  - pip boy
 generated: "ai"
 media:
   - type: "image"

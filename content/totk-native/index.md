@@ -4,6 +4,11 @@ description: "Native Android port of The Legend of Zelda: Tears of the Kingdom 1
 date: "2026-11-05 06:50"
 slug: "totk-native"
 category: "game"
+tags:
+  - zelda
+  - tears of the kingdom
+  - switch
+  - port
 generated: "ai"
 media:
   - type: "image"

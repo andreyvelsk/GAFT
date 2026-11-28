@@ -4,6 +4,11 @@ description: "An unofficial Android port of Donkey Kong 64: Recompiled with full
 date: "2026-11-06 08:04"
 slug: "donkey-kong-64-recompiled-android-ds"
 category: "game"
+tags:
+  - donkey kong
+  - platformer
+  - n64
+  - recomp
 generated: "ai"
 media:
   - type: "image"

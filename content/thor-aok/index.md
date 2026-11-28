@@ -4,6 +4,11 @@ description: "Native Age of Empires II port for the AYN Thor with the map on the
 date: "2026-11-06 08:04"
 slug: "thor-aok"
 category: "game"
+tags:
+  - age of empires
+  - rts
+  - strategy
+  - port
 generated: "ai"
 media:
   - type: "video"

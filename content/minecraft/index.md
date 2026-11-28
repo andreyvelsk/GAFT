@@ -3,6 +3,11 @@ title: "ShulkDS"
 description: "A dual-screen Minecraft Java client for Android handhelds like the AYN Thor and Retroid Pocket Duo."
 date: "2026-11-23 19:08"
 slug: "minecraft"
+tags:
+  - minecraft
+  - sandbox
+  - survival
+  - map
 category: "game"
 generated: "ai"
 media:

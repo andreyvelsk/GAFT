@@ -4,6 +4,10 @@ description: "A native Android port of Dragon Age: Origins for the AYN Thor's du
 date: "2026-11-03 06:17"
 slug: "dragon-age-origins-recomp-android-duo"
 category: "game"
+tags:
+  - dragon age
+  - rpg
+  - recomp
 generated: "ai"
 media:
   - type: "image"

@@ -4,6 +4,11 @@ description: "A PDA-style companion app that shows live data from GTA San Andrea
 date: "2026-11-04 07:39"
 slug: "sa-companion"
 category: "companion"
+tags:
+  - gta
+  - san andreas
+  - hud
+  - pda
 generated: "ai"
 media:
   - type: "image"

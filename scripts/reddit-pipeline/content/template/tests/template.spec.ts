@@ -405,6 +405,6 @@ describe('renderPage', () => {
     });
 
     expect(output).toContain('tags:');
-    expect(output).toContain('- "a"');
+    expect(output).toContain('- a');
   });
 });

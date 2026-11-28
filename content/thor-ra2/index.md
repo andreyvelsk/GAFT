@@ -4,6 +4,11 @@ description: "Native port of Red Alert 2 / Yuri's Revenge for the AYN Thor with 
 date: "2026-11-06 08:04"
 slug: "thor-ra2"
 category: "game"
+tags:
+  - command and conquer
+  - red alert
+  - rts
+  - port
 generated: "ai"
 media:
   - type: "video"

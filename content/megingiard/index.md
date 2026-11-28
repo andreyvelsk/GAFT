@@ -4,6 +4,10 @@ description: "Allows you to customize the bottom screen with screen mirroring, v
 date: "2026-06-19 14:44"
 slug: "megingiard"
 category: "companion"
+tags:
+  - customization
+  - macros
+  - touch controls
 generated: "ai"
 media:
   - type: "video"

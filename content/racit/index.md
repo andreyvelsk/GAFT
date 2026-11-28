@@ -3,6 +3,11 @@ title: "RACiT (Ratchet & Clank: A Crack in Time)"
 description: "RACiT is a recompilation of Ratchet & Clank: A Crack in Time that brings the PS3 classic to Windows and Android."
 date: "2026-11-25 10:27"
 slug: "racit"
+tags:
+  - ratchet and clank
+  - ps3
+  - action adventure
+  - recomp
 category: "game"
 generated: "ai"
 media: []

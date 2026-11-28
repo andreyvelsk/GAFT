@@ -4,6 +4,10 @@ description: "A free, open-source SMAPI mod that turns the AYN Thor's second scr
 date: "2026-10-06 06:24"
 slug: "cinderbox-ds"
 category: "game"
+tags:
+  - stardew valley
+  - mod
+  - farming
 generated: "ai"
 media:
   - type: "image"

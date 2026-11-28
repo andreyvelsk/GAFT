@@ -264,6 +264,12 @@ describe('UPDATE_SYSTEM_PROMPT', () => {
     expect(UPDATE_SYSTEM_PROMPT).toContain('latest release');
   });
 
+  it('injects the tag vocabulary and the new-tag rule', () => {
+    expect(UPDATE_SYSTEM_PROMPT).toContain('"zelda"');
+    expect(UPDATE_SYSTEM_PROMPT).toContain('MAY propose new tags');
+    expect(UPDATE_SYSTEM_PROMPT).toContain('Never use a category name as a tag');
+  });
+
   it('requires a short description and the controlled category vocabulary', () => {
     expect(UPDATE_SYSTEM_PROMPT).toContain('ONE short sentence');
     expect(UPDATE_SYSTEM_PROMPT).toContain('"companion"');
@@ -321,6 +327,33 @@ describe('updatePatchSchema', () => {
         sections: [{ heading: 'Description', body: 'x' }],
         reason: 'r',
       }),
+    ).toThrow();
+  });
+
+  it('accepts known tags and normalizes them', () => {
+    const patch = updatePatchSchema.parse({
+      tags: ['  Zelda ', 'Pip  Boy'],
+      reason: 'r',
+    });
+    expect(patch.tags).toEqual(['zelda', 'pip boy']);
+  });
+
+  it('accepts new (unknown) tags so the vocabulary can grow', () => {
+    const patch = updatePatchSchema.parse({
+      tags: ['brand new tag', 'zelda'],
+      reason: 'r',
+    });
+    expect(patch.tags).toEqual(['brand new tag', 'zelda']);
+  });
+
+  it('rejects more than five tags', () => {
+    const tags = ['a', 'b', 'c', 'd', 'e', 'f'];
+    expect(() => updatePatchSchema.parse({ tags, reason: 'r' })).toThrow();
+  });
+
+  it('rejects an empty tag', () => {
+    expect(() =>
+      updatePatchSchema.parse({ tags: [''], reason: 'r' }),
     ).toThrow();
   });
 });
@@ -501,9 +534,46 @@ describe('applyPatch', () => {
       new Date('2026-09-26T10:16:00Z'),
     );
 
-    expect(applied.page.extraFrontmatter).toEqual({
-      tags: ['emulator', 'zelda'],
-    });
+    expect(applied.page.extraFrontmatter).toEqual({});
+  });
+
+  it('preserves the existing tags when the patch omits them', () => {
+    const applied = applyPatch(
+      makeRichPage(),
+      { reason: 'no-op' },
+      makeEntry(),
+      makeContext(),
+      new Date('2026-09-26T10:16:00Z'),
+    );
+
+    expect(applied.page.frontmatter.tags).toEqual(['emulator', 'zelda']);
+    expect(applied.changed).not.toContain('tags');
+  });
+
+  it('replaces the tags when the patch provides new ones', () => {
+    const applied = applyPatch(
+      makeRichPage(),
+      { tags: ['zelda', 'pip boy'], reason: 'retag' },
+      makeEntry(),
+      makeContext(),
+      new Date('2026-09-26T10:16:00Z'),
+    );
+
+    expect(applied.page.frontmatter.tags).toEqual(['zelda', 'pip boy']);
+    expect(applied.changed).toContain('tags');
+  });
+
+  it('adds tags to a page that has none', () => {
+    const applied = applyPatch(
+      makePage(),
+      { tags: ['pokemon', 'map'], reason: 'retag' },
+      makeEntry(),
+      makeContext(),
+      new Date('2026-09-26T10:16:00Z'),
+    );
+
+    expect(applied.page.frontmatter.tags).toEqual(['pokemon', 'map']);
+    expect(applied.changed).toContain('tags');
   });
 
   it('uses the patch project URL when there is no repository', () => {

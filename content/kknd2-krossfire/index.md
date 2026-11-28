@@ -4,6 +4,11 @@ description: "Native dual-screen port of Krush Kill 'N Destroy 2: Krossfire for 
 date: "2026-11-09 07:15"
 slug: "kknd2-krossfire"
 category: "game"
+tags:
+  - kknd
+  - rts
+  - strategy
+  - port
 generated: "ai"
 media:
   - type: "video"

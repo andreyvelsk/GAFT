@@ -4,6 +4,10 @@ description: "Play RPG Maker games on Android with gamepad support, touch contro
 date: "2026-10-02 06:21"
 slug: "padport"
 category: "emulator"
+tags:
+  - rpg maker
+  - rpg
+  - touch controls
 generated: "ai"
 media:
   - type: "image"

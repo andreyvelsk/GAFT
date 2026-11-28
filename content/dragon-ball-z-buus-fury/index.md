@@ -4,6 +4,11 @@ description: "A dual-screen Android launcher for the AYN Thor that combines Drag
 date: "2026-11-22 06:39"
 slug: "dragon-ball-z-buus-fury"
 category: "game"
+tags:
+  - dragon ball z
+  - action rpg
+  - gba
+  - port
 generated: "ai"
 media:
   - type: "image"

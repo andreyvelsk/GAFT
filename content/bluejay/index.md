@@ -4,6 +4,10 @@ description: "A dual screen media app for the AYN Thor — YouTube, Twitch and m
 date: "2026-09-05 07:05"
 slug: "bluejay"
 category: "app"
+tags:
+  - streaming
+  - video
+  - music
 media:
   - type: "image"
     url: "/content/bluejay/preview.webp"

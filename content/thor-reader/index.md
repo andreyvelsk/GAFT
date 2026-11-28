@@ -3,6 +3,9 @@ title: "Thor Reader"
 description: "A reading app for the AYN Thor that turns its two screens into an open book for books, comics, and manga."
 date: "2026-11-25 10:26"
 slug: "thor-reader"
+tags:
+  - reader
+  - comics
 category: "app"
 generated: "ai"
 media: []

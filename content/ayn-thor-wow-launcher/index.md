@@ -4,6 +4,10 @@ description: "A launcher that plays Classic, Retail, and Forever versions of Wor
 date: "2026-10-09 06:21"
 slug: "ayn-thor-wow-launcher"
 category: "app"
+tags:
+  - world of warcraft
+  - mmo
+  - launcher
 generated: "ai"
 media: []
 source: "https://www.reddit.com/r/AynThor/comments/1x0wgrn/wow_launcher_all_versions_bottom_screen_support/"

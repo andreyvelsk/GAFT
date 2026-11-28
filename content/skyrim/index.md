@@ -4,6 +4,11 @@ description: "Companion app, inspired by pipboy app"
 date: "2026-06-15 14:40"
 slug: "skyrim"
 category: "companion"
+tags:
+  - the elder scrolls
+  - skyrim
+  - rpg
+  - map
 media:
   - type: "video"
     url: "https://www.youtube.com/watch?v=mN9_XvTjSi4"

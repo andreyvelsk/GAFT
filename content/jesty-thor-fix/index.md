@@ -4,6 +4,10 @@ description: "A free, open-source utility that truly powers off the Thor's botto
 date: "2026-09-28 03:58"
 slug: "jesty-thor-fix"
 category: "tool"
+tags:
+  - battery
+  - system utility
+  - customization
 generated: "ai"
 media: []
 source: "https://www.reddit.com/r/AynThor/comments/1wrsmmo/found_two_weird_ayn_thor_issues_top_only_doesnt/"

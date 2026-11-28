@@ -4,6 +4,11 @@ description: "FINAL FANTASY VII (Steam) recompiled to native ARM64 Android, with
 date: "2026-11-10 06:58"
 slug: "ff7recomp"
 category: "game"
+tags:
+  - final fantasy
+  - ff7
+  - jrpg
+  - recomp
 generated: "ai"
 media:
   - type: "image"

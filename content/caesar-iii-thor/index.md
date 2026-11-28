@@ -4,6 +4,11 @@ description: "Caesar III (1998) on the AYN Thor, using both screens — a fork o
 date: "2026-11-12 06:29"
 slug: "caesar-iii-thor"
 category: "game"
+tags:
+  - caesar iii
+  - city builder
+  - strategy
+  - port
 generated: "ai"
 media:
   - type: "image"

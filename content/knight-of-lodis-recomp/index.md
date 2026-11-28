@@ -3,6 +3,11 @@ title: "Knight of Lodis Recomp"
 description: "A native enhanced port of Tactics Ogre: The Knight of Lodis for Android with widescreen, 3D-feeling battles, HD audio and second-screen support."
 date: "2026-11-18 13:50"
 slug: "knight-of-lodis-recomp"
+tags:
+  - tactics ogre
+  - gba
+  - strategy
+  - recomp
 category: "game"
 generated: "ai"
 media: []

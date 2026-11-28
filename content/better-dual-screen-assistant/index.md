@@ -4,6 +4,10 @@ description: "A drop-in replacement for the stock dual-screen assistants on the 
 date: "2026-11-01 06:53"
 slug: "better-dual-screen-assistant"
 category: "tool"
+tags:
+  - customization
+  - launcher
+  - system utility
 generated: "ai"
 media:
   - type: "image"

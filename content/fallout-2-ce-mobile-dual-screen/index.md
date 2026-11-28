@@ -4,6 +4,11 @@ description: "A touch-first Android port of Fallout 2 that turns the second scre
 date: "2026-10-30 11:32"
 slug: "fallout-2-ce-mobile-dual-screen"
 category: "game"
+tags:
+  - fallout
+  - rpg
+  - pip boy
+  - port
 generated: "ai"
 media:
   - type: "image"
