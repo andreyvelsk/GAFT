@@ -3,6 +3,11 @@ title: "Thor Command Panel"
 description: "A user-installable replacement for the AYN Thor's stock dual-screen assistant, rebuilt around themes and customization."
 date: "2026-11-19 10:24"
 slug: "thor-command-panel"
+tags:
+  - customization
+  - dashboard
+  - second screen
+  - system utility
 category: "tool"
 generated: "ai"
 media: []

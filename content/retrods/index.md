@@ -3,6 +3,12 @@ title: "RetroDS"
 description: "Play SNES and PS1 games on dual-screen Android handhelds with the game's own map or menu on the second screen."
 date: "2026-11-26 06:34"
 slug: "retrods"
+tags:
+  - snes
+  - ps1
+  - map
+  - retro
+  - second screen
 category: "emulator"
 generated: "ai"
 media:

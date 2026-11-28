@@ -3,6 +3,12 @@ title: "Dark Souls II: Scholar of the First Sin"
 description: "An unofficial native Android port of Dark Souls II: Scholar of the First Sin (Xbox 360) with a second-screen HUD for dual-screen handhelds."
 date: "2026-11-23 19:08"
 slug: "dark-souls-ii-scholar-of-the-first-sin"
+tags:
+  - dark souls
+  - souls like
+  - action rpg
+  - port
+  - second screen
 category: "game"
 generated: "ai"
 media: []

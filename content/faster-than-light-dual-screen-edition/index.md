@@ -3,6 +3,12 @@ title: "FTLDS"
 description: "An unofficial dual-screen Android port of FTL: Faster Than Light, optimised for the AYN Thor."
 date: "2026-11-21 10:39"
 slug: "faster-than-light-dual-screen-edition"
+tags:
+  - faster than light
+  - roguelike
+  - strategy
+  - port
+  - second screen
 category: "game"
 generated: "ai"
 media:

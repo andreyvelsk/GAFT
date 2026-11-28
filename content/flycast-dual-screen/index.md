@@ -3,6 +3,10 @@ title: "Flycast Dual Screen"
 description: "A dual-screen Flycast fork that shows the Dreamcast VMU screen on the AYN Thor's bottom display."
 date: "2026-11-28 06:23"
 slug: "flycast-dual-screen"
+tags:
+  - dreamcast
+  - retro
+  - second screen
 category: "emulator"
 generated: "ai"
 media:

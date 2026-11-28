@@ -93,6 +93,12 @@ export const TAG_VOCABULARY: Record<string, TagGroup> = {
   zeewolf: 'series',
   'dragon age': 'series',
   'rpg maker': 'series',
+  'dark souls': 'series',
+  motherload: 'series',
+  'faster than light': 'series',
+  'fight night': 'series',
+  'tactics ogre': 'series',
+  ff8: 'series',
   // specific game titles (sub-groups of a series)
   skyrim: 'series',
   morrowind: 'series',
@@ -110,6 +116,8 @@ export const TAG_VOCABULARY: Record<string, TagGroup> = {
   'a link to the past': 'series',
   openmw: 'series',
   // platforms
+  dreamcast: 'platform',
+  ps3: 'platform',
   n64: 'platform',
   snes: 'platform',
   gba: 'platform',
@@ -152,6 +160,7 @@ export const TAG_VOCABULARY: Record<string, TagGroup> = {
   'action adventure': 'genre',
   shooter: 'genre',
   competitive: 'genre',
+  fighting: 'genre',
   // project type (no category duplicates!)
   port: 'project-type',
   recomp: 'project-type',
@@ -199,6 +208,11 @@ export const TAG_VOCABULARY: Record<string, TagGroup> = {
   ai: 'feature',
   retro: 'feature',
   controller: 'feature',
+  gamepad: 'feature',
+  'itch io': 'feature',
+  sports: 'feature',
+  scores: 'feature',
+  randomizer: 'feature',
 };
 
 /** All currently-known tag values. */
