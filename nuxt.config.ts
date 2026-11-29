@@ -1,11 +1,30 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import { generateRoutes } from './scripts/generate-routes'
 
+const siteUrl = process.env.NUXT_PUBLIC_SITE_URL ?? 'https://andreyvelsk.github.io/GAFT'
+// nuxt-site-config wants a bare origin in `site.url`; the /GAFT path part
+// comes from app.baseURL (which is its default `baseUrl`)
+const siteOrigin = new URL(siteUrl).origin
+
 export default defineNuxtConfig({
   modules: [
     '@nuxt/content',
-    '@nuxtjs/tailwindcss'
+    '@nuxtjs/tailwindcss',
+    '@nuxtjs/sitemap'
   ],
+
+  // Canonical site origin (the /GAFT path comes from app.baseURL)
+  site: {
+    url: siteOrigin
+  },
+
+  sitemap: {
+    // Pagination duplicates the listing content — keep it out of the sitemap
+    exclude: [
+      '/page/**',
+      '/category/**/page/**'
+    ]
+  },
 
   css: ['~/assets/css/main.css'],
 
@@ -51,20 +70,7 @@ export default defineNuxtConfig({
         { rel: 'manifest', href: `${process.env.NUXT_APP_BASE_URL ?? '/'}site.webmanifest` }
       ],
       meta: [
-        { name: 'yandex-verification', content: '' },
         { name: 'theme-color', content: '#11111b' }
-      ],
-      script: [
-        {
-          type: 'application/ld+json',
-          innerHTML: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'CollectionPage',
-            name: 'Games & Apps for AYN Thor',
-            description: 'Curated collection of games and apps that shine on the dual-screen AYN Thor handheld console — from companion app pairings to native dual-screen Android ports.',
-            url: 'https://ayn-thor-games.pages.dev'
-          })
-        }
       ]
     }
   },
@@ -73,6 +79,7 @@ export default defineNuxtConfig({
   // NUXT_PUBLIC_FIREBASE_* are exposed to the client side
   runtimeConfig: {
     public: {
+      siteUrl,
       firebaseApiKey: process.env.NUXT_PUBLIC_FIREBASE_API_KEY ?? '',
       firebaseAuthDomain: process.env.NUXT_PUBLIC_FIREBASE_AUTH_DOMAIN ?? '',
       firebaseProjectId: process.env.NUXT_PUBLIC_FIREBASE_PROJECT_ID ?? '',

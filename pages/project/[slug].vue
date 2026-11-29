@@ -111,18 +111,18 @@
 <script setup lang="ts">
 import type { Article } from '~/composables/useArticles'
 
-const { resolveUrl } = useResolveUrl()
-
 const route = useRoute()
 const rawSlug = route.params.slug
 const slug = (Array.isArray(rawSlug) ? rawSlug[0] : rawSlug) ?? ''
 
 const { getArticle } = useArticles()
-const article = ref<Article | null>(null)
 
-// Load article
-const { data } = await useAsyncData(`article-${slug}`, () => getArticle(slug))
-article.value = data.value
+// Load article — throw 404 for unknown slugs instead of rendering a stub
+const { data: articleData } = await useAsyncData(`article-${slug}`, () => getArticle(slug))
+if (articleData.value === null) {
+  throw createError({ statusCode: 404, statusMessage: 'Page Not Found', fatal: true })
+}
+const article = ref<Article | null>(articleData.value)
 
 // Count unique page views (client-side only, no UI output)
 const { registerView } = useViews(slug)
@@ -149,25 +149,34 @@ function formatDate(dateStr: string): string {
   })
 }
 
-// SEO
+// SEO — canonical, og/twitter and Article JSON-LD
+const { setPageSeo, absoluteUrl } = useSeo()
+
 const articleTitle = article.value?.title ?? 'Article'
 const articleDescription = article.value?.description ?? ''
 const articleDate = article.value?.date ?? ''
 const articleCategory = article.value?.category ?? ''
-const articleMedia = article.value?.media ?? []
-const firstMedia = articleMedia[0]
-const ogImage = firstMedia !== undefined ? resolveUrl(firstMedia.url) : ''
+// preview.webp is the reliable share image — media items are often YouTube URLs
+const ogImage = `/content/${slug}/preview.webp`
+const articleUrl = absoluteUrl(`/project/${slug}`)
 
-useHead({
+setPageSeo({
   title: articleTitle,
-  meta: [
-    { name: 'description', content: articleDescription },
-    { property: 'og:title', content: articleTitle },
-    { property: 'og:description', content: articleDescription },
-    { property: 'og:image', content: ogImage },
-    { property: 'og:type', content: 'article' },
-    { property: 'article:published_time', content: articleDate },
-    { property: 'article:section', content: articleCategory }
-  ]
+  description: articleDescription,
+  path: `/project/${slug}`,
+  type: 'article',
+  image: ogImage,
+  jsonLd: {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: articleTitle,
+    description: articleDescription,
+    datePublished: articleDate,
+    author: { '@type': 'Organization', name: 'Games & Apps for AYN Thor' },
+    image: absoluteUrl(ogImage),
+    articleSection: articleCategory,
+    mainEntityOfPage: articleUrl,
+    url: articleUrl
+  }
 })
 </script>

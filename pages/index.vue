@@ -3,6 +3,8 @@
 </template>
 
 <script setup lang="ts">
+const { setPageSeo, absoluteUrl } = useSeo()
+
 const route = useRoute()
 
 const pageNumber = computed(() => {
@@ -13,20 +15,20 @@ const pageNumber = computed(() => {
 })
 
 // SEO
-useHead({
-  title: 'Games & Apps for AYN Thor — Companion App Pairings & Android Ports',
-  meta: [
-    {
-      name: 'description',
-      content: 'Discover games and apps that make the most of the AYN Thor dual-screen design. Companion app pairings, native Android dual-screen ports, and more.'
-    },
-    { property: 'og:title', content: 'Games & Apps for AYN Thor — Companion App Pairings & Android Ports' },
-    {
-      property: 'og:description',
-      content: 'Discover games and apps that make the most of the AYN Thor dual-screen design. Companion app pairings, native Android dual-screen ports, and more.'
-    },
-    { property: 'og:type', content: 'website' },
-    { property: 'og:site_name', content: 'Games & Apps for AYN Thor' }
-  ]
+const SITE_TITLE = 'Games & Apps for AYN Thor'
+const SITE_DESCRIPTION = 'Discover games and apps that make the most of the AYN Thor dual-screen design. Companion app pairings, native Android dual-screen ports, and more.'
+
+setPageSeo({
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  path: '/',
+  type: 'website',
+  jsonLd: {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: absoluteUrl('/')
+  }
 })
 </script>
