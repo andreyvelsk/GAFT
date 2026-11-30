@@ -166,10 +166,10 @@ jobs:
         id: changes
         if: steps.permission.outputs.allowed == 'true'
         run: |
-          # content/, public/ and the review ledger are committed; the run
-          # report is an artifact and is not pushed.
-          status="$(git status --porcelain content/ public/ plans/reddit-pipeline-review.json plans/reddit-pipeline-review.md)"
-          echo "git status (content/, public/, review ledger):"
+          # content/, public/, lib/tags.ts and the review ledger are committed;
+          # the run report is an artifact and is not pushed.
+          status="$(git status --porcelain content/ public/ lib/tags.ts plans/reddit-pipeline-review.json plans/reddit-pipeline-review.md)"
+          echo "git status (content/, public/, lib/tags.ts, review ledger):"
           echo "${status:-<clean>}"
           if [ -n "$status" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -180,7 +180,7 @@ jobs:
       - name: Commit and push
         if: steps.changes.outputs.changed == 'true'
         run: |
-          git add content/ public/
+          git add content/ public/ lib/tags.ts
           for f in plans/reddit-pipeline-review.json plans/reddit-pipeline-review.md; do
             if [ -f "$f" ]; then git add "$f"; fi
           done

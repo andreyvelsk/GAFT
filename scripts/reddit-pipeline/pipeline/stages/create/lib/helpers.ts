@@ -79,6 +79,9 @@ export async function runCreateStage(
       markdown: result.markdown,
       media: result.media,
       written: false,
+      ...(result.page.frontmatter.tags !== undefined
+        ? { tags: result.page.frontmatter.tags }
+        : {}),
     };
   }
 
@@ -109,5 +112,8 @@ export async function runCreateStage(
     markdown,
     media: result.media,
     written: true,
+    ...(result.page.frontmatter.tags !== undefined
+      ? { tags: result.page.frontmatter.tags }
+      : {}),
   };
 }

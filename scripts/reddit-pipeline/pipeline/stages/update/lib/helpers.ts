@@ -49,6 +49,9 @@ export async function runUpdateStage(
       media: result.media,
       changed: result.changed,
       written: false,
+      ...(result.page.frontmatter.tags !== undefined
+        ? { tags: result.page.frontmatter.tags }
+        : {}),
     };
   }
 
@@ -79,5 +82,8 @@ export async function runUpdateStage(
     media: result.media,
     changed: result.changed,
     written: true,
+    ...(result.page.frontmatter.tags !== undefined
+      ? { tags: result.page.frontmatter.tags }
+      : {}),
   };
 }
