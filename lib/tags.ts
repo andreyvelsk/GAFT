@@ -213,6 +213,10 @@ export const TAG_VOCABULARY: Record<string, TagGroup> = {
   scores: 'feature',
   randomizer: 'feature',
   online: 'feature',
+  // auto-added by the reddit pipeline
+  shortcuts: 'series',
+  xbox: 'platform',
+  'nfl 2k5': 'series',
 };
 
 /** All currently-known tag values. */
