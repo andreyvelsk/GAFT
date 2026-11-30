@@ -212,6 +212,7 @@ export const TAG_VOCABULARY: Record<string, TagGroup> = {
   sports: 'feature',
   scores: 'feature',
   randomizer: 'feature',
+  online: 'feature',
 };
 
 /** All currently-known tag values. */

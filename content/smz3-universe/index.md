@@ -4,7 +4,6 @@ description: "Super Metroid, A Link to the Past and SMZ3 randomizers with a live
 date: "2026-11-29 20:00"
 slug: "smz3-universe"
 category: "game"
-generated: "ai"
 source: "https://github.com/doctor-utsugi/smz3-universe"
 project_page: "https://github.com/doctor-utsugi/smz3-universe"
 media:
