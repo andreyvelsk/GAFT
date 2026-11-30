@@ -13,7 +13,7 @@ media:
   - type: "image"
     url: "/content/dragon-age-origins-recomp-android-duo/preview.webp"
 source: "https://www.reddit.com/r/AynThor/comments/1xm390l/open_alpha_dragon_age_origins_recomp_android_duo/"
-project_page: "https://github.com/96dot/Dragon-Age-Origins-Recomp"
+project_page: "https://github.com/mabencs/Dragon-Age-Origins-Recomp-Android-Duo"
 ---
 
 ## Description
