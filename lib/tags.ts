@@ -214,7 +214,7 @@ export const TAG_VOCABULARY: Record<string, TagGroup> = {
   randomizer: 'feature',
   online: 'feature',
   // auto-added by the reddit pipeline
-  shortcuts: 'series',
+  shortcuts: 'feature',
   xbox: 'platform',
   'nfl 2k5': 'series',
 };
