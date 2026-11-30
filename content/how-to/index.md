@@ -108,6 +108,10 @@ Each project page must use exactly one of the following categories:
 | `emulator` | An emulator of a system that has a feature using the second screen. |
 | `tool` | A utility for flexible configuration or for improving how the system works overall. |
 
+### Tags
+
+The optional `tags` field adds searchable categorization on top of the `category`. The full list of available tags is defined in `lib/tags.ts`
+
 ### Media Items
 
 Each media entry supports two types:
