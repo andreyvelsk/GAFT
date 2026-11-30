@@ -16,7 +16,7 @@ media:
     url: "/content/zomboidds/screenshot-2.webp"
   - type: "image"
     url: "/content/zomboidds/screenshot-3.webp"
-source: "https://www.reddit.com/r/AynThor/comments/1wptab9/zomboidds_dualscreen_mod_for_pz_on_zomdroid/"
+source: "https://www.reddit.com/r/AynThor/comments/1y7ppiw/zomboidds_a_dualscreen_mod_for_android_version/"
 project_page: "https://github.com/Space001000/ZomboidDS"
 ---
 
