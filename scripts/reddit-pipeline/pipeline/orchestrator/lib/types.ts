@@ -3,6 +3,10 @@ import type { Logger, ReportEntry } from '../../../shared/lib/types';
 import type { PricingTable } from '../../../shared/lib/pricing';
 import type { RunReport } from '../../report';
 import type {
+  UpdateTagVocabularyOptions,
+  UpdateTagVocabularyResult,
+} from '../../vocabulary';
+import type {
   CreateStageOptions,
   CreateStageResult,
 } from '../../stages/create';
@@ -56,6 +60,15 @@ export interface OrchestratorDependencies {
     slug: string,
     options: UpdateStageOptions,
   ) => Promise<UpdateStageResult>;
+
+  /**
+   * Injected vocabulary updater (used by tests). Defaults to the real
+   * `updateTagVocabulary` that edits `lib/tags.ts`.
+   */
+  updateTagVocabulary?: (
+    tags: readonly string[],
+    options?: UpdateTagVocabularyOptions,
+  ) => UpdateTagVocabularyResult | Promise<UpdateTagVocabularyResult>;
 }
 
 /** Options accepted by `runPipeline`. */

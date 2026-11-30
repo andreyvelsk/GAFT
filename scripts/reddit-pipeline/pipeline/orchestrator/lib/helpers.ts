@@ -42,6 +42,10 @@ import {
   type ReviewCandidate,
 } from '../../review';
 import {
+  collectUnknownTags,
+  updateTagVocabulary,
+} from '../../vocabulary';
+import {
   runCreateStage,
   type CreateStageOptions,
   type CreateStageResult,
@@ -161,6 +165,9 @@ interface ProcessedOutcome {
 
   /** Error message (present for failed/skipped posts). */
   error?: string;
+
+  /** Normalized tags of the written page (present for created/updated posts). */
+  tags?: string[];
 }
 
 /** Dependencies of {@link processRelevantPosts}. */
@@ -362,6 +369,7 @@ async function processRelevantPosts(
           id: entry.id,
           action: 'created',
           slug: created.slug,
+          ...(created.tags !== undefined ? { tags: created.tags } : {}),
         });
       } else {
         const updated = await updateStage(entry, decision.slug, {
@@ -398,6 +406,7 @@ async function processRelevantPosts(
           id: entry.id,
           action: 'updated',
           slug: updated.slug,
+          ...(updated.tags !== undefined ? { tags: updated.tags } : {}),
         });
       }
     } catch (error) {
@@ -634,6 +643,28 @@ export async function runPipeline(
         tracker.record(agent, reported);
       },
     });
+
+    // Keep `lib/tags.ts` in sync with the content: pages written with new tags
+    // extend the vocabulary in the same run, so the `tags.spec.ts` test stays
+    // green in the pull request. In dry-run mode nothing is written — the
+    // proposed new tags are only logged.
+    if (cfg.reddit.tagsAllowNew) {
+      const tags = outcomes.flatMap((outcome) => outcome.tags ?? []);
+      const unknown = collectUnknownTags(tags);
+      if (unknown.length > 0) {
+        if (dryRun) {
+          logger.info('vocabulary: new tags proposed (dry run, not written)', {
+            tags: unknown,
+          });
+        } else {
+          const update = deps.updateTagVocabulary ?? updateTagVocabulary;
+          const { added } = await update(unknown);
+          if (added.length > 0) {
+            logger.info('vocabulary: extended TAG_VOCABULARY', { added });
+          }
+        }
+      }
+    }
 
     if (approve) {
       // Upsert the fetched posts first so an approved id that was not in the
