@@ -1,12 +1,11 @@
 # Reddit pipeline review
 
-> Pending: 15 · Approved: 3 · Rejected: 0
+> Pending: 14 · Approved: 4 · Rejected: 0
 
-## Pending (15)
+## Pending (14)
 
 - `1y7pt03` — My app, Mimir, has had a huge update! — [source](https://www.reddit.com/r/AynThor/comments/1y7pt03/my_app_mimir_has_had_a_huge_update/)
 - `1y7sjwr` — Catherine: Full Body for Android w/ 60FPS support. — [source](https://www.reddit.com/r/AynThor/comments/1y7sjwr/catherine_full_body_for_android_w_60fps_support/)
-- `1y7wl0n` — Are you ready for some football? NFL 2k5 DS! — [source](https://www.reddit.com/r/AynThor/comments/1y7wl0n/are_you_ready_for_some_football_nfl_2k5_ds/)
 - `1y880ki` — JellyThorn, a Dual-Screen JellyFin Fork — [source](https://www.reddit.com/r/AynThor/comments/1y880ki/jellythorn_a_dualscreen_jellyfin_fork/)
 - `1y8bthj` — R Shop — Internet Archive downloads for Android handhelds — [source](https://www.reddit.com/r/AynThor/comments/1y8bthj/r_shop_internet_archive_downloads_for_android/)
 - `1y8c5v6` — R Shop — Internet Archive downloads for Android handhelds/ games downloader — [source](https://www.reddit.com/r/AynThor/comments/1y8c5v6/r_shop_internet_archive_downloads_for_android/)
@@ -23,13 +22,14 @@
 To approve, comment on this pull request:
 
 ```
-/approved 1y7pt03 1y7sjwr 1y7wl0n 1y880ki 1y8bthj 1y8c5v6 1y8ek0d 1y8etck 1y8jf5v 1y8m38q 1y8r21b 1y8slun 1y8sm9n 1y8t6x7 1y90843
+/approved 1y7pt03 1y7sjwr 1y880ki 1y8bthj 1y8c5v6 1y8ek0d 1y8etck 1y8jf5v 1y8m38q 1y8r21b 1y8slun 1y8sm9n 1y8t6x7 1y90843
 ```
 
-## Approved (3)
+## Approved (4)
 
 - `1y7pbfe` → `walkthor` — WalkThor 2.0: now a full dual-screen frontend for the AYN Thor, with emulator updates, controllers and shortcuts built in (free, open source) — [source](https://www.reddit.com/r/AynThor/comments/1y7pbfe/walkthor_20_now_a_full_dualscreen_frontend_for/)
 - `1y7ppiw` → `zomboidds` — ZomboidDS: a dual-screen mod for Android, version 1.7.0 - Skills, item details, search and more on the bottom screen — [source](https://www.reddit.com/r/AynThor/comments/1y7ppiw/zomboidds_a_dualscreen_mod_for_android_version/)
+- `1y7wl0n` → `retrods` — Are you ready for some football? NFL 2k5 DS! — [source](https://www.reddit.com/r/AynThor/comments/1y7wl0n/are_you_ready_for_some_football_nfl_2k5_ds/)
 - `1y8jo0i` → `nova-hd-reborn` — N.O.V.A HD BACK FROM THE GRAVE — [source](https://www.reddit.com/r/AynThor/comments/1y8jo0i/nova_hd_back_from_the_grave/)
 
 ## Rejected (0)
