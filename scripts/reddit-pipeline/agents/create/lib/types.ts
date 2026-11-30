@@ -86,6 +86,12 @@ export interface CreateContext {
    * and a dual-screen fork) were present. Omitted when nothing was resolved.
    */
   candidates?: GitHubRepo[];
+
+  /**
+   * Whether the repository was chosen deterministically (`none`) or by the
+   * LLM arbiter (`llm`) when the top-2 candidates were not clearly separated.
+   */
+  arbitration?: 'none' | 'llm';
 }
 
 export type { MediaPlanItem };
@@ -133,6 +139,25 @@ export interface CreateOptions {
 
   /** GitHub request options (token, fetch, retries). */
   repoOptions?: RepoOptions;
+
+  /**
+   * Model id of the repo-selection LLM arbiter. Defaults to
+   * `resolveModel('match')`.
+   */
+  repoModel?: string;
+
+  /**
+   * Whether to run the repo-selection LLM arbiter for ambiguous candidates
+   * (default `true`). Disabling saves tokens at the cost of deterministic
+   * selection in disputed cases.
+   */
+  arbitration?: boolean;
+
+  /**
+   * Gap threshold for the top-2 score difference at which the arbiter runs.
+   * Defaults to {@link DEFAULT_ARBITRATION_GAP}.
+   */
+  arbitrationGap?: number;
 
   /** Pre-gathered research context; when provided the network is not used. */
   context?: CreateContext;

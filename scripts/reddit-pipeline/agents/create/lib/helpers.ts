@@ -12,20 +12,12 @@ import {
   type PageInput,
   type PageSection,
 } from '../../../content/template';
-import {
-  getRepo,
-  normalizeName,
-  parseRepoRef,
-  type GitHubRepo,
-  type RepoOptions,
-} from '../../../github/repo';
+import { normalizeName } from '../../../github/repo';
 import {
   formatPageDate,
   githubUrlFromEntry,
-  githubUrlsFromEntry,
   humanizeRepoName,
   kebabCase,
-  repoSearchQueries,
   resolveProjectUrl,
   stripMarkdownEscapes,
 } from '../../../shared/lib/helpers';
@@ -39,8 +31,7 @@ import {
   type ContentCandidate,
 } from '../../../tools/content-search';
 import { getLatestRelease } from '../../../tools/github-release';
-import { readRepositoryReadme } from '../../../tools/github-readme';
-import { searchRepository } from '../../../tools/github-search';
+import { selectRepository } from '../../../tools/github-resolve';
 import {
   createDraftSchema,
   type BuildCreatePageInputArgs,
@@ -193,140 +184,65 @@ export function buildCreatePrompt(
   ].join('\n');
 }
 
-/** Keywords that mark a repository as targeted at the dual-screen device. */
-const DUAL_SCREEN_RE =
-  /(second screen|dual[\s-]?screen|two screens|top screen|bottom screen|ayn thor|\bthor\b)/i;
-
-/** Resolve every repository linked from a post (best effort, never throws). */
-async function resolveCandidateRepos(
-  entry: ReportEntry,
-  repoOptions: RepoOptions,
-): Promise<GitHubRepo[]> {
-  const repos: GitHubRepo[] = [];
-  for (const url of githubUrlsFromEntry(entry)) {
-    const ref = parseRepoRef(url);
-    if (ref === null) {
-      continue;
-    }
-    try {
-      repos.push(await getRepo(ref.owner, ref.repo, repoOptions));
-    } catch {
-      // A broken or private link must not abort the whole research.
-    }
-  }
-  if (repos.length === 0) {
-    // No link in the post (or the body was removed): fall back to a name
-    // search. The full Reddit title never matches a repository name, so short
-    // queries derived from it are tried from the most to the least specific.
-    const queries = [
-      githubUrlFromEntry(entry),
-      ...repoSearchQueries(entry.title),
-      entry.title,
-    ].filter((query) => query !== '');
-    for (const query of queries) {
-      const repo = await searchRepository(query, repoOptions);
-      if (repo !== null) {
-        repos.push(repo);
-        break;
-      }
-    }
-  }
-  return repos;
-}
-
-/** Read a README without letting a transient error abort the research. */
-async function readReadmeSafe(
-  repo: GitHubRepo,
-  repoOptions: RepoOptions,
-): Promise<string | null> {
-  try {
-    return await readRepositoryReadme(repo.owner, repo.repo, repoOptions);
-  } catch {
-    return null;
-  }
-}
-
-/** Score a repository as the AYN Thor target from its description + README. */
-function dualScreenScore(repo: GitHubRepo, readme: string | null): number {
-  let score = 0;
-  if (DUAL_SCREEN_RE.test(repo.description)) {
-    score += 2;
-  }
-  if (readme !== null && DUAL_SCREEN_RE.test(readme)) {
-    score += 3;
-  }
-  if (readme !== null && /\bfork\b/i.test(readme)) {
-    score += 1;
-  }
-  return score;
-}
-
 /**
- * Pick the repository that targets the AYN Thor when a post links several
- * (e.g. an upstream project and a dual-screen fork). Its description and README
- * are scored for dual-screen/Thor keywords; ties keep the original order, so
- * the link from the post body wins. The README read while scoring is returned
- * so it is not fetched twice.
- */
-async function pickPreferredRepo(
-  repos: readonly GitHubRepo[],
-  repoOptions: RepoOptions,
-): Promise<{ repo: GitHubRepo; readme: string | null } | null> {
-  let best: { repo: GitHubRepo; readme: string | null; score: number } | null =
-    null;
-  for (const repo of repos) {
-    const readme = await readReadmeSafe(repo, repoOptions);
-    const score = dualScreenScore(repo, readme);
-    if (best === null || score > best.score) {
-      best = { repo, readme, score };
-    }
-  }
-  return best === null ? null : { repo: best.repo, readme: best.readme };
-}
-
-/**
- * Gather the research context for a post. Every GitHub link of the post is
- * resolved, the repository that targets the AYN Thor is selected from the
- * candidates, and its README and latest release are read. Any missing piece is
- * represented as `null`.
+ * Gather the research context for a post. The repository that is the subject of
+ * the post is resolved from its GitHub links (path, link label, surrounding text
+ * and dual-screen signals; an LLM arbiter breaks ties), then its README and
+ * latest release are read. Any missing piece is represented as `null`.
  */
 export async function gatherCreateContext(
   entry: ReportEntry,
   options: CreateOptions = {},
 ): Promise<CreateContext> {
-  const repoOptions = options.repoOptions ?? {};
   const query = githubUrlFromEntry(entry) || entry.title;
   const log = options.logger ?? createLogger();
   try {
     log.debug('create: researching repositories', { id: entry.id, query });
-    const repos = await resolveCandidateRepos(entry, repoOptions);
-    if (repos.length === 0) {
+    const resolved = await selectRepository(entry, {
+      ...(options.repoOptions !== undefined
+        ? { repoOptions: options.repoOptions }
+        : {}),
+      ...(options.model !== undefined ? { model: options.model } : {}),
+      ...(options.repoModel !== undefined ? { repoModel: options.repoModel } : {}),
+      ...(options.provider !== undefined ? { provider: options.provider } : {}),
+      ...(options.generate !== undefined ? { generate: options.generate } : {}),
+      ...(options.maxRepairAttempts !== undefined
+        ? { maxRepairAttempts: options.maxRepairAttempts }
+        : {}),
+      ...(options.onUsage !== undefined ? { onUsage: options.onUsage } : {}),
+      ...(options.arbitration !== undefined
+        ? { arbitration: options.arbitration }
+        : {}),
+      ...(options.arbitrationGap !== undefined
+        ? { arbitrationGap: options.arbitrationGap }
+        : {}),
+      ...(options.logger !== undefined ? { logger: options.logger } : {}),
+    });
+    if (resolved.repo === null) {
       log.info('create: no repository found', { id: entry.id, query });
       return { repo: null, readme: null, release: null };
     }
-    const preferred = await pickPreferredRepo(repos, repoOptions);
-    if (preferred === null) {
-      return { repo: null, readme: null, release: null };
-    }
     log.debug('create: fetching latest release', {
-      repo: preferred.repo.fullName,
+      repo: resolved.repo.fullName,
     });
     const release = await getLatestRelease(
-      preferred.repo.owner,
-      preferred.repo.repo,
-      repoOptions,
+      resolved.repo.owner,
+      resolved.repo.repo,
+      options.repoOptions ?? {},
     );
     log.info('create: repository research done', {
       id: entry.id,
-      repo: preferred.repo.fullName,
-      hasReadme: preferred.readme !== null,
+      repo: resolved.repo.fullName,
+      hasReadme: resolved.readme !== null,
       release: release?.tagName ?? null,
+      arbitration: resolved.arbitration,
     });
     return {
-      repo: preferred.repo,
-      readme: preferred.readme,
+      repo: resolved.repo,
+      readme: resolved.readme,
       release,
-      candidates: repos,
+      candidates: resolved.candidates,
+      arbitration: resolved.arbitration,
     };
   } catch (error) {
     log.warn('create: repository research failed', {
