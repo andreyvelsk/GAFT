@@ -56,18 +56,28 @@
 </template>
 
 <script setup lang="ts">
-const { data: doc } = await useAsyncData('how-to', () =>
-  queryContent('how-to').findOne()
+interface HowToDoc {
+  title: string
+  description: string
+  body?: unknown
+}
+
+// findOne() is typed non-nullable, but returns null for a missing document —
+// normalize the type so the 404 check below is valid
+const { data: doc } = await useAsyncData<HowToDoc | null>('how-to', () =>
+  queryContent<HowToDoc>('how-to').findOne()
 )
 
+const { setPageSeo } = useSeo()
+
+if (doc.value === null) {
+  throw createError({ statusCode: 404, statusMessage: 'Page Not Found', fatal: true })
+}
+
 // SEO
-useHead({
-  title: 'How to Add a Project — Games & Apps for AYN Thor',
-  meta: [
-    {
-      name: 'description',
-      content: 'Step-by-step guide on how to contribute a new project to the Games & Apps for AYN Thor collection via GitHub Pull Request.'
-    }
-  ]
+setPageSeo({
+  title: 'How to Add a Project',
+  description: 'Step-by-step guide on how to contribute a new project to the Games & Apps for AYN Thor collection via GitHub Pull Request.',
+  path: '/how-to'
 })
 </script>

@@ -81,4 +81,10 @@ export interface CreateStageResult {
 
   /** Whether the files were actually written. */
   written: boolean;
+
+  /**
+   * Normalized tags of the written page. Present when the page carries tags;
+   * used to keep `lib/tags.ts` in sync with the content.
+   */
+  tags?: string[];
 }

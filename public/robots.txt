@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /GAFT/page/
+Disallow: /GAFT/category/*/page/
+
+Sitemap: https://andreyvelsk.github.io/GAFT/sitemap.xml

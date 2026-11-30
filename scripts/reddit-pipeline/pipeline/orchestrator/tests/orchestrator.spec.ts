@@ -638,6 +638,87 @@ describe('runPipeline', () => {
     expect(failed?.status).toBe('pending');
     expect(failed?.error).toBe('create failed');
   });
+
+  it('extends the tag vocabulary when a created page introduces new tags', async () => {
+    const entries = [makeEntry({ id: 'a' })];
+    const deps = makeDeps(entries, ['a']);
+    deps.createStage = (entry): Promise<CreateStageResult> =>
+      Promise.resolve({
+        slug: entry.id,
+        markdown: 'md',
+        media: [],
+        written: true,
+        tags: ['zelda', 'new game'],
+      });
+    const updateTagVocabulary = vi
+      .fn()
+      .mockResolvedValue({ added: ['new game'] });
+    deps.updateTagVocabulary = updateTagVocabulary;
+
+    await runPipeline({
+      config: makeConfig(),
+      now: NOW,
+      logger: silentLogger(),
+      pricing: emptyPricingTable(),
+      writeReport: false,
+      deps,
+    });
+
+    // `zelda` is already known; only the new tag reaches the updater.
+    expect(updateTagVocabulary).toHaveBeenCalledWith(['new game']);
+  });
+
+  it('does not extend the vocabulary when tagsAllowNew is false', async () => {
+    const entries = [makeEntry({ id: 'a' })];
+    const deps = makeDeps(entries, ['a']);
+    deps.createStage = (entry): Promise<CreateStageResult> =>
+      Promise.resolve({
+        slug: entry.id,
+        markdown: 'md',
+        media: [],
+        written: true,
+        tags: ['new game'],
+      });
+    const updateTagVocabulary = vi.fn();
+    deps.updateTagVocabulary = updateTagVocabulary;
+
+    await runPipeline({
+      config: makeConfig({ tagsAllowNew: false }),
+      now: NOW,
+      logger: silentLogger(),
+      pricing: emptyPricingTable(),
+      writeReport: false,
+      deps,
+    });
+
+    expect(updateTagVocabulary).not.toHaveBeenCalled();
+  });
+
+  it('does not write the vocabulary in dry-run mode', async () => {
+    const entries = [makeEntry({ id: 'a' })];
+    const deps = makeDeps(entries, ['a']);
+    deps.createStage = (entry): Promise<CreateStageResult> =>
+      Promise.resolve({
+        slug: entry.id,
+        markdown: 'md',
+        media: [],
+        written: false,
+        tags: ['new game'],
+      });
+    const updateTagVocabulary = vi.fn();
+    deps.updateTagVocabulary = updateTagVocabulary;
+
+    await runPipeline({
+      config: makeConfig({ dryRun: true }),
+      now: NOW,
+      logger: silentLogger(),
+      pricing: emptyPricingTable(),
+      writeReport: false,
+      deps,
+    });
+
+    expect(updateTagVocabulary).not.toHaveBeenCalled();
+  });
 });
 
 describe.skipIf(!RUN_INTEGRATION)('runPipeline (integration)', () => {
