@@ -20,7 +20,8 @@
         type="text"
         placeholder="Search games and apps..."
         class="w-full pl-10 pr-4 py-3 bg-surface-200 border border-gray-700 rounded-xl text-gray-200 placeholder-gray-500 appearance-none focus:outline-none focus:bg-surface-200 focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition-[border-color,box-shadow] duration-200"
-        @input="emit('update:modelValue', ($event.target as HTMLInputElement).value)"
+        @input="onInput"
+        @blur="open = false"
       >
       <!-- Clear button -->
       <button
@@ -44,10 +45,30 @@
         </svg>
       </button>
     </div>
+
+    <!-- Tag suggestions -->
+    <Transition name="dropdown">
+      <ul
+        v-if="open && suggestions.length > 0"
+        class="absolute z-20 mt-2 w-full max-h-72 overflow-y-auto rounded-xl bg-surface-200 border border-gray-700 shadow-lg shadow-black/40 py-1"
+      >
+        <li
+          v-for="tag in suggestions"
+          :key="tag"
+          class="flex items-center gap-2 px-3 py-2 text-sm text-gray-200 cursor-pointer hover:bg-surface-100 hover:text-white transition-colors"
+          @mousedown.prevent="selectTag(tag)"
+        >
+          <span class="text-gray-500 font-mono text-xs">#</span>
+          <span>{{ tag }}</span>
+        </li>
+      </ul>
+    </Transition>
   </div>
 </template>
 
 <script setup lang="ts">
+import { ALL_TAGS } from '~/lib/tags'
+
 const props = defineProps<{
   modelValue: string
 }>()
@@ -57,6 +78,33 @@ const emit = defineEmits<{
 }>()
 
 const inputEl = ref<HTMLInputElement | null>(null)
+
+// Whether the suggestions dropdown is currently visible
+const open = ref(false)
+
+// Tags from the vocabulary that match the current query (case-insensitive substring)
+const suggestions = computed<string[]>(() => {
+  const query = props.modelValue.trim().toLowerCase()
+  if (!query) return []
+  return ALL_TAGS
+    .filter((tag) => tag.includes(query))
+    .slice(0, 8)
+})
+
+function onInput(event: Event): void {
+  const target = event.target
+  if (target instanceof HTMLInputElement) {
+    emit('update:modelValue', target.value)
+  }
+  open.value = true
+}
+
+// Selecting a tag fills the input with the full tag value, which triggers the
+// existing search logic downstream (no changes to how search works).
+function selectTag(tag: string): void {
+  emit('update:modelValue', tag)
+  open.value = false
+}
 
 // Flag shared across page navigations: was the search input focused
 // right before the current component instance was unmounted?
@@ -78,3 +126,16 @@ onMounted(() => {
   }
 })
 </script>
+
+<style scoped>
+.dropdown-enter-active,
+.dropdown-leave-active {
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.dropdown-enter-from,
+.dropdown-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+</style>
