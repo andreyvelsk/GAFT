@@ -1,26 +1,35 @@
 # Reddit pipeline review
 
-> Pending: 7 · Approved: 0 · Rejected: 0
+> Pending: 3 · Approved: 4 · Rejected: 0
 
-## Pending (7)
+## Pending (3)
 
 - `1y9jx87` — thorsport update: windows app is out, plus football and baseball boards — [source](https://www.reddit.com/r/AynThor/comments/1y9jx87/thorsport_update_windows_app_is_out_plus_football/)
+  - error: [
+  {
+    "code": "custom",
+    "path": [
+      "media"
+    ],
+    "message": "too many images: 5 (max 3)"
+  }
+]
 - `1y9m2k2` — Balatro Royale v1.1.1: open-source Android launcher for your Steam copy of Balatro with an AYN Thor second screen and Steam Cloud saves — [source](https://www.reddit.com/r/AynThor/comments/1y9m2k2/balatro_royale_v111_opensource_android_launcher/)
-- `1y9m5lr` — Command Panel 0.16.0 for the AYN Thor: ClusterTune, notifications and an app dock — [source](https://www.reddit.com/r/AynThor/comments/1y9m5lr/command_panel_0160_for_the_ayn_thor_clustertune/)
-- `1y9php2` — FF7Recomp 2.0, FF8Recomp 0.3.0, FF9Recomp 1.0 are out, with mod profiles, ready-made setups and missable warnings — [source](https://www.reddit.com/r/AynThor/comments/1y9php2/ff7recomp_20_ff8recomp_030_ff9recomp_10_are_out/)
+  - error: post not found
 - `1y9s4ui` — [MEGATHREAD] List of AYN Thor games that use the second screen [W.I.P.] — [source](https://www.reddit.com/r/AynThor/comments/1y9s4ui/megathread_list_of_ayn_thor_games_that_use_the/)
-- `1y9ug8h` — ThorTracker - a dual-screen chiptune tracker for the Thor — [source](https://www.reddit.com/r/AynThor/comments/1y9ug8h/thortracker_a_dualscreen_chiptune_tracker_for_the/)
-- `1y9ui0h` — I built a second-screen companion for FFXIV on the AYN Thor (touch hotbar, live map with POIs, chat) — [source](https://www.reddit.com/r/AynThor/comments/1y9ui0h/i_built_a_secondscreen_companion_for_ffxiv_on_the/)
 
 To approve, comment on this pull request:
 
 ```
-/approved 1y9jx87 1y9m2k2 1y9m5lr 1y9php2 1y9s4ui 1y9ug8h 1y9ui0h
+/approved 1y9jx87 1y9m2k2 1y9s4ui
 ```
 
-## Approved (0)
+## Approved (4)
 
-_None._
+- `1y9m5lr` → `thor-command-panel` — Command Panel 0.16.0 for the AYN Thor: ClusterTune, notifications and an app dock — [source](https://www.reddit.com/r/AynThor/comments/1y9m5lr/command_panel_0160_for_the_ayn_thor_clustertune/)
+- `1y9php2` → `ff7recomp` — FF7Recomp 2.0, FF8Recomp 0.3.0, FF9Recomp 1.0 are out, with mod profiles, ready-made setups and missable warnings — [source](https://www.reddit.com/r/AynThor/comments/1y9php2/ff7recomp_20_ff8recomp_030_ff9recomp_10_are_out/)
+- `1y9ug8h` → `thortracker` — ThorTracker - a dual-screen chiptune tracker for the Thor — [source](https://www.reddit.com/r/AynThor/comments/1y9ug8h/thortracker_a_dualscreen_chiptune_tracker_for_the/)
+- `1y9ui0h` → `thor-xiv-companion` — I built a second-screen companion for FFXIV on the AYN Thor (touch hotbar, live map with POIs, chat) — [source](https://www.reddit.com/r/AynThor/comments/1y9ui0h/i_built_a_secondscreen_companion_for_ffxiv_on_the/)
 
 ## Rejected (0)
 

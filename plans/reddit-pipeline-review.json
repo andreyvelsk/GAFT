@@ -6,7 +6,8 @@
       "permalink": "https://www.reddit.com/r/AynThor/comments/1y9jx87/thorsport_update_windows_app_is_out_plus_football/",
       "createdUtc": 1796072850,
       "firstSeenAt": "2026-12-01T06:14:22.411Z",
-      "status": "pending"
+      "status": "pending",
+      "error": "[\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"media\"\n    ],\n    \"message\": \"too many images: 5 (max 3)\"\n  }\n]"
     },
     {
       "id": "1y9m2k2",
@@ -14,7 +15,8 @@
       "permalink": "https://www.reddit.com/r/AynThor/comments/1y9m2k2/balatro_royale_v111_opensource_android_launcher/",
       "createdUtc": 1796077966,
       "firstSeenAt": "2026-12-01T06:14:22.411Z",
-      "status": "pending"
+      "status": "pending",
+      "error": "post not found"
     },
     {
       "id": "1y9m5lr",
@@ -22,7 +24,9 @@
       "permalink": "https://www.reddit.com/r/AynThor/comments/1y9m5lr/command_panel_0160_for_the_ayn_thor_clustertune/",
       "createdUtc": 1796078180,
       "firstSeenAt": "2026-12-01T06:14:22.411Z",
-      "status": "pending"
+      "status": "approved",
+      "slug": "thor-command-panel",
+      "decidedAt": "2026-12-01T06:24:16.672Z"
     },
     {
       "id": "1y9php2",
@@ -30,7 +34,9 @@
       "permalink": "https://www.reddit.com/r/AynThor/comments/1y9php2/ff7recomp_20_ff8recomp_030_ff9recomp_10_are_out/",
       "createdUtc": 1796086885,
       "firstSeenAt": "2026-12-01T06:14:22.411Z",
-      "status": "pending"
+      "status": "approved",
+      "slug": "ff7recomp",
+      "decidedAt": "2026-12-01T06:24:16.672Z"
     },
     {
       "id": "1y9s4ui",
@@ -46,7 +52,9 @@
       "permalink": "https://www.reddit.com/r/AynThor/comments/1y9ug8h/thortracker_a_dualscreen_chiptune_tracker_for_the/",
       "createdUtc": 1796101328,
       "firstSeenAt": "2026-12-01T06:14:22.411Z",
-      "status": "pending"
+      "status": "approved",
+      "slug": "thortracker",
+      "decidedAt": "2026-12-01T06:24:16.672Z"
     },
     {
       "id": "1y9ui0h",
@@ -54,7 +62,9 @@
       "permalink": "https://www.reddit.com/r/AynThor/comments/1y9ui0h/i_built_a_secondscreen_companion_for_ffxiv_on_the/",
       "createdUtc": 1796101467,
       "firstSeenAt": "2026-12-01T06:14:22.411Z",
-      "status": "pending"
+      "status": "approved",
+      "slug": "thor-xiv-companion",
+      "decidedAt": "2026-12-01T06:24:16.672Z"
     }
   ]
 }

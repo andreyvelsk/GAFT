@@ -17,7 +17,7 @@ media:
     url: "/content/ff7recomp/screenshot-2.webp"
   - type: "image"
     url: "/content/ff7recomp/screenshot-3.webp"
-source: "https://www.reddit.com/r/AynThor/comments/1xwfi0s/ff7recomp_10_final_fantasy_vii_steam_running/"
+source: "https://www.reddit.com/r/AynThor/comments/1y9php2/ff7recomp_20_ff8recomp_030_ff9recomp_10_are_out/"
 project_page: "https://github.com/bhuiyah/ff7-recomp-android"
 ---
 
