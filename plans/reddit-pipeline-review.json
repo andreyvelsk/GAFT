@@ -80,7 +80,9 @@
       "permalink": "https://www.reddit.com/r/AynThor/comments/1ya7hdv/gravity_rush_2_running_on_the_ayn_thor_with/",
       "createdUtc": 1796141796,
       "firstSeenAt": "2026-12-02T08:22:12.606Z",
-      "status": "pending"
+      "status": "approved",
+      "slug": "gravity-rush-2",
+      "decidedAt": "2026-12-02T08:36:45.358Z"
     },
     {
       "id": "1ya8f3r",
@@ -96,7 +98,9 @@
       "permalink": "https://www.reddit.com/r/AynThor/comments/1ya8lxq/earthbound_ds_beta_01_out_now/",
       "createdUtc": 1796144363,
       "firstSeenAt": "2026-12-02T08:22:12.606Z",
-      "status": "pending"
+      "status": "approved",
+      "slug": "earthbound-ds",
+      "decidedAt": "2026-12-02T08:36:45.358Z"
     },
     {
       "id": "1yafwsf",
