@@ -65,6 +65,70 @@
       "status": "approved",
       "slug": "thor-xiv-companion",
       "decidedAt": "2026-12-01T06:24:16.672Z"
+    },
+    {
+      "id": "1ya2aju",
+      "title": "Recompa 0.6.0 is out: tools, GPU drivers, new styles, ratings and no more depending on GitHub",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1ya2aju/recompa_060_is_out_tools_gpu_drivers_new_styles/",
+      "createdUtc": 1796128828,
+      "firstSeenAt": "2026-12-02T08:22:12.606Z",
+      "status": "pending"
+    },
+    {
+      "id": "1ya7hdv",
+      "title": "Gravity Rush 2 running on the AYN Thor with dedicated dual-screen support",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1ya7hdv/gravity_rush_2_running_on_the_ayn_thor_with/",
+      "createdUtc": 1796141796,
+      "firstSeenAt": "2026-12-02T08:22:12.606Z",
+      "status": "pending"
+    },
+    {
+      "id": "1ya8f3r",
+      "title": "Earthbound DS beta 0.1 - Out Now",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1ya8f3r/earthbound_ds_beta_01_out_now/",
+      "createdUtc": 1796143905,
+      "firstSeenAt": "2026-12-02T08:22:12.606Z",
+      "status": "pending"
+    },
+    {
+      "id": "1ya8lxq",
+      "title": "Earthbound DS beta 0.1 - Out Now",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1ya8lxq/earthbound_ds_beta_01_out_now/",
+      "createdUtc": 1796144363,
+      "firstSeenAt": "2026-12-02T08:22:12.606Z",
+      "status": "pending"
+    },
+    {
+      "id": "1yafwsf",
+      "title": "Call of Duty: Black Ops 3 running natively on Android",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1yafwsf/call_of_duty_black_ops_3_running_natively_on/",
+      "createdUtc": 1796160905,
+      "firstSeenAt": "2026-12-02T08:22:12.606Z",
+      "status": "pending"
+    },
+    {
+      "id": "1yajdat",
+      "title": "Update: my low memory killer workaround for the Thor is out on GitHub",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1yajdat/update_my_low_memory_killer_workaround_for_the/",
+      "createdUtc": 1796169622,
+      "firstSeenAt": "2026-12-02T08:22:12.606Z",
+      "status": "pending"
+    },
+    {
+      "id": "1yalwsk",
+      "title": "ThorDex - Any Pokemon Game Second Screen Companion",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1yalwsk/thordex_any_pokemon_game_second_screen_companion/",
+      "createdUtc": 1796176460,
+      "firstSeenAt": "2026-12-02T08:22:12.606Z",
+      "status": "pending"
+    },
+    {
+      "id": "1yan3l3",
+      "title": "Peanuts native 0.1.10 released",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1yan3l3/peanuts_native_0110_released/",
+      "createdUtc": 1796179816,
+      "firstSeenAt": "2026-12-02T08:22:12.606Z",
+      "status": "pending"
     }
   ]
 }
