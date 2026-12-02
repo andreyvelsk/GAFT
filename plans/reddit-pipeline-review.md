@@ -1,29 +1,43 @@
 # Reddit pipeline review
 
-> Pending: 10 · Approved: 1 · Rejected: 0
+> Pending: 9 · Approved: 6 · Rejected: 0
 
-## Pending (10)
+## Pending (9)
 
-- `1y7pbfe` — WalkThor 2.0: now a full dual-screen frontend for the AYN Thor, with emulator updates, controllers and shortcuts built in (free, open source) — [source](https://www.reddit.com/r/AynThor/comments/1y7pbfe/walkthor_20_now_a_full_dualscreen_frontend_for/)
-- `1y7ppiw` — ZomboidDS: a dual-screen mod for Android, version 1.7.0 - Skills, item details, search and more on the bottom screen — [source](https://www.reddit.com/r/AynThor/comments/1y7ppiw/zomboidds_a_dualscreen_mod_for_android_version/)
-- `1y7sjwr` — Catherine: Full Body for Android w/ 60FPS support. — [source](https://www.reddit.com/r/AynThor/comments/1y7sjwr/catherine_full_body_for_android_w_60fps_support/)
-- `1y880ki` — JellyThorn, a Dual-Screen JellyFin Fork — [source](https://www.reddit.com/r/AynThor/comments/1y880ki/jellythorn_a_dualscreen_jellyfin_fork/)
-- `1y8ek0d` — Title: BetterSuspend: a battery saving app that keeps your games suspended — [source](https://www.reddit.com/r/AynThor/comments/1y8ek0d/title_bettersuspend_a_battery_saving_app_that/)
-- `1y8jf5v` — Cradle of Nightmare: Flowers to You – Unofficial Android Native Port (Fear & Hunger Like) — [source](https://www.reddit.com/r/AynThor/comments/1y8jf5v/cradle_of_nightmare_flowers_to_you_unofficial/)
-- `1y8m38q` — I made a randomizer app for the Thor: SMZ3, ALttP and Super Metroid with a live tracker on the bottom screen, daily challenges and online races — [source](https://www.reddit.com/r/AynThor/comments/1y8m38q/i_made_a_randomizer_app_for_the_thor_smz3_alttp/)
-- `1y8r21b` — Tired of copying saves between my Odin3 and Thor, so I built an app that syncs them through Google Drive — [source](https://www.reddit.com/r/AynThor/comments/1y8r21b/tired_of_copying_saves_between_my_odin3_and_thor/)
-- `1y8slun` — Try out the Game Log Tracker DS Launcher...See what you're missing! — [source](https://www.reddit.com/r/AynThor/comments/1y8slun/try_out_the_game_log_tracker_ds_launchersee_what/)
-- `1y8sm9n` — Try out the Game Log Tracker DS Launcher...See what you're missing! — [source](https://www.reddit.com/r/AynThor/comments/1y8sm9n/try_out_the_game_log_tracker_ds_launchersee_what/)
+- `1y9jx87` — thorsport update: windows app is out, plus football and baseball boards — [source](https://www.reddit.com/r/AynThor/comments/1y9jx87/thorsport_update_windows_app_is_out_plus_football/)
+  - error: [
+  {
+    "code": "custom",
+    "path": [
+      "media"
+    ],
+    "message": "too many images: 5 (max 3)"
+  }
+]
+- `1y9m2k2` — Balatro Royale v1.1.1: open-source Android launcher for your Steam copy of Balatro with an AYN Thor second screen and Steam Cloud saves — [source](https://www.reddit.com/r/AynThor/comments/1y9m2k2/balatro_royale_v111_opensource_android_launcher/)
+  - error: post not found
+- `1y9s4ui` — [MEGATHREAD] List of AYN Thor games that use the second screen [W.I.P.] — [source](https://www.reddit.com/r/AynThor/comments/1y9s4ui/megathread_list_of_ayn_thor_games_that_use_the/)
+- `1ya2aju` — Recompa 0.6.0 is out: tools, GPU drivers, new styles, ratings and no more depending on GitHub — [source](https://www.reddit.com/r/AynThor/comments/1ya2aju/recompa_060_is_out_tools_gpu_drivers_new_styles/)
+- `1ya8f3r` — Earthbound DS beta 0.1 - Out Now — [source](https://www.reddit.com/r/AynThor/comments/1ya8f3r/earthbound_ds_beta_01_out_now/)
+- `1yafwsf` — Call of Duty: Black Ops 3 running natively on Android — [source](https://www.reddit.com/r/AynThor/comments/1yafwsf/call_of_duty_black_ops_3_running_natively_on/)
+- `1yajdat` — Update: my low memory killer workaround for the Thor is out on GitHub — [source](https://www.reddit.com/r/AynThor/comments/1yajdat/update_my_low_memory_killer_workaround_for_the/)
+- `1yalwsk` — ThorDex - Any Pokemon Game Second Screen Companion — [source](https://www.reddit.com/r/AynThor/comments/1yalwsk/thordex_any_pokemon_game_second_screen_companion/)
+- `1yan3l3` — Peanuts native 0.1.10 released — [source](https://www.reddit.com/r/AynThor/comments/1yan3l3/peanuts_native_0110_released/)
 
 To approve, comment on this pull request:
 
 ```
-/approved 1y7pbfe 1y7ppiw 1y7sjwr 1y880ki 1y8ek0d 1y8jf5v 1y8m38q 1y8r21b 1y8slun 1y8sm9n
+/approved 1y9jx87 1y9m2k2 1y9s4ui 1ya2aju 1ya8f3r 1yafwsf 1yajdat 1yalwsk 1yan3l3
 ```
 
-## Approved (1)
+## Approved (6)
 
-- `1y7wl0n` → `hakux-ds` — Are you ready for some football? NFL 2k5 DS! — [source](https://www.reddit.com/r/AynThor/comments/1y7wl0n/are_you_ready_for_some_football_nfl_2k5_ds/)
+- `1y9m5lr` → `thor-command-panel` — Command Panel 0.16.0 for the AYN Thor: ClusterTune, notifications and an app dock — [source](https://www.reddit.com/r/AynThor/comments/1y9m5lr/command_panel_0160_for_the_ayn_thor_clustertune/)
+- `1y9php2` → `ff7recomp` — FF7Recomp 2.0, FF8Recomp 0.3.0, FF9Recomp 1.0 are out, with mod profiles, ready-made setups and missable warnings — [source](https://www.reddit.com/r/AynThor/comments/1y9php2/ff7recomp_20_ff8recomp_030_ff9recomp_10_are_out/)
+- `1y9ug8h` → `thortracker` — ThorTracker - a dual-screen chiptune tracker for the Thor — [source](https://www.reddit.com/r/AynThor/comments/1y9ug8h/thortracker_a_dualscreen_chiptune_tracker_for_the/)
+- `1y9ui0h` → `thor-xiv-companion` — I built a second-screen companion for FFXIV on the AYN Thor (touch hotbar, live map with POIs, chat) — [source](https://www.reddit.com/r/AynThor/comments/1y9ui0h/i_built_a_secondscreen_companion_for_ffxiv_on_the/)
+- `1ya7hdv` → `gravity-rush-2` — Gravity Rush 2 running on the AYN Thor with dedicated dual-screen support — [source](https://www.reddit.com/r/AynThor/comments/1ya7hdv/gravity_rush_2_running_on_the_ayn_thor_with/)
+- `1ya8lxq` → `earthbound-ds` — Earthbound DS beta 0.1 - Out Now — [source](https://www.reddit.com/r/AynThor/comments/1ya8lxq/earthbound_ds_beta_01_out_now/)
 
 ## Rejected (0)
 
