@@ -1,137 +1,53 @@
 {
   "posts": [
     {
-      "id": "1y9jx87",
-      "title": "thorsport update: windows app is out, plus football and baseball boards",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1y9jx87/thorsport_update_windows_app_is_out_plus_football/",
-      "createdUtc": 1796072850,
-      "firstSeenAt": "2026-12-01T06:14:22.411Z",
-      "status": "pending",
-      "error": "[\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"media\"\n    ],\n    \"message\": \"too many images: 5 (max 3)\"\n  }\n]"
-    },
-    {
-      "id": "1y9m2k2",
-      "title": "Balatro Royale v1.1.1: open-source Android launcher for your Steam copy of Balatro with an AYN Thor second screen and Steam Cloud saves",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1y9m2k2/balatro_royale_v111_opensource_android_launcher/",
-      "createdUtc": 1796077966,
-      "firstSeenAt": "2026-12-01T06:14:22.411Z",
-      "status": "pending",
-      "error": "post not found"
-    },
-    {
-      "id": "1y9m5lr",
-      "title": "Command Panel 0.16.0 for the AYN Thor: ClusterTune, notifications and an app dock",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1y9m5lr/command_panel_0160_for_the_ayn_thor_clustertune/",
-      "createdUtc": 1796078180,
-      "firstSeenAt": "2026-12-01T06:14:22.411Z",
+      "id": "1yay6m9",
+      "title": "OmoriDS: OMORI running natively on the AYN Thor with a live dual screen menu",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1yay6m9/omorids_omori_running_natively_on_the_ayn_thor/",
+      "createdUtc": 1796217042,
+      "firstSeenAt": "2026-12-03T06:14:27.526Z",
       "status": "approved",
-      "slug": "thor-command-panel",
-      "decidedAt": "2026-12-01T06:24:16.672Z"
+      "slug": "omorids",
+      "decidedAt": "2026-12-03T07:33:33.593Z"
     },
     {
-      "id": "1y9php2",
-      "title": "FF7Recomp 2.0, FF8Recomp 0.3.0, FF9Recomp 1.0 are out, with mod profiles, ready-made setups and missable warnings",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1y9php2/ff7recomp_20_ff8recomp_030_ff9recomp_10_are_out/",
-      "createdUtc": 1796086885,
-      "firstSeenAt": "2026-12-01T06:14:22.411Z",
-      "status": "approved",
-      "slug": "ff7recomp",
-      "decidedAt": "2026-12-01T06:24:16.672Z"
-    },
-    {
-      "id": "1y9s4ui",
-      "title": "[MEGATHREAD] List of AYN Thor games that use the second screen [W.I.P.]",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1y9s4ui/megathread_list_of_ayn_thor_games_that_use_the/",
-      "createdUtc": 1796094410,
-      "firstSeenAt": "2026-12-01T06:14:22.411Z",
+      "id": "1yb27ko",
+      "title": "Code Geass: Lelouch of the Rebellion English Translation Complete",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1yb27ko/code_geass_lelouch_of_the_rebellion_english/",
+      "createdUtc": 1796226906,
+      "firstSeenAt": "2026-12-03T06:14:27.526Z",
       "status": "pending"
     },
     {
-      "id": "1y9ug8h",
-      "title": "ThorTracker - a dual-screen chiptune tracker for the Thor",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1y9ug8h/thortracker_a_dualscreen_chiptune_tracker_for_the/",
-      "createdUtc": 1796101328,
-      "firstSeenAt": "2026-12-01T06:14:22.411Z",
-      "status": "approved",
-      "slug": "thortracker",
-      "decidedAt": "2026-12-01T06:24:16.672Z"
-    },
-    {
-      "id": "1y9ui0h",
-      "title": "I built a second-screen companion for FFXIV on the AYN Thor (touch hotbar, live map with POIs, chat)",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1y9ui0h/i_built_a_secondscreen_companion_for_ffxiv_on_the/",
-      "createdUtc": 1796101467,
-      "firstSeenAt": "2026-12-01T06:14:22.411Z",
-      "status": "approved",
-      "slug": "thor-xiv-companion",
-      "decidedAt": "2026-12-01T06:24:16.672Z"
-    },
-    {
-      "id": "1ya2aju",
-      "title": "Recompa 0.6.0 is out: tools, GPU drivers, new styles, ratings and no more depending on GitHub",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1ya2aju/recompa_060_is_out_tools_gpu_drivers_new_styles/",
-      "createdUtc": 1796128828,
-      "firstSeenAt": "2026-12-02T08:22:12.606Z",
+      "id": "1yb3o4b",
+      "title": "Thor Dock",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1yb3o4b/thor_dock/",
+      "createdUtc": 1796230109,
+      "firstSeenAt": "2026-12-03T06:14:27.526Z",
       "status": "pending"
     },
     {
-      "id": "1ya7hdv",
-      "title": "Gravity Rush 2 running on the AYN Thor with dedicated dual-screen support",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1ya7hdv/gravity_rush_2_running_on_the_ayn_thor_with/",
-      "createdUtc": 1796141796,
-      "firstSeenAt": "2026-12-02T08:22:12.606Z",
-      "status": "approved",
-      "slug": "gravity-rush-2",
-      "decidedAt": "2026-12-02T08:36:45.358Z"
-    },
-    {
-      "id": "1ya8f3r",
-      "title": "Earthbound DS beta 0.1 - Out Now",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1ya8f3r/earthbound_ds_beta_01_out_now/",
-      "createdUtc": 1796143905,
-      "firstSeenAt": "2026-12-02T08:22:12.606Z",
+      "id": "1yb4co9",
+      "title": "<3 Update 3.5 of the ayn thor community repo :D",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1yb4co9/3_update_35_of_the_ayn_thor_community_repo_d/",
+      "createdUtc": 1796231566,
+      "firstSeenAt": "2026-12-03T06:14:27.526Z",
       "status": "pending"
     },
     {
-      "id": "1ya8lxq",
-      "title": "Earthbound DS beta 0.1 - Out Now",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1ya8lxq/earthbound_ds_beta_01_out_now/",
-      "createdUtc": 1796144363,
-      "firstSeenAt": "2026-12-02T08:22:12.606Z",
-      "status": "approved",
-      "slug": "earthbound-ds",
-      "decidedAt": "2026-12-02T08:36:45.358Z"
-    },
-    {
-      "id": "1yafwsf",
-      "title": "Call of Duty: Black Ops 3 running natively on Android",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yafwsf/call_of_duty_black_ops_3_running_natively_on/",
-      "createdUtc": 1796160905,
-      "firstSeenAt": "2026-12-02T08:22:12.606Z",
+      "id": "1yb4z3b",
+      "title": "I made a dual-screen PPSSPP-Duo fork for Yu-Gi-Oh! GX Tag Force 3 on the AYN Thor!",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1yb4z3b/i_made_a_dualscreen_ppssppduo_fork_for_yugioh_gx/",
+      "createdUtc": 1796232919,
+      "firstSeenAt": "2026-12-03T06:14:27.526Z",
       "status": "pending"
     },
     {
-      "id": "1yajdat",
-      "title": "Update: my low memory killer workaround for the Thor is out on GitHub",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yajdat/update_my_low_memory_killer_workaround_for_the/",
-      "createdUtc": 1796169622,
-      "firstSeenAt": "2026-12-02T08:22:12.606Z",
-      "status": "pending"
-    },
-    {
-      "id": "1yalwsk",
-      "title": "ThorDex - Any Pokemon Game Second Screen Companion",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yalwsk/thordex_any_pokemon_game_second_screen_companion/",
-      "createdUtc": 1796176460,
-      "firstSeenAt": "2026-12-02T08:22:12.606Z",
-      "status": "pending"
-    },
-    {
-      "id": "1yan3l3",
-      "title": "Peanuts native 0.1.10 released",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yan3l3/peanuts_native_0110_released/",
-      "createdUtc": 1796179816,
-      "firstSeenAt": "2026-12-02T08:22:12.606Z",
+      "id": "1yb5i7i",
+      "title": "Avalon's public beta is out.  I built a free launcher around the Thor's two screens.",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1yb5i7i/avalons_public_beta_is_out_i_built_a_free/",
+      "createdUtc": 1796234076,
+      "firstSeenAt": "2026-12-03T06:14:27.526Z",
       "status": "pending"
     }
   ]
