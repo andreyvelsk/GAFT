@@ -217,6 +217,8 @@ export const TAG_VOCABULARY: Record<string, TagGroup> = {
   shortcuts: 'feature',
   xbox: 'platform',
   'nfl 2k5': 'series',
+  'dual screen': 'series',
+  steam: 'series',
 };
 
 /** All currently-known tag values. */
