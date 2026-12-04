@@ -6,7 +6,9 @@
       "permalink": "https://www.reddit.com/r/AynThor/comments/1ybrviq/thor_raider_v011_out_now/",
       "createdUtc": 1796297618,
       "firstSeenAt": "2026-12-04T06:11:25.572Z",
-      "status": "pending"
+      "status": "approved",
+      "slug": "thor-raider",
+      "decidedAt": "2026-12-04T06:30:25.669Z"
     },
     {
       "id": "1ybv44k",
@@ -22,7 +24,9 @@
       "permalink": "https://www.reddit.com/r/AynThor/comments/1ybwibu/tagforceduo_v050_builtin_updater_5_languages_and/",
       "createdUtc": 1796310805,
       "firstSeenAt": "2026-12-04T06:11:25.572Z",
-      "status": "pending"
+      "status": "approved",
+      "slug": "ppsspp-duo",
+      "decidedAt": "2026-12-04T06:30:25.669Z"
     },
     {
       "id": "1ybwmmt",
@@ -46,7 +50,9 @@
       "permalink": "https://www.reddit.com/r/AynThor/comments/1yc911o/i_added_super_mario_world_and_dualscreen_clip/",
       "createdUtc": 1796341212,
       "firstSeenAt": "2026-12-04T06:11:25.572Z",
-      "status": "pending"
+      "status": "approved",
+      "slug": "retrods",
+      "decidedAt": "2026-12-04T06:30:25.669Z"
     },
     {
       "id": "1ycc3do",

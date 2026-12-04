@@ -219,6 +219,7 @@ export const TAG_VOCABULARY: Record<string, TagGroup> = {
   'nfl 2k5': 'series',
   'dual screen': 'series',
   steam: 'series',
+  'tomb raider': 'series',
 };
 
 /** All currently-known tag values. */
