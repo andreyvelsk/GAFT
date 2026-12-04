@@ -1,53 +1,83 @@
 {
   "posts": [
     {
-      "id": "1yay6m9",
-      "title": "OmoriDS: OMORI running natively on the AYN Thor with a live dual screen menu",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yay6m9/omorids_omori_running_natively_on_the_ayn_thor/",
-      "createdUtc": 1796217042,
-      "firstSeenAt": "2026-12-03T06:14:27.526Z",
-      "status": "approved",
-      "slug": "omorids",
-      "decidedAt": "2026-12-03T07:33:33.593Z"
-    },
-    {
-      "id": "1yb27ko",
-      "title": "Code Geass: Lelouch of the Rebellion English Translation Complete",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yb27ko/code_geass_lelouch_of_the_rebellion_english/",
-      "createdUtc": 1796226906,
-      "firstSeenAt": "2026-12-03T06:14:27.526Z",
+      "id": "1ybrviq",
+      "title": "Thor Raider v0.1.1 Out Now",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1ybrviq/thor_raider_v011_out_now/",
+      "createdUtc": 1796297618,
+      "firstSeenAt": "2026-12-04T06:11:25.572Z",
       "status": "pending"
     },
     {
-      "id": "1yb3o4b",
-      "title": "Thor Dock",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yb3o4b/thor_dock/",
-      "createdUtc": 1796230109,
-      "firstSeenAt": "2026-12-03T06:14:27.526Z",
+      "id": "1ybv44k",
+      "title": "World Trigger: Borderless Mission English Translation Complete",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1ybv44k/world_trigger_borderless_mission_english/",
+      "createdUtc": 1796307269,
+      "firstSeenAt": "2026-12-04T06:11:25.572Z",
       "status": "pending"
     },
     {
-      "id": "1yb4co9",
-      "title": "<3 Update 3.5 of the ayn thor community repo :D",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yb4co9/3_update_35_of_the_ayn_thor_community_repo_d/",
-      "createdUtc": 1796231566,
-      "firstSeenAt": "2026-12-03T06:14:27.526Z",
+      "id": "1ybwibu",
+      "title": "TagForce-Duo v0.5.0 – Built-in updater, 5 languages and official Discord!",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1ybwibu/tagforceduo_v050_builtin_updater_5_languages_and/",
+      "createdUtc": 1796310805,
+      "firstSeenAt": "2026-12-04T06:11:25.572Z",
       "status": "pending"
     },
     {
-      "id": "1yb4z3b",
-      "title": "I made a dual-screen PPSSPP-Duo fork for Yu-Gi-Oh! GX Tag Force 3 on the AYN Thor!",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yb4z3b/i_made_a_dualscreen_ppssppduo_fork_for_yugioh_gx/",
-      "createdUtc": 1796232919,
-      "firstSeenAt": "2026-12-03T06:14:27.526Z",
+      "id": "1ybwmmt",
+      "title": "Code Geass: Lelouch of the Rebellion R2 - Geass Theatric Boardgame English Translation Complete",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1ybwmmt/code_geass_lelouch_of_the_rebellion_r2_geass/",
+      "createdUtc": 1796311099,
+      "firstSeenAt": "2026-12-04T06:11:25.572Z",
       "status": "pending"
     },
     {
-      "id": "1yb5i7i",
-      "title": "Avalon's public beta is out.  I built a free launcher around the Thor's two screens.",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yb5i7i/avalons_public_beta_is_out_i_built_a_free/",
-      "createdUtc": 1796234076,
-      "firstSeenAt": "2026-12-03T06:14:27.526Z",
+      "id": "1yc5nmi",
+      "title": "What wizardry is this?",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1yc5nmi/what_wizardry_is_this/",
+      "createdUtc": 1796332504,
+      "firstSeenAt": "2026-12-04T06:11:25.572Z",
+      "status": "pending"
+    },
+    {
+      "id": "1yc911o",
+      "title": "I added Super Mario World and dual-screen clip recording to RetroDS (SNES & PS1 on dual-screen handhelds)",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1yc911o/i_added_super_mario_world_and_dualscreen_clip/",
+      "createdUtc": 1796341212,
+      "firstSeenAt": "2026-12-04T06:11:25.572Z",
+      "status": "pending"
+    },
+    {
+      "id": "1ycc3do",
+      "title": "Another app!! Rom Vault - a android server for your games.",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1ycc3do/another_app_rom_vault_a_android_server_for_your/",
+      "createdUtc": 1796349780,
+      "firstSeenAt": "2026-12-04T06:11:25.572Z",
+      "status": "pending"
+    },
+    {
+      "id": "1yccf9o",
+      "title": "GTA IV Recomp Native",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1yccf9o/gta_iv_recomp_native/",
+      "createdUtc": 1796350739,
+      "firstSeenAt": "2026-12-04T06:11:25.572Z",
+      "status": "pending"
+    },
+    {
+      "id": "1ycecvn",
+      "title": "Pt. 2 : GTA V Recomp(Tried my Best😔)",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1ycecvn/pt_2_gta_v_recomptried_my_best/",
+      "createdUtc": 1796356506,
+      "firstSeenAt": "2026-12-04T06:11:25.572Z",
+      "status": "pending"
+    },
+    {
+      "id": "1ycf384",
+      "title": "Alpine V2 build 489, Ganon fight",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1ycf384/alpine_v2_build_489_ganon_fight/",
+      "createdUtc": 1796358772,
+      "firstSeenAt": "2026-12-04T06:11:25.572Z",
       "status": "pending"
     }
   ]
