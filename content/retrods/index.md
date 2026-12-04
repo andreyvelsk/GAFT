@@ -3,12 +3,12 @@ title: "RetroDS"
 description: "Play SNES and PS1 games on dual-screen Android handhelds with the game's own map or menu on the second screen."
 date: "2026-11-26 06:34"
 slug: "retrods"
+category: "emulator"
 tags:
   - snes
   - ps1
   - map
   - retro
-category: "emulator"
 generated: "ai"
 media:
   - type: "image"
@@ -17,7 +17,7 @@ media:
     url: "/content/retrods/screenshot-2.webp"
   - type: "image"
     url: "/content/retrods/screenshot-3.webp"
-source: "https://www.reddit.com/r/AynThor/comments/1y5kuyn/retrods_10_snes_and_ps1_with_the_games_own/"
+source: "https://www.reddit.com/r/AynThor/comments/1yc911o/i_added_super_mario_world_and_dualscreen_clip/"
 project_page: "https://github.com/iosue-iulianus/retro-ds"
 ---
 
