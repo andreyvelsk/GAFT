@@ -1,28 +1,30 @@
 # Reddit pipeline review
 
-> Pending: 7 · Approved: 2 · Rejected: 1
+> Pending: 9 · Approved: 2 · Rejected: 0
 
-## Pending (7)
+## Pending (9)
 
-- `1ybv44k` — World Trigger: Borderless Mission English Translation Complete — [source](https://www.reddit.com/r/AynThor/comments/1ybv44k/world_trigger_borderless_mission_english/)
-- `1ybwmmt` — Code Geass: Lelouch of the Rebellion R2 - Geass Theatric Boardgame English Translation Complete — [source](https://www.reddit.com/r/AynThor/comments/1ybwmmt/code_geass_lelouch_of_the_rebellion_r2_geass/)
-- `1yc5nmi` — What wizardry is this? — [source](https://www.reddit.com/r/AynThor/comments/1yc5nmi/what_wizardry_is_this/)
-- `1ycc3do` — Another app!! Rom Vault - a android server for your games. — [source](https://www.reddit.com/r/AynThor/comments/1ycc3do/another_app_rom_vault_a_android_server_for_your/)
-- `1yccf9o` — GTA IV Recomp Native — [source](https://www.reddit.com/r/AynThor/comments/1yccf9o/gta_iv_recomp_native/)
-- `1ycecvn` — Pt. 2 : GTA V Recomp(Tried my Best😔) — [source](https://www.reddit.com/r/AynThor/comments/1ycecvn/pt_2_gta_v_recomptried_my_best/)
-- `1ycf384` — Alpine V2 build 489, Ganon fight — [source](https://www.reddit.com/r/AynThor/comments/1ycf384/alpine_v2_build_489_ganon_fight/)
+- `1ycr2y3` — Sneak a peak at new FOV Zoom - Fanmake Pokemon Maps v8.1 — [source](https://www.reddit.com/r/AynThor/comments/1ycr2y3/sneak_a_peak_at_new_fov_zoom_fanmake_pokemon_maps/)
+- `1ycrrq5` — GTA V on Thor Pro — [source](https://www.reddit.com/r/AynThor/comments/1ycrrq5/gta_v_on_thor_pro/)
+- `1ycsaei` — An app to copy your game artwork between iiSU, Cocoon and ES-DE — [source](https://www.reddit.com/r/AynThor/comments/1ycsaei/an_app_to_copy_your_game_artwork_between_iisu/)
+- `1ycvpx9` — Avalon 0.9 beta 3: RomM support, emulators that use both screens, PS3/Vita/Xbox 360 and a notification center — [source](https://www.reddit.com/r/AynThor/comments/1ycvpx9/avalon_09_beta_3_romm_support_emulators_that_use/)
+- `1ycyby2` — TotK companion update on Peanuts Native (crashes on Thor Base) — [source](https://www.reddit.com/r/AynThor/comments/1ycyby2/totk_companion_update_on_peanuts_native_crashes/)
+- `1yd0up7` — MMBN1-6 DUAL SCREEN — [source](https://www.reddit.com/r/AynThor/comments/1yd0up7/mmbn16_dual_screen/)
+- `1yd1m0u` — Engram RPG (An original turn based RPG with Thor compatibility.) — [source](https://www.reddit.com/r/AynThor/comments/1yd1m0u/engram_rpg_an_original_turn_based_rpg_with_thor/)
+- `1yd2gk1` — PixelNavigator - Going Open Source — [source](https://www.reddit.com/r/AynThor/comments/1yd2gk1/pixelnavigator_going_open_source/)
+- `1yd9tti` — Project CARS 3 on AYN Thor via Bannerlator Bionic using the DashPanel on the bottom screen — [source](https://www.reddit.com/r/AynThor/comments/1yd9tti/project_cars_3_on_ayn_thor_via_bannerlator_bionic/)
 
 To approve, comment on this pull request:
 
 ```
-/approved 1ybv44k 1ybwmmt 1yc5nmi 1ycc3do 1yccf9o 1ycecvn 1ycf384
+/approved 1ycr2y3 1ycrrq5 1ycsaei 1ycvpx9 1ycyby2 1yd0up7 1yd1m0u 1yd2gk1 1yd9tti
 ```
 
 ## Approved (2)
 
-- `1ybrviq` → `thor-raider` — Thor Raider v0.1.1 Out Now — [source](https://www.reddit.com/r/AynThor/comments/1ybrviq/thor_raider_v011_out_now/)
-- `1yc911o` → `retrods` — I added Super Mario World and dual-screen clip recording to RetroDS (SNES & PS1 on dual-screen handhelds) — [source](https://www.reddit.com/r/AynThor/comments/1yc911o/i_added_super_mario_world_and_dualscreen_clip/)
+- `1yd7ywi` → `super-smash-bros-brawl` — Smash Brothers Brawl-Recompiled for the Thor — [source](https://www.reddit.com/r/AynThor/comments/1yd7ywi/smash_brothers_brawlrecompiled_for_the_thor/)
+- `1ydahmt` → `atmarecomp` — Final Fantasy 6 Recomp - AtmaRecomp — [source](https://www.reddit.com/r/AynThor/comments/1ydahmt/final_fantasy_6_recomp_atmarecomp/)
 
-## Rejected (1)
+## Rejected (0)
 
-- `1ybwibu` — TagForce-Duo v0.5.0 – Built-in updater, 5 languages and official Discord! — [source](https://www.reddit.com/r/AynThor/comments/1ybwibu/tagforceduo_v050_builtin_updater_5_languages_and/)
+_None._

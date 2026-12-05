@@ -1,90 +1,96 @@
 {
   "posts": [
     {
-      "id": "1ybrviq",
-      "title": "Thor Raider v0.1.1 Out Now",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1ybrviq/thor_raider_v011_out_now/",
-      "createdUtc": 1796297618,
-      "firstSeenAt": "2026-12-04T06:11:25.572Z",
+      "id": "1ycr2y3",
+      "title": "Sneak a peak at new FOV Zoom - Fanmake Pokemon Maps v8.1",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1ycr2y3/sneak_a_peak_at_new_fov_zoom_fanmake_pokemon_maps/",
+      "createdUtc": 1796398359,
+      "firstSeenAt": "2026-12-05T06:10:26.310Z",
+      "status": "pending"
+    },
+    {
+      "id": "1ycrrq5",
+      "title": "GTA V on Thor Pro",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1ycrrq5/gta_v_on_thor_pro/",
+      "createdUtc": 1796400013,
+      "firstSeenAt": "2026-12-05T06:10:26.310Z",
+      "status": "pending"
+    },
+    {
+      "id": "1ycsaei",
+      "title": "An app to copy your game artwork between iiSU, Cocoon and ES-DE",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1ycsaei/an_app_to_copy_your_game_artwork_between_iisu/",
+      "createdUtc": 1796401235,
+      "firstSeenAt": "2026-12-05T06:10:26.310Z",
+      "status": "pending"
+    },
+    {
+      "id": "1ycvpx9",
+      "title": "Avalon 0.9 beta 3: RomM support, emulators that use both screens, PS3/Vita/Xbox 360 and a notification center",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1ycvpx9/avalon_09_beta_3_romm_support_emulators_that_use/",
+      "createdUtc": 1796409333,
+      "firstSeenAt": "2026-12-05T06:10:26.310Z",
+      "status": "pending"
+    },
+    {
+      "id": "1ycyby2",
+      "title": "TotK companion update on Peanuts Native (crashes on Thor Base)",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1ycyby2/totk_companion_update_on_peanuts_native_crashes/",
+      "createdUtc": 1796415663,
+      "firstSeenAt": "2026-12-05T06:10:26.310Z",
+      "status": "pending"
+    },
+    {
+      "id": "1yd0up7",
+      "title": "MMBN1-6 DUAL SCREEN",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1yd0up7/mmbn16_dual_screen/",
+      "createdUtc": 1796422045,
+      "firstSeenAt": "2026-12-05T06:10:26.310Z",
+      "status": "pending"
+    },
+    {
+      "id": "1yd1m0u",
+      "title": "Engram RPG (An original turn based RPG with Thor compatibility.)",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1yd1m0u/engram_rpg_an_original_turn_based_rpg_with_thor/",
+      "createdUtc": 1796424074,
+      "firstSeenAt": "2026-12-05T06:10:26.310Z",
+      "status": "pending"
+    },
+    {
+      "id": "1yd2gk1",
+      "title": "PixelNavigator - Going Open Source",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1yd2gk1/pixelnavigator_going_open_source/",
+      "createdUtc": 1796426353,
+      "firstSeenAt": "2026-12-05T06:10:26.310Z",
+      "status": "pending"
+    },
+    {
+      "id": "1yd7ywi",
+      "title": "Smash Brothers Brawl-Recompiled for the Thor",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1yd7ywi/smash_brothers_brawlrecompiled_for_the_thor/",
+      "createdUtc": 1796442733,
+      "firstSeenAt": "2026-12-05T06:10:26.310Z",
       "status": "approved",
-      "slug": "thor-raider",
-      "decidedAt": "2026-12-04T06:30:25.669Z"
+      "slug": "super-smash-bros-brawl",
+      "decidedAt": "2026-12-05T06:27:51.779Z"
     },
     {
-      "id": "1ybv44k",
-      "title": "World Trigger: Borderless Mission English Translation Complete",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1ybv44k/world_trigger_borderless_mission_english/",
-      "createdUtc": 1796307269,
-      "firstSeenAt": "2026-12-04T06:11:25.572Z",
+      "id": "1yd9tti",
+      "title": "Project CARS 3 on AYN Thor via Bannerlator Bionic using the DashPanel on the bottom screen",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1yd9tti/project_cars_3_on_ayn_thor_via_bannerlator_bionic/",
+      "createdUtc": 1796448755,
+      "firstSeenAt": "2026-12-05T06:10:26.310Z",
       "status": "pending"
     },
     {
-      "id": "1ybwibu",
-      "title": "TagForce-Duo v0.5.0 – Built-in updater, 5 languages and official Discord!",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1ybwibu/tagforceduo_v050_builtin_updater_5_languages_and/",
-      "createdUtc": 1796310805,
-      "firstSeenAt": "2026-12-04T06:11:25.572Z",
-      "status": "rejected",
-      "slug": "ppsspp-duo",
-      "decidedAt": "2026-12-04T07:17:28.807Z"
-    },
-    {
-      "id": "1ybwmmt",
-      "title": "Code Geass: Lelouch of the Rebellion R2 - Geass Theatric Boardgame English Translation Complete",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1ybwmmt/code_geass_lelouch_of_the_rebellion_r2_geass/",
-      "createdUtc": 1796311099,
-      "firstSeenAt": "2026-12-04T06:11:25.572Z",
-      "status": "pending"
-    },
-    {
-      "id": "1yc5nmi",
-      "title": "What wizardry is this?",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yc5nmi/what_wizardry_is_this/",
-      "createdUtc": 1796332504,
-      "firstSeenAt": "2026-12-04T06:11:25.572Z",
-      "status": "pending"
-    },
-    {
-      "id": "1yc911o",
-      "title": "I added Super Mario World and dual-screen clip recording to RetroDS (SNES & PS1 on dual-screen handhelds)",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yc911o/i_added_super_mario_world_and_dualscreen_clip/",
-      "createdUtc": 1796341212,
-      "firstSeenAt": "2026-12-04T06:11:25.572Z",
+      "id": "1ydahmt",
+      "title": "Final Fantasy 6 Recomp - AtmaRecomp",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1ydahmt/final_fantasy_6_recomp_atmarecomp/",
+      "createdUtc": 1796450944,
+      "firstSeenAt": "2026-12-05T06:10:26.310Z",
       "status": "approved",
-      "slug": "retrods",
-      "decidedAt": "2026-12-04T06:30:25.669Z"
-    },
-    {
-      "id": "1ycc3do",
-      "title": "Another app!! Rom Vault - a android server for your games.",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1ycc3do/another_app_rom_vault_a_android_server_for_your/",
-      "createdUtc": 1796349780,
-      "firstSeenAt": "2026-12-04T06:11:25.572Z",
-      "status": "pending"
-    },
-    {
-      "id": "1yccf9o",
-      "title": "GTA IV Recomp Native",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yccf9o/gta_iv_recomp_native/",
-      "createdUtc": 1796350739,
-      "firstSeenAt": "2026-12-04T06:11:25.572Z",
-      "status": "pending"
-    },
-    {
-      "id": "1ycecvn",
-      "title": "Pt. 2 : GTA V Recomp(Tried my Best😔)",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1ycecvn/pt_2_gta_v_recomptried_my_best/",
-      "createdUtc": 1796356506,
-      "firstSeenAt": "2026-12-04T06:11:25.572Z",
-      "status": "pending"
-    },
-    {
-      "id": "1ycf384",
-      "title": "Alpine V2 build 489, Ganon fight",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1ycf384/alpine_v2_build_489_ganon_fight/",
-      "createdUtc": 1796358772,
-      "firstSeenAt": "2026-12-04T06:11:25.572Z",
-      "status": "pending"
+      "slug": "atmarecomp",
+      "decidedAt": "2026-12-05T06:27:51.779Z"
     }
   ]
 }
