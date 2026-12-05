@@ -70,7 +70,9 @@
       "permalink": "https://www.reddit.com/r/AynThor/comments/1yd7ywi/smash_brothers_brawlrecompiled_for_the_thor/",
       "createdUtc": 1796442733,
       "firstSeenAt": "2026-12-05T06:10:26.310Z",
-      "status": "pending"
+      "status": "approved",
+      "slug": "super-smash-bros-brawl",
+      "decidedAt": "2026-12-05T06:27:51.779Z"
     },
     {
       "id": "1yd9tti",
@@ -86,7 +88,9 @@
       "permalink": "https://www.reddit.com/r/AynThor/comments/1ydahmt/final_fantasy_6_recomp_atmarecomp/",
       "createdUtc": 1796450944,
       "firstSeenAt": "2026-12-05T06:10:26.310Z",
-      "status": "pending"
+      "status": "approved",
+      "slug": "atmarecomp",
+      "decidedAt": "2026-12-05T06:27:51.779Z"
     }
   ]
 }
