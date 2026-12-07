@@ -18,7 +18,7 @@ media:
   - type: "image"
     url: "/content/might-and-magic-7-duo/screenshot-3.webp"
 source: "https://www.reddit.com/r/AynThor/comments/1yeimk7/might_and_magic_7_duo_is_out_now_tested_on/"
-project_page: "https://github.com/MightyThor99/MightyThor99"
+project_page: "https://github.com/yakalmighty/Might-and-Magic-7-Duo"
 ---
 
 ## Description
