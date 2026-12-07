@@ -70,7 +70,9 @@
       "permalink": "https://www.reddit.com/r/AynThor/comments/1yegr96/brotato_recompile_sort_of_steam_version_running/",
       "createdUtc": 1796581132,
       "firstSeenAt": "2026-12-07T06:14:58.122Z",
-      "status": "pending"
+      "status": "approved",
+      "slug": "twicebaked",
+      "decidedAt": "2026-12-07T06:59:42.416Z"
     },
     {
       "id": "1yeimk7",
@@ -78,7 +80,9 @@
       "permalink": "https://www.reddit.com/r/AynThor/comments/1yeimk7/might_and_magic_7_duo_is_out_now_tested_on/",
       "createdUtc": 1796585794,
       "firstSeenAt": "2026-12-07T06:14:58.122Z",
-      "status": "pending"
+      "status": "approved",
+      "slug": "might-and-magic-7-duo",
+      "decidedAt": "2026-12-07T06:59:42.416Z"
     },
     {
       "id": "1yejmb5",
@@ -94,7 +98,9 @@
       "permalink": "https://www.reddit.com/r/AynThor/comments/1yejpb3/i_made_a_native_android_port_of_resident_evil_3/",
       "createdUtc": 1796588511,
       "firstSeenAt": "2026-12-07T06:14:58.122Z",
-      "status": "pending"
+      "status": "approved",
+      "slug": "re3-recomp",
+      "decidedAt": "2026-12-07T06:59:42.416Z"
     },
     {
       "id": "1yekmrb",
@@ -142,7 +148,9 @@
       "permalink": "https://www.reddit.com/r/AynThor/comments/1yenj3w/openff3_enhanced_android_release_trailer_a_final/",
       "createdUtc": 1796598631,
       "firstSeenAt": "2026-12-07T06:14:58.122Z",
-      "status": "pending"
+      "status": "approved",
+      "slug": "openff3-enhanced",
+      "decidedAt": "2026-12-07T06:59:42.416Z"
     },
     {
       "id": "1yeuime",
