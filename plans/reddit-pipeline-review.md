@@ -1,29 +1,37 @@
 # Reddit pipeline review
 
-> Pending: 9 · Approved: 2 · Rejected: 0
+> Pending: 15 · Approved: 4 · Rejected: 0
 
-## Pending (9)
+## Pending (15)
 
-- `1ycr2y3` — Sneak a peak at new FOV Zoom - Fanmake Pokemon Maps v8.1 — [source](https://www.reddit.com/r/AynThor/comments/1ycr2y3/sneak_a_peak_at_new_fov_zoom_fanmake_pokemon_maps/)
-- `1ycrrq5` — GTA V on Thor Pro — [source](https://www.reddit.com/r/AynThor/comments/1ycrrq5/gta_v_on_thor_pro/)
-- `1ycsaei` — An app to copy your game artwork between iiSU, Cocoon and ES-DE — [source](https://www.reddit.com/r/AynThor/comments/1ycsaei/an_app_to_copy_your_game_artwork_between_iisu/)
-- `1ycvpx9` — Avalon 0.9 beta 3: RomM support, emulators that use both screens, PS3/Vita/Xbox 360 and a notification center — [source](https://www.reddit.com/r/AynThor/comments/1ycvpx9/avalon_09_beta_3_romm_support_emulators_that_use/)
-- `1ycyby2` — TotK companion update on Peanuts Native (crashes on Thor Base) — [source](https://www.reddit.com/r/AynThor/comments/1ycyby2/totk_companion_update_on_peanuts_native_crashes/)
-- `1yd0up7` — MMBN1-6 DUAL SCREEN — [source](https://www.reddit.com/r/AynThor/comments/1yd0up7/mmbn16_dual_screen/)
-- `1yd1m0u` — Engram RPG (An original turn based RPG with Thor compatibility.) — [source](https://www.reddit.com/r/AynThor/comments/1yd1m0u/engram_rpg_an_original_turn_based_rpg_with_thor/)
-- `1yd2gk1` — PixelNavigator - Going Open Source — [source](https://www.reddit.com/r/AynThor/comments/1yd2gk1/pixelnavigator_going_open_source/)
-- `1yd9tti` — Project CARS 3 on AYN Thor via Bannerlator Bionic using the DashPanel on the bottom screen — [source](https://www.reddit.com/r/AynThor/comments/1yd9tti/project_cars_3_on_ayn_thor_via_bannerlator_bionic/)
+- `1ydd3eu` — Alien Trilogy - Enhanced Via my SemaTor platform — [source](https://www.reddit.com/r/AynThor/comments/1ydd3eu/alien_trilogy_enhanced_via_my_semator_platform/)
+- `1ydd4ql` — EmblemDS 1.0 (formerly ExaltDS): native Android ports of Fire Emblem Awakening, Fates and Shadows of Valentia — [source](https://www.reddit.com/r/AynThor/comments/1ydd4ql/emblemds_10_formerly_exaltds_native_android_ports/)
+- `1ydfevo` — ULTIMATE GW2 MMO EXPERIENCE!’ — [source](https://www.reddit.com/r/AynThor/comments/1ydfevo/ultimate_gw2_mmo_experience/)
+- `1ydippf` — Just shouting out Game Twin, the best guide app for the Thor — [source](https://www.reddit.com/r/AynThor/comments/1ydippf/just_shouting_out_game_twin_the_best_guide_app/)
+- `1ydkeye` — AtmaRecomp - Final Fantasy 6 2015 Steam Native Port for Android — [source](https://www.reddit.com/r/AynThor/comments/1ydkeye/atmarecomp_final_fantasy_6_2015_steam_native_port/)
+- `1ye8jyj` — Try this new second-screen RetroAchievements tracker and launcher. Game Log Tracker — [source](https://www.reddit.com/r/AynThor/comments/1ye8jyj/try_this_new_secondscreen_retroachievements/)
+- `1ye91k7` — Eden Duo...Switch Games With A 3DS Flair — [source](https://www.reddit.com/r/AynThor/comments/1ye91k7/eden_duoswitch_games_with_a_3ds_flair/)
+- `1yecu42` — TotK Native w. Companion on Thor Base, 30-40 fps, *NO CRASHES* — [source](https://www.reddit.com/r/AynThor/comments/1yecu42/totk_native_w_companion_on_thor_base_3040_fps_no/)
+- `1yejmb5` — 120Hz Bottom Screen Fix — [source](https://www.reddit.com/r/AynThor/comments/1yejmb5/120hz_bottom_screen_fix/)
+- `1yekmrb` — Finally got it set up Thor final boss theme /Bgm Music Retrohai — [source](https://www.reddit.com/r/AynThor/comments/1yekmrb/finally_got_it_set_up_thor_final_boss_theme_bgm/)
+- `1yekyv1` — Here’s it is ></ can u save or upload themes to community? — [source](https://www.reddit.com/r/AynThor/comments/1yekyv1/heres_it_is_can_u_save_or_upload_themes_to/)
+- `1yellba` — BOUNDLESS BLACK 2 DEFINITIVE EDITION (UNOFFICIAL) + PKFORGE SUPPORT — [source](https://www.reddit.com/r/AynThor/comments/1yellba/boundless_black_2_definitive_edition_unofficial/)
+- `1yelq6n` — Smash Ultimate with Mods on Peanuts Native — [source](https://www.reddit.com/r/AynThor/comments/1yelq6n/smash_ultimate_with_mods_on_peanuts_native/)
+- `1yelzy9` — [Long Post] I Fixed AYN Thor 8GB from killing heavy emulators and games in sleep, no permanent root required — [source](https://www.reddit.com/r/AynThor/comments/1yelzy9/long_post_i_fixed_ayn_thor_8gb_from_killing_heavy/)
+- `1yeuime` — Nintendo DS FF3 Modernized! — [source](https://www.reddit.com/r/AynThor/comments/1yeuime/nintendo_ds_ff3_modernized/)
 
 To approve, comment on this pull request:
 
 ```
-/approved 1ycr2y3 1ycrrq5 1ycsaei 1ycvpx9 1ycyby2 1yd0up7 1yd1m0u 1yd2gk1 1yd9tti
+/approved 1ydd3eu 1ydd4ql 1ydfevo 1ydippf 1ydkeye 1ye8jyj 1ye91k7 1yecu42 1yejmb5 1yekmrb 1yekyv1 1yellba 1yelq6n 1yelzy9 1yeuime
 ```
 
-## Approved (2)
+## Approved (4)
 
-- `1yd7ywi` → `super-smash-bros-brawl` — Smash Brothers Brawl-Recompiled for the Thor — [source](https://www.reddit.com/r/AynThor/comments/1yd7ywi/smash_brothers_brawlrecompiled_for_the_thor/)
-- `1ydahmt` → `atmarecomp` — Final Fantasy 6 Recomp - AtmaRecomp — [source](https://www.reddit.com/r/AynThor/comments/1ydahmt/final_fantasy_6_recomp_atmarecomp/)
+- `1yegr96` → `twicebaked` — Brotato Recompile (sort of). Steam version running on Thor, Steam Workshop compatible. Includes companion app for stats on second screen. — [source](https://www.reddit.com/r/AynThor/comments/1yegr96/brotato_recompile_sort_of_steam_version_running/)
+- `1yeimk7` → `might-and-magic-7-duo` — Might and Magic 7 Duo is out now! (Tested on retroid duo) — [source](https://www.reddit.com/r/AynThor/comments/1yeimk7/might_and_magic_7_duo_is_out_now_tested_on/)
+- `1yejpb3` → `re3-recomp` — I made a native Android port of Resident Evil 3 with a dual-screen tracker — [source](https://www.reddit.com/r/AynThor/comments/1yejpb3/i_made_a_native_android_port_of_resident_evil_3/)
+- `1yenj3w` → `openff3-enhanced` — OpenFF3 Enhanced: Android Release Trailer (A Final Fantasy III 3D Recompilation) — [source](https://www.reddit.com/r/AynThor/comments/1yenj3w/openff3_enhanced_android_release_trailer_a_final/)
 
 ## Rejected (0)
 

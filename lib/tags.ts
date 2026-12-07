@@ -220,6 +220,7 @@ export const TAG_VOCABULARY: Record<string, TagGroup> = {
   'dual screen': 'series',
   steam: 'series',
   'tomb raider': 'series',
+  'might and magic': 'series',
 };
 
 /** All currently-known tag values. */
