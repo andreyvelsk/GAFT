@@ -221,6 +221,9 @@ export const TAG_VOCABULARY: Record<string, TagGroup> = {
   steam: 'series',
   'tomb raider': 'series',
   'might and magic': 'series',
+  'gears of war': 'series',
+  'xbox 360': 'platform',
+  achievements: 'feature',
 };
 
 /** All currently-known tag values. */
