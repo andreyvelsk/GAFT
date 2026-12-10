@@ -1,26 +1,23 @@
 # Reddit pipeline review
 
-> Pending: 7 · Approved: 1 · Rejected: 0
+> Pending: 4 · Approved: 0 · Rejected: 0
 
-## Pending (7)
+## Pending (4)
 
-- `1yf7ye0` — Big update for Bluejay (dual screen YouTube/Twitch client) — [source](https://www.reddit.com/r/AynThor/comments/1yf7ye0/big_update_for_bluejay_dual_screen_youtubetwitch/)
-- `1yff0va` — RetroDS v1.2: Yoshi's Island now uses the second screen (plus a full UI overhaul) — [source](https://www.reddit.com/r/AynThor/comments/1yff0va/retrods_v12_yoshis_island_now_uses_the_second/)
-- `1yfiik4` — Asterwake: Switch 2/1 games native on android — [source](https://www.reddit.com/r/AynThor/comments/1yfiik4/asterwake_switch_21_games_native_on_android/)
-- `1yfjgzt` — Release - Thor Rescreen v0.2 (AI Assisted) — [source](https://www.reddit.com/r/AynThor/comments/1yfjgzt/release_thor_rescreen_v02_ai_assisted/)
-- `1yfl2tq` — Og Halo 3 Port — [source](https://www.reddit.com/r/AynThor/comments/1yfl2tq/og_halo_3_port/)
-- `1yfm53q` — Dark Souls III - PS4 Recomp - Dual Screen - Early Build — [source](https://www.reddit.com/r/AynThor/comments/1yfm53q/dark_souls_iii_ps4_recomp_dual_screen_early_build/)
-- `1yfo67p` — Game Log Tracker — [source](https://www.reddit.com/r/AynThor/comments/1yfo67p/game_log_tracker/)
+- `1yftkzl` — AynRamScript 8.3 is out — [source](https://www.reddit.com/r/AynThor/comments/1yftkzl/aynramscript_83_is_out/)
+- `1yfx0v2` — I added native dual-screen support to my Android game specifically for the AYN Thor — [source](https://www.reddit.com/r/AynThor/comments/1yfx0v2/i_added_native_dualscreen_support_to_my_android/)
+- `1yg8kbe` — Testers wanted: runtime Thor NPU Unlocker for upscaling and framegen — [source](https://www.reddit.com/r/AynThor/comments/1yg8kbe/testers_wanted_runtime_thor_npu_unlocker_for/)
+- `1ygiqvn` — AYN Thor games and emulators keep closing? Here's a fix (Base model) — [source](https://www.reddit.com/r/AynThor/comments/1ygiqvn/ayn_thor_games_and_emulators_keep_closing_heres_a/)
 
 To approve, comment on this pull request:
 
 ```
-/approved 1yf7ye0 1yff0va 1yfiik4 1yfjgzt 1yfl2tq 1yfm53q 1yfo67p
+/approved 1yftkzl 1yfx0v2 1yg8kbe 1ygiqvn
 ```
 
-## Approved (1)
+## Approved (0)
 
-- `1yffcc1` → `emergence-native` — Gears of War 1, 2, 3, and Judgment go handheld (recomp) with Emergence Native, out now on Android — [source](https://www.reddit.com/r/AynThor/comments/1yffcc1/gears_of_war_1_2_3_and_judgment_go_handheld/)
+_None._
 
 ## Rejected (0)
 

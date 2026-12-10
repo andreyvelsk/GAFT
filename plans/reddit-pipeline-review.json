@@ -1,69 +1,35 @@
 {
   "posts": [
     {
-      "id": "1yf7ye0",
-      "title": "Big update for Bluejay (dual screen YouTube/Twitch client)",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yf7ye0/big_update_for_bluejay_dual_screen_youtubetwitch/",
-      "createdUtc": 1796661920,
-      "firstSeenAt": "2026-12-08T06:10:18.119Z",
+      "id": "1yftkzl",
+      "title": "AynRamScript 8.3 is out",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1yftkzl/aynramscript_83_is_out/",
+      "createdUtc": 1796723511,
+      "firstSeenAt": "2026-12-09T07:03:27.047Z",
       "status": "pending"
     },
     {
-      "id": "1yff0va",
-      "title": "RetroDS v1.2: Yoshi's Island now uses the second screen (plus a full UI overhaul)",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yff0va/retrods_v12_yoshis_island_now_uses_the_second/",
-      "createdUtc": 1796678502,
-      "firstSeenAt": "2026-12-08T06:10:18.119Z",
+      "id": "1yfx0v2",
+      "title": "I added native dual-screen support to my Android game specifically for the AYN Thor",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1yfx0v2/i_added_native_dualscreen_support_to_my_android/",
+      "createdUtc": 1796735628,
+      "firstSeenAt": "2026-12-09T07:03:27.047Z",
       "status": "pending"
     },
     {
-      "id": "1yffcc1",
-      "title": "Gears of War 1, 2, 3, and Judgment go handheld (recomp) with Emergence Native, out now on Android",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yffcc1/gears_of_war_1_2_3_and_judgment_go_handheld/",
-      "createdUtc": 1796679316,
-      "firstSeenAt": "2026-12-08T06:10:18.119Z",
-      "status": "approved",
-      "slug": "emergence-native",
-      "decidedAt": "2026-12-08T08:11:46.630Z"
-    },
-    {
-      "id": "1yfiik4",
-      "title": "Asterwake: Switch 2/1 games native on android",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yfiik4/asterwake_switch_21_games_native_on_android/",
-      "createdUtc": 1796687741,
-      "firstSeenAt": "2026-12-08T06:10:18.119Z",
+      "id": "1yg8kbe",
+      "title": "Testers wanted: runtime Thor NPU Unlocker for upscaling and framegen",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1yg8kbe/testers_wanted_runtime_thor_npu_unlocker_for/",
+      "createdUtc": 1796764589,
+      "firstSeenAt": "2026-12-09T07:03:27.047Z",
       "status": "pending"
     },
     {
-      "id": "1yfjgzt",
-      "title": "Release - Thor Rescreen v0.2 (AI Assisted)",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yfjgzt/release_thor_rescreen_v02_ai_assisted/",
-      "createdUtc": 1796690275,
-      "firstSeenAt": "2026-12-08T06:10:18.119Z",
-      "status": "pending"
-    },
-    {
-      "id": "1yfl2tq",
-      "title": "Og Halo 3 Port",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yfl2tq/og_halo_3_port/",
-      "createdUtc": 1796695003,
-      "firstSeenAt": "2026-12-08T06:10:18.119Z",
-      "status": "pending"
-    },
-    {
-      "id": "1yfm53q",
-      "title": "Dark Souls III - PS4 Recomp - Dual Screen - Early Build",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yfm53q/dark_souls_iii_ps4_recomp_dual_screen_early_build/",
-      "createdUtc": 1796698056,
-      "firstSeenAt": "2026-12-08T06:10:18.119Z",
-      "status": "pending"
-    },
-    {
-      "id": "1yfo67p",
-      "title": "Game Log Tracker",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yfo67p/game_log_tracker/",
-      "createdUtc": 1796704181,
-      "firstSeenAt": "2026-12-08T06:10:18.119Z",
+      "id": "1ygiqvn",
+      "title": "AYN Thor games and emulators keep closing? Here's a fix (Base model)",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1ygiqvn/ayn_thor_games_and_emulators_keep_closing_heres_a/",
+      "createdUtc": 1796795384,
+      "firstSeenAt": "2026-12-09T07:03:27.047Z",
       "status": "pending"
     }
   ]
