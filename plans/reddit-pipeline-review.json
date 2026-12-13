@@ -22,7 +22,9 @@
       "permalink": "https://www.reddit.com/r/AynThor/comments/1yihlei/dsnes_a_free_app_that_turns_the_consoles_bottom/",
       "createdUtc": 1797011045,
       "firstSeenAt": "2026-12-12T09:11:21.725Z",
-      "status": "pending"
+      "status": "approved",
+      "slug": "dsnes",
+      "decidedAt": "2026-12-13T10:00:21.070Z"
     },
     {
       "id": "1yim97o",
@@ -94,7 +96,9 @@
       "permalink": "https://www.reddit.com/r/AynThor/comments/1yjc0d2/boxxy_an_original_xbox_emulator_built_for_the/",
       "createdUtc": 1797104623,
       "firstSeenAt": "2026-12-13T06:12:23.572Z",
-      "status": "pending"
+      "status": "approved",
+      "slug": "boxxy",
+      "decidedAt": "2026-12-13T10:00:21.070Z"
     },
     {
       "id": "1yjio5p",
