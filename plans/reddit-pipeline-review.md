@@ -1,8 +1,8 @@
 # Reddit pipeline review
 
-> Pending: 14 · Approved: 2 · Rejected: 0
+> Pending: 23 · Approved: 2 · Rejected: 0
 
-## Pending (14)
+## Pending (23)
 
 - `1yib6xj` — GBADuo update: cheats, touch controls, better companion packs — [source](https://www.reddit.com/r/AynThor/comments/1yib6xj/gbaduo_update_cheats_touch_controls_better/)
 - `1yift5a` — PSA: Silksong Dual-screen port now supports the Sea of Sorrow update! — [source](https://www.reddit.com/r/AynThor/comments/1yift5a/psa_silksong_dualscreen_port_now_supports_the_sea/)
@@ -18,11 +18,20 @@
 - `1yjkot3` — DSnes 0.5.0: a live second screen for SNES games on dual-screen Android handhelds (AYN Thor, AYANEO Pocket DS) — [source](https://www.reddit.com/r/AynThor/comments/1yjkot3/dsnes_050_a_live_second_screen_for_snes_games_on/)
 - `1yjkqe2` — DSnes 0.4.0: a live second screen for SNES games on dual-screen Android handhelds (AYN Thor, AYANEO Pocket DS) — [source](https://www.reddit.com/r/AynThor/comments/1yjkqe2/dsnes_040_a_live_second_screen_for_snes_games_on/)
 - `1yjn80d` — AYN THOR holds 120fps constant on NEW droiddeck update! 720p — [source](https://www.reddit.com/r/AynThor/comments/1yjn80d/ayn_thor_holds_120fps_constant_on_new_droiddeck/)
+- `1yjqn6a` — I made a free 207-page retro-magazine guide to all 195 Peanuts Native supported games: ranked, reviewed, with critic scores — [source](https://www.reddit.com/r/AynThor/comments/1yjqn6a/i_made_a_free_207page_retromagazine_guide_to_all/)
+- `1yjsui3` — Store app for recomps and emulators on the Thor - tShop — [source](https://www.reddit.com/r/AynThor/comments/1yjsui3/store_app_for_recomps_and_emulators_on_the_thor/)
+- `1yk5jzb` — Hybrid PS and Nintendo Buttons — [source](https://www.reddit.com/r/AynThor/comments/1yk5jzb/hybrid_ps_and_nintendo_buttons/)
+- `1yk7i49` — METROIDVANIA ASMR — [source](https://www.reddit.com/r/AynThor/comments/1yk7i49/metroidvania_asmr/)
+- `1yk7rtm` — An update on Avalon, the Android launcher — [source](https://www.reddit.com/r/AynThor/comments/1yk7rtm/an_update_on_avalon_the_android_launcher/)
+- `1ykb1w0` — Super Smash Brothers BrawlRecompiled-Android Release 0.5.13 — [source](https://www.reddit.com/r/AynThor/comments/1ykb1w0/super_smash_brothers_brawlrecompiledandroid/)
+- `1ykd747` — Customization — [source](https://www.reddit.com/r/AynThor/comments/1ykd747/customization/)
+- `1ykdhu9` — Saints row 1 xendroid — [source](https://www.reddit.com/r/AynThor/comments/1ykdhu9/saints_row_1_xendroid/)
+- `1ykfjfk` — cemu android perf - fork for real fps, thor build included — [source](https://www.reddit.com/r/AynThor/comments/1ykfjfk/cemu_android_perf_fork_for_real_fps_thor_build/)
 
 To approve, comment on this pull request:
 
 ```
-/approved 1yib6xj 1yift5a 1yim97o 1yizyci 1yj77b2 1yj89le 1yj92su 1yj9bqm 1yja3da 1yjbkmg 1yjio5p 1yjkot3 1yjkqe2 1yjn80d
+/approved 1yib6xj 1yift5a 1yim97o 1yizyci 1yj77b2 1yj89le 1yj92su 1yj9bqm 1yja3da 1yjbkmg 1yjio5p 1yjkot3 1yjkqe2 1yjn80d 1yjqn6a 1yjsui3 1yk5jzb 1yk7i49 1yk7rtm 1ykb1w0 1ykd747 1ykdhu9 1ykfjfk
 ```
 
 ## Approved (2)
