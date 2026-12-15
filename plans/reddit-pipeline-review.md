@@ -1,8 +1,8 @@
 # Reddit pipeline review
 
-> Pending: 23 · Approved: 2 · Rejected: 0
+> Pending: 30 · Approved: 2 · Rejected: 0
 
-## Pending (23)
+## Pending (30)
 
 - `1yib6xj` — GBADuo update: cheats, touch controls, better companion packs — [source](https://www.reddit.com/r/AynThor/comments/1yib6xj/gbaduo_update_cheats_touch_controls_better/)
 - `1yift5a` — PSA: Silksong Dual-screen port now supports the Sea of Sorrow update! — [source](https://www.reddit.com/r/AynThor/comments/1yift5a/psa_silksong_dualscreen_port_now_supports_the_sea/)
@@ -27,11 +27,18 @@
 - `1ykd747` — Customization — [source](https://www.reddit.com/r/AynThor/comments/1ykd747/customization/)
 - `1ykdhu9` — Saints row 1 xendroid — [source](https://www.reddit.com/r/AynThor/comments/1ykdhu9/saints_row_1_xendroid/)
 - `1ykfjfk` — cemu android perf - fork for real fps, thor build included — [source](https://www.reddit.com/r/AynThor/comments/1ykfjfk/cemu_android_perf_fork_for_real_fps_thor_build/)
+- `1ykhifw` — AynRamScript 9.1 is out — [source](https://www.reddit.com/r/AynThor/comments/1ykhifw/aynramscript_91_is_out/)
+- `1ykk902` — 3comp: An app to recompile ANY 3DS game to run natively on Android, with enhancements — [source](https://www.reddit.com/r/AynThor/comments/1ykk902/3comp_an_app_to_recompile_any_3ds_game_to_run/)
+- `1yknylu` — I made a free RetroAchievements tracker + game launcher for Android handhelds (built for the AYN Thor's two screens but works with one screen too) — [source](https://www.reddit.com/r/AynThor/comments/1yknylu/i_made_a_free_retroachievements_tracker_game/)
+- `1ykrd2c` — Which system is eating your SD card? Free widget for the Thor that shows it — [source](https://www.reddit.com/r/AynThor/comments/1ykrd2c/which_system_is_eating_your_sd_card_free_widget/)
+- `1ykwwof` — Fanmake Pokemon Maps v8.2 — [source](https://www.reddit.com/r/AynThor/comments/1ykwwof/fanmake_pokemon_maps_v82/)
+- `1ykz75v` — BATTLE NETWORK MAXXING — [source](https://www.reddit.com/r/AynThor/comments/1ykz75v/battle_network_maxxing/)
+- `1yl3kbo` — Minimalist bottom screen launcher specifically for the THOR -Abyss — [source](https://www.reddit.com/r/AynThor/comments/1yl3kbo/minimalist_bottom_screen_launcher_specifically/)
 
 To approve, comment on this pull request:
 
 ```
-/approved 1yib6xj 1yift5a 1yim97o 1yizyci 1yj77b2 1yj89le 1yj92su 1yj9bqm 1yja3da 1yjbkmg 1yjio5p 1yjkot3 1yjkqe2 1yjn80d 1yjqn6a 1yjsui3 1yk5jzb 1yk7i49 1yk7rtm 1ykb1w0 1ykd747 1ykdhu9 1ykfjfk
+/approved 1yib6xj 1yift5a 1yim97o 1yizyci 1yj77b2 1yj89le 1yj92su 1yj9bqm 1yja3da 1yjbkmg 1yjio5p 1yjkot3 1yjkqe2 1yjn80d 1yjqn6a 1yjsui3 1yk5jzb 1yk7i49 1yk7rtm 1ykb1w0 1ykd747 1ykdhu9 1ykfjfk 1ykhifw 1ykk902 1yknylu 1ykrd2c 1ykwwof 1ykz75v 1yl3kbo
 ```
 
 ## Approved (2)
