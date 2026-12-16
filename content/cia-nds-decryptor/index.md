@@ -42,5 +42,4 @@ The app installs alongside the original cia3ds-android; it has its own package I
 
 ## Known issues
 
-- Only decrypts: it does not re-encrypt games.
 - Decrypted DSi images keep the original signature, so they are for emulators, not for signature-checking hardware.
