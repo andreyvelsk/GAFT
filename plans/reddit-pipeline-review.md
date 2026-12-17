@@ -1,22 +1,23 @@
 # Reddit pipeline review
 
-> Pending: 8 · Approved: 0 · Rejected: 0
+> Pending: 9 · Approved: 0 · Rejected: 0
 
-## Pending (8)
+## Pending (9)
 
-- `1yljotu` — Recompa 0.6.1 is out: get your games' files from Steam, GOG and RomM, plus an SDK for port developers — [source](https://www.reddit.com/r/AynThor/comments/1yljotu/recompa_061_is_out_get_your_games_files_from/)
-- `1ylk9qm` — DOOM ports finally — [source](https://www.reddit.com/r/AynThor/comments/1ylk9qm/doom_ports_finally/)
-- `1ylr6qu` — THE actually useful tip for Thor Base... — [source](https://www.reddit.com/r/AynThor/comments/1ylr6qu/the_actually_useful_tip_for_thor_base/)
-- `1ylsuwt` — 3ds games running at 120fps😮‍💨 — [source](https://www.reddit.com/r/AynThor/comments/1ylsuwt/3ds_games_running_at_120fps/)
-- `1ylu7r3` — WiiDS and Dsnes — [source](https://www.reddit.com/r/AynThor/comments/1ylu7r3/wiids_and_dsnes/)
-- `1ylux9b` — Thor Rescreen v0.5 — [source](https://www.reddit.com/r/AynThor/comments/1ylux9b/thor_rescreen_v05/)
-- `1ylw6q2` — AMAZING USE OF DUAL SCREEN! — [source](https://www.reddit.com/r/AynThor/comments/1ylw6q2/amazing_use_of_dual_screen/)
-- `1ylxubn` — Asterwake supports all Switch 2 games — [source](https://www.reddit.com/r/AynThor/comments/1ylxubn/asterwake_supports_all_switch_2_games/)
+- `1ym2w0m` — Made a silksong fish tracker for the dlc — [source](https://www.reddit.com/r/AynThor/comments/1ym2w0m/made_a_silksong_fish_tracker_for_the_dlc/)
+- `1ym2wq3` — Made a silksong fish tracker for the dlc — [source](https://www.reddit.com/r/AynThor/comments/1ym2wq3/made_a_silksong_fish_tracker_for_the_dlc/)
+- `1ym7oq2` — AynRamScript 9.2 is out — [source](https://www.reddit.com/r/AynThor/comments/1ym7oq2/aynramscript_92_is_out/)
+- `1ymcq8o` — Savee Ferry — [source](https://www.reddit.com/r/AynThor/comments/1ymcq8o/savee_ferry/)
+- `1ymf18f` — Thor Rescreen v0.6 — [source](https://www.reddit.com/r/AynThor/comments/1ymf18f/thor_rescreen_v06/)
+- `1ymgzoe` — Torchlight running natively on android with the xbox 360 UI is the most fun I've had with this device. — [source](https://www.reddit.com/r/AynThor/comments/1ymgzoe/torchlight_running_natively_on_android_with_the/)
+- `1ymlcox` — My first game... — [source](https://www.reddit.com/r/AynThor/comments/1ymlcox/my_first_game/)
+- `1ymmqyx` — Pokedaisy Now adds 3DS And DS Battle Zoom!!! — [source](https://www.reddit.com/r/AynThor/comments/1ymmqyx/pokedaisy_now_adds_3ds_and_ds_battle_zoom/)
+- `1ymnzxx` — PocketLauncher, a dual screen android launcher — [source](https://www.reddit.com/r/AynThor/comments/1ymnzxx/pocketlauncher_a_dual_screen_android_launcher/)
 
 To approve, comment on this pull request:
 
 ```
-/approved 1yljotu 1ylk9qm 1ylr6qu 1ylsuwt 1ylu7r3 1ylux9b 1ylw6q2 1ylxubn
+/approved 1ym2w0m 1ym2wq3 1ym7oq2 1ymcq8o 1ymf18f 1ymgzoe 1ymlcox 1ymmqyx 1ymnzxx
 ```
 
 ## Approved (0)
