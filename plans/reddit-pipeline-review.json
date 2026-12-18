@@ -1,263 +1,77 @@
 {
   "posts": [
     {
-      "id": "1yib6xj",
-      "title": "GBADuo update: cheats, touch controls, better companion packs",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yib6xj/gbaduo_update_cheats_touch_controls_better/",
-      "createdUtc": 1796994809,
-      "firstSeenAt": "2026-12-12T09:11:21.725Z",
+      "id": "1ym2w0m",
+      "title": "Made a silksong fish tracker for the dlc",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1ym2w0m/made_a_silksong_fish_tracker_for_the_dlc/",
+      "createdUtc": 1797402898,
+      "firstSeenAt": "2026-12-17T06:11:15.365Z",
       "status": "pending"
     },
     {
-      "id": "1yift5a",
-      "title": "PSA: Silksong Dual-screen port now supports the Sea of Sorrow update!",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yift5a/psa_silksong_dualscreen_port_now_supports_the_sea/",
-      "createdUtc": 1797006776,
-      "firstSeenAt": "2026-12-12T09:11:21.725Z",
+      "id": "1ym2wq3",
+      "title": "Made a silksong fish tracker for the dlc",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1ym2wq3/made_a_silksong_fish_tracker_for_the_dlc/",
+      "createdUtc": 1797402969,
+      "firstSeenAt": "2026-12-17T06:11:15.365Z",
       "status": "pending"
     },
     {
-      "id": "1yihlei",
-      "title": "DSnes – a free app that turns the Console's bottom screen into a live companion for SNES games (beta)",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yihlei/dsnes_a_free_app_that_turns_the_consoles_bottom/",
-      "createdUtc": 1797011045,
-      "firstSeenAt": "2026-12-12T09:11:21.725Z",
+      "id": "1ym7oq2",
+      "title": "AynRamScript 9.2 is out",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1ym7oq2/aynramscript_92_is_out/",
+      "createdUtc": 1797421524,
+      "firstSeenAt": "2026-12-17T06:11:15.365Z",
+      "status": "pending"
+    },
+    {
+      "id": "1ymcq8o",
+      "title": "Savee Ferry",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1ymcq8o/savee_ferry/",
+      "createdUtc": 1797435923,
+      "firstSeenAt": "2026-12-17T06:11:15.365Z",
+      "status": "pending"
+    },
+    {
+      "id": "1ymf18f",
+      "title": "Thor Rescreen v0.6",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1ymf18f/thor_rescreen_v06/",
+      "createdUtc": 1797441471,
+      "firstSeenAt": "2026-12-17T06:11:15.365Z",
+      "status": "pending"
+    },
+    {
+      "id": "1ymgzoe",
+      "title": "Torchlight running natively on android with the xbox 360 UI is the most fun I've had with this device.",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1ymgzoe/torchlight_running_natively_on_android_with_the/",
+      "createdUtc": 1797446154,
+      "firstSeenAt": "2026-12-17T06:11:15.365Z",
       "status": "approved",
-      "slug": "dsnes",
-      "decidedAt": "2026-12-13T10:00:21.070Z"
+      "slug": "torchlight-rekindled",
+      "decidedAt": "2026-12-17T09:23:22.766Z"
     },
     {
-      "id": "1yim97o",
-      "title": "GBA DUO IS BACK",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yim97o/gba_duo_is_back/",
-      "createdUtc": 1797022723,
-      "firstSeenAt": "2026-12-12T09:11:21.725Z",
+      "id": "1ymlcox",
+      "title": "My first game...",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1ymlcox/my_first_game/",
+      "createdUtc": 1797457009,
+      "firstSeenAt": "2026-12-17T06:11:15.365Z",
       "status": "pending"
     },
     {
-      "id": "1yizyci",
-      "title": "AynRamScript on the Thor, before and after",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yizyci/aynramscript_on_the_thor_before_and_after/",
-      "createdUtc": 1797067451,
-      "firstSeenAt": "2026-12-13T06:12:23.572Z",
+      "id": "1ymmqyx",
+      "title": "Pokedaisy Now adds 3DS And DS Battle Zoom!!!",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1ymmqyx/pokedaisy_now_adds_3ds_and_ds_battle_zoom/",
+      "createdUtc": 1797460698,
+      "firstSeenAt": "2026-12-17T06:11:15.365Z",
       "status": "pending"
     },
     {
-      "id": "1yj77b2",
-      "title": "Call of Duty World At War",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yj77b2/call_of_duty_world_at_war/",
-      "createdUtc": 1797091676,
-      "firstSeenAt": "2026-12-13T06:12:23.572Z",
-      "status": "pending"
-    },
-    {
-      "id": "1yj89le",
-      "title": "I made a Widget - GigLeft",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yj89le/i_made_a_widget_gigleft/",
-      "createdUtc": 1797094586,
-      "firstSeenAt": "2026-12-13T06:12:23.572Z",
-      "status": "pending"
-    },
-    {
-      "id": "1yj92su",
-      "title": "A new Frontend to Try out",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yj92su/a_new_frontend_to_try_out/",
-      "createdUtc": 1797096736,
-      "firstSeenAt": "2026-12-13T06:12:23.572Z",
-      "status": "pending"
-    },
-    {
-      "id": "1yj9bqm",
-      "title": "Game log tracker: a new front end to try",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yj9bqm/game_log_tracker_a_new_front_end_to_try/",
-      "createdUtc": 1797097385,
-      "firstSeenAt": "2026-12-13T06:12:23.572Z",
-      "status": "pending"
-    },
-    {
-      "id": "1yja3da",
-      "title": "I built a speedrun timer for the AYN Thor’s bottom screen",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yja3da/i_built_a_speedrun_timer_for_the_ayn_thors_bottom/",
-      "createdUtc": 1797099418,
-      "firstSeenAt": "2026-12-13T06:12:23.572Z",
-      "status": "pending"
-    },
-    {
-      "id": "1yjbkmg",
-      "title": "Peanuts Native 0.2.1",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yjbkmg/peanuts_native_021/",
-      "createdUtc": 1797103408,
-      "firstSeenAt": "2026-12-13T06:12:23.572Z",
-      "status": "pending"
-    },
-    {
-      "id": "1yjc0d2",
-      "title": "Boxxy: an original Xbox emulator built for the Thor's two screens",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yjc0d2/boxxy_an_original_xbox_emulator_built_for_the/",
-      "createdUtc": 1797104623,
-      "firstSeenAt": "2026-12-13T06:12:23.572Z",
-      "status": "approved",
-      "slug": "boxxy",
-      "decidedAt": "2026-12-13T10:00:21.070Z"
-    },
-    {
-      "id": "1yjio5p",
-      "title": "DualScreen App For AYN Thor",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yjio5p/dualscreen_app_for_ayn_thor/",
-      "createdUtc": 1797124057,
-      "firstSeenAt": "2026-12-13T06:12:23.572Z",
-      "status": "pending"
-    },
-    {
-      "id": "1yjkot3",
-      "title": "DSnes 0.5.0: a live second screen for SNES games on dual-screen Android handhelds (AYN Thor, AYANEO Pocket DS)",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yjkot3/dsnes_050_a_live_second_screen_for_snes_games_on/",
-      "createdUtc": 1797130860,
-      "firstSeenAt": "2026-12-13T06:12:23.572Z",
-      "status": "pending"
-    },
-    {
-      "id": "1yjkqe2",
-      "title": "DSnes 0.4.0: a live second screen for SNES games on dual-screen Android handhelds (AYN Thor, AYANEO Pocket DS)",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yjkqe2/dsnes_040_a_live_second_screen_for_snes_games_on/",
-      "createdUtc": 1797131004,
-      "firstSeenAt": "2026-12-13T06:12:23.572Z",
-      "status": "pending"
-    },
-    {
-      "id": "1yjn80d",
-      "title": "AYN THOR holds 120fps constant on NEW droiddeck update! 720p",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yjn80d/ayn_thor_holds_120fps_constant_on_new_droiddeck/",
-      "createdUtc": 1797139546,
-      "firstSeenAt": "2026-12-13T06:12:23.572Z",
-      "status": "pending"
-    },
-    {
-      "id": "1yjqn6a",
-      "title": "I made a free 207-page retro-magazine guide to all 195 Peanuts Native supported games: ranked, reviewed, with critic scores",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yjqn6a/i_made_a_free_207page_retromagazine_guide_to_all/",
-      "createdUtc": 1797152450,
-      "firstSeenAt": "2026-12-14T06:16:38.483Z",
-      "status": "pending"
-    },
-    {
-      "id": "1yjsui3",
-      "title": "Store app for recomps and emulators on the Thor - tShop",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yjsui3/store_app_for_recomps_and_emulators_on_the_thor/",
-      "createdUtc": 1797161193,
-      "firstSeenAt": "2026-12-14T06:16:38.483Z",
-      "status": "pending"
-    },
-    {
-      "id": "1yk5jzb",
-      "title": "Hybrid PS and Nintendo Buttons",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yk5jzb/hybrid_ps_and_nintendo_buttons/",
-      "createdUtc": 1797196742,
-      "firstSeenAt": "2026-12-14T06:16:38.483Z",
-      "status": "pending"
-    },
-    {
-      "id": "1yk7i49",
-      "title": "METROIDVANIA ASMR",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yk7i49/metroidvania_asmr/",
-      "createdUtc": 1797202253,
-      "firstSeenAt": "2026-12-14T06:16:38.483Z",
-      "status": "pending"
-    },
-    {
-      "id": "1yk7rtm",
-      "title": "An update on Avalon, the Android launcher",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yk7rtm/an_update_on_avalon_the_android_launcher/",
-      "createdUtc": 1797203034,
-      "firstSeenAt": "2026-12-14T06:16:38.483Z",
-      "status": "pending"
-    },
-    {
-      "id": "1ykb1w0",
-      "title": "Super Smash Brothers BrawlRecompiled-Android Release 0.5.13",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1ykb1w0/super_smash_brothers_brawlrecompiledandroid/",
-      "createdUtc": 1797212848,
-      "firstSeenAt": "2026-12-14T06:16:38.483Z",
-      "status": "pending"
-    },
-    {
-      "id": "1ykd747",
-      "title": "Customization",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1ykd747/customization/",
-      "createdUtc": 1797219762,
-      "firstSeenAt": "2026-12-14T06:16:38.483Z",
-      "status": "pending"
-    },
-    {
-      "id": "1ykdhu9",
-      "title": "Saints row 1 xendroid",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1ykdhu9/saints_row_1_xendroid/",
-      "createdUtc": 1797220747,
-      "firstSeenAt": "2026-12-14T06:16:38.483Z",
-      "status": "pending"
-    },
-    {
-      "id": "1ykfjfk",
-      "title": "cemu android perf - fork for real fps, thor build included",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1ykfjfk/cemu_android_perf_fork_for_real_fps_thor_build/",
-      "createdUtc": 1797227727,
-      "firstSeenAt": "2026-12-14T06:16:38.483Z",
-      "status": "pending"
-    },
-    {
-      "id": "1ykhifw",
-      "title": "AynRamScript 9.1 is out",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1ykhifw/aynramscript_91_is_out/",
-      "createdUtc": 1797235136,
-      "firstSeenAt": "2026-12-15T06:12:04.979Z",
-      "status": "pending"
-    },
-    {
-      "id": "1ykk902",
-      "title": "3comp: An app to recompile ANY 3DS game to run natively on Android, with enhancements",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1ykk902/3comp_an_app_to_recompile_any_3ds_game_to_run/",
-      "createdUtc": 1797245984,
-      "firstSeenAt": "2026-12-15T06:12:04.979Z",
-      "status": "pending"
-    },
-    {
-      "id": "1yknylu",
-      "title": "I made a free RetroAchievements tracker + game launcher for Android handhelds (built for the AYN Thor's two screens but works with one screen too)",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yknylu/i_made_a_free_retroachievements_tracker_game/",
-      "createdUtc": 1797257723,
-      "firstSeenAt": "2026-12-15T06:12:04.979Z",
-      "status": "pending"
-    },
-    {
-      "id": "1ykrd2c",
-      "title": "Which system is eating your SD card? Free widget for the Thor that shows it",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1ykrd2c/which_system_is_eating_your_sd_card_free_widget/",
-      "createdUtc": 1797266105,
-      "firstSeenAt": "2026-12-15T06:12:04.979Z",
-      "status": "pending"
-    },
-    {
-      "id": "1ykwwof",
-      "title": "Fanmake Pokemon Maps v8.2",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1ykwwof/fanmake_pokemon_maps_v82/",
-      "createdUtc": 1797279199,
-      "firstSeenAt": "2026-12-15T06:12:04.979Z",
-      "status": "pending"
-    },
-    {
-      "id": "1ykz75v",
-      "title": "BATTLE NETWORK MAXXING",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1ykz75v/battle_network_maxxing/",
-      "createdUtc": 1797285002,
-      "firstSeenAt": "2026-12-15T06:12:04.979Z",
-      "status": "pending"
-    },
-    {
-      "id": "1yl3kbo",
-      "title": "Minimalist bottom screen launcher specifically for the THOR -Abyss",
-      "permalink": "https://www.reddit.com/r/AynThor/comments/1yl3kbo/minimalist_bottom_screen_launcher_specifically/",
-      "createdUtc": 1797296840,
-      "firstSeenAt": "2026-12-15T06:12:04.979Z",
+      "id": "1ymnzxx",
+      "title": "PocketLauncher, a dual screen android launcher",
+      "permalink": "https://www.reddit.com/r/AynThor/comments/1ymnzxx/pocketlauncher_a_dual_screen_android_launcher/",
+      "createdUtc": 1797464162,
+      "firstSeenAt": "2026-12-17T06:11:15.365Z",
       "status": "pending"
     }
   ]
