@@ -29,23 +29,23 @@ tags:
 
 ## Description
 
-Paint Splash is an open-source (MPL-2.0) native Android port of Paper Mario: Color Splash (Wii U), made by static recompilation: the game's PowerPC code is recompiled to native ARM code, the Wii U system libraries it uses are reimplemented, and its graphics run on Vulkan. **Version 0.0.1 is the initial beta release:** the game is playable on the AYN Thor, but bugs are expected and some features are missing. Back up your game save before updating.
+Paint Splash is an open-source (MPL-2.0) native Android port of Paper Mario: Color Splash (Wii U), made by static recompilation: the game's PowerPC code is recompiled to native ARM code, the Wii U system libraries it uses are reimplemented, and its graphics run on Vulkan. **Version 0.1.0 is the current beta release:** the game is playable on the AYN Thor, but bugs are expected and some features are missing. Back up your game save before updating.
 
 - **Dual screen:** the TV picture on the top screen, the GamePad picture with touch on the bottom screen.
 - **On-device compile:** the game code is compiled on the device at first setup.
 - **GPU drivers:** the Qualcomm system driver, the bundled Turnip driver, or your own Turnip driver package.
 - **Frame generation:** LSFG frame generation (about 60 fps) with the Lossless.dll from your own copy of Lossless Scaling.
 - **Resolution scaling** per screen.
-- **Backup and restore** of your game save.
+- **Save states** and **backup and restore** of your game save and settings.
 
 ## Requirements
 
-- Your own decrypted copy of the game, as a `.wua` archive or a game folder. The app contains no game files; setup checks the game's executable and refuses unknown versions.
+- Your own decrypted copy of the game (USA, Europe or Japan), as a `.wua` archive. The app contains no game files; setup checks the game's executable and refuses unknown versions.
 
 ## Setup guide
 
 1. Download the APK from the [releases page](https://github.com/SomeComputerGuy/paintsplash/releases) and install it.
-2. Open the app and pick your `.wua` archive or game folder.
+2. Open the app and pick your `.wua` archive, or the folder it is in.
 3. Wait while the app compiles the game code; this runs once at first setup.
 4. For frame generation, use **Select Lossless.dll** in the app's options.
 
@@ -63,6 +63,5 @@ In the menu under Graphics:
 ## Known issues
 
 - This is a beta: bugs are expected.
-- No save states yet.
-- The first-setup compile uses a lot of memory: Android may close other apps meanwhile, and resuming a cancelled compile can fail (remove the game files and set up again).
-- Only the USA release is verified; the European and Japanese releases are not tested yet.
+- Save states may have issues: after loading one, some textures can look wrong.
+- The game cannot be paused while the options menu is open.
