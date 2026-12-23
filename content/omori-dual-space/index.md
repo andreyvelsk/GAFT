@@ -15,12 +15,11 @@ media:
   - type: "image"
     url: "/content/omori-dual-space/deeds.webp"
 tags:
+  - rpg maker
   - rpg
-  - android
-  - dual screen
-  - companion
-  - steam
   - touch controls
+  - map
+  - achievements
 ---
 
 ## Description
