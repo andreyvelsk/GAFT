@@ -77,6 +77,12 @@ export interface GithubSettings {
   /** Number of projects per LLM batch. */
   batchSize: number;
 
+  /**
+   * Minimum star count of a discovered repository; repositories with fewer
+   * stars are dropped by the deterministic prefilter (`0` disables it).
+   */
+  minStars: number;
+
   /** Keyword queries of the repository search. */
   queries: readonly string[];
 

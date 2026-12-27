@@ -28,6 +28,13 @@ export const DEFAULT_LOOKBACK_HOURS = 24;
 /** Default number of projects per LLM batch. */
 export const DEFAULT_BATCH_SIZE = 10;
 
+/**
+ * Default minimum star count of a discovered repository. Repositories with
+ * fewer stars are dropped by the deterministic prefilter before the LLM
+ * filter agent runs. `0` disables the prefilter.
+ */
+export const DEFAULT_MIN_STARS = 10;
+
 /** Default project limit per run (0 = unlimited). */
 export const DEFAULT_MAX_PROJECTS = 0;
 

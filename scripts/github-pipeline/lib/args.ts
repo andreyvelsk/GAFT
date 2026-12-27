@@ -163,6 +163,9 @@ export function parseArgs(argv: readonly string[]): CliArgs {
       case '--limit':
         args.maxProjects = parseNonNegativeInt(value(), flag);
         break;
+      case '--min-stars':
+        args.minStars = parseNonNegativeInt(value(), flag);
+        break;
       case '--queries':
         args.queries = value()
           .split(';')
@@ -324,6 +327,7 @@ export function applyArgs(config: AppConfig, args: CliArgs): AppConfig {
       lookbackHours: args.lookbackHours ?? config.github.lookbackHours,
       batchSize: args.batchSize ?? config.github.batchSize,
       maxProjects: args.maxProjects ?? config.github.maxProjects,
+      minStars: args.minStars ?? config.github.minStars,
       ...(args.queries !== undefined ? { queries: args.queries } : {}),
       ...(args.dryRun !== undefined ? { dryRun: args.dryRun } : {}),
       ...(args.mode !== undefined ? { mode: args.mode } : {}),
@@ -360,6 +364,7 @@ Usage:
 Discovery window:
   --hours <n>               Lookback window in hours (default: 24)
   --max-projects <n>         Max projects to process, 0 = unlimited (default: 0)
+  --min-stars <n>           Min repository stars, 0 = prefilter off (default: 10)
   --queries <q1;q2>          Semicolon-separated keyword queries
   --batch-size <n>           Projects per LLM batch (default: 10)
 
@@ -411,6 +416,6 @@ Misc:
   -h, --help                Show this help
 
 Every option overrides the corresponding environment variable
-(GITHUB_LOOKBACK_HOURS, GITHUB_MAX_PROJECTS, GITHUB_QUERIES,
+(GITHUB_LOOKBACK_HOURS, GITHUB_MAX_PROJECTS, GITHUB_MIN_STARS, GITHUB_QUERIES,
 GITHUB_<AGENT>_BACKEND, GITHUB_<AGENT>_MODEL, GITHUB_<AGENT>_THRESHOLD, …).
 `;
