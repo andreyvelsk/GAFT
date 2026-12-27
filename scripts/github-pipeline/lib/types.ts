@@ -15,6 +15,9 @@ export interface CliArgs {
   /** Maximum number of projects per run (0 = unlimited). */
   maxProjects?: number;
 
+  /** Minimum star count of a repository (0 = prefilter disabled). */
+  minStars?: number;
+
   /** Keyword queries of the repository search (`;`-separated). */
   queries?: string[];
 

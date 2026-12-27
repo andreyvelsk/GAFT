@@ -6,6 +6,7 @@ import {
   DEFAULT_DECISIONS_MODEL,
   DEFAULT_LOOKBACK_HOURS,
   DEFAULT_MAX_PROJECTS,
+  DEFAULT_MIN_STARS,
   DEFAULT_MODELS,
   DEFAULT_PIPELINE_MODE,
   DEFAULT_QUERIES,
@@ -67,6 +68,11 @@ const envSchema = z.object({
     .int()
     .nonnegative()
     .default(DEFAULT_MAX_PROJECTS),
+  GITHUB_MIN_STARS: z.coerce
+    .number()
+    .int()
+    .nonnegative()
+    .default(DEFAULT_MIN_STARS),
   GITHUB_QUERIES: z.string().default(DEFAULT_QUERIES.join(QUERIES_SEPARATOR)),
   GITHUB_DRY_RUN: booleanEnv('false'),
   GITHUB_TAGS_ALLOW_NEW: booleanEnv('true'),
@@ -113,6 +119,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     GITHUB_LOOKBACK_HOURS: envValue(env, 'GITHUB_LOOKBACK_HOURS'),
     GITHUB_BATCH_SIZE: envValue(env, 'GITHUB_BATCH_SIZE'),
     GITHUB_MAX_PROJECTS: envValue(env, 'GITHUB_MAX_PROJECTS'),
+    GITHUB_MIN_STARS: envValue(env, 'GITHUB_MIN_STARS'),
     GITHUB_QUERIES: envValue(env, 'GITHUB_QUERIES'),
     GITHUB_DRY_RUN: envValue(env, 'GITHUB_DRY_RUN'),
     GITHUB_TAGS_ALLOW_NEW: envValue(env, 'GITHUB_TAGS_ALLOW_NEW'),
@@ -164,6 +171,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
       lookbackHours: parsed.GITHUB_LOOKBACK_HOURS,
       batchSize: parsed.GITHUB_BATCH_SIZE,
       maxProjects: parsed.GITHUB_MAX_PROJECTS,
+      minStars: parsed.GITHUB_MIN_STARS,
       queries: queries.length > 0 ? queries : [...DEFAULT_QUERIES],
       dryRun: parsed.GITHUB_DRY_RUN,
       tagsAllowNew: parsed.GITHUB_TAGS_ALLOW_NEW,

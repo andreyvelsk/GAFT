@@ -27,6 +27,7 @@ describe('loadConfig', () => {
 
     expect(cfg.github.lookbackHours).toBe(24);
     expect(cfg.github.maxProjects).toBe(0);
+    expect(cfg.github.minStars).toBe(10);
     expect(cfg.github.batchSize).toBe(10);
     expect(cfg.github.dryRun).toBe(false);
     expect(cfg.github.mode).toBe('review');
@@ -48,6 +49,7 @@ describe('loadConfig', () => {
       ...baseEnv(),
       GITHUB_LOOKBACK_HOURS: '48',
       GITHUB_MAX_PROJECTS: '5',
+      GITHUB_MIN_STARS: '25',
       GITHUB_BATCH_SIZE: '3',
       GITHUB_QUERIES: '"ayn thor";"retroid duo"',
       GITHUB_FILTER_BACKEND: 'jev',
@@ -63,6 +65,7 @@ describe('loadConfig', () => {
 
     expect(cfg.github.lookbackHours).toBe(48);
     expect(cfg.github.maxProjects).toBe(5);
+    expect(cfg.github.minStars).toBe(25);
     expect(cfg.github.batchSize).toBe(3);
     expect(cfg.github.queries).toEqual(['"ayn thor"', '"retroid duo"']);
     expect(cfg.backends).toEqual({
@@ -93,5 +96,10 @@ describe('loadConfig', () => {
     expect(() =>
       loadConfig({ ...baseEnv(), GITHUB_FILTER_THRESHOLD: '1.5' }),
     ).toThrow();
+  });
+
+  it('accepts zero as the disabled star prefilter', () => {
+    const cfg = loadConfig({ ...baseEnv(), GITHUB_MIN_STARS: '0' });
+    expect(cfg.github.minStars).toBe(0);
   });
 });

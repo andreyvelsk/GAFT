@@ -40,7 +40,9 @@ describe('runFetchStage', () => {
   it('normalizes the discovered repositories into entries', async () => {
     const result = await runFetchStage({
       now: NOW,
-      fetchProjects: () => Promise.resolve([repo(), repo({ full_name: 'other/x' })]),
+      minStars: 0,
+      fetchProjects: () =>
+        Promise.resolve([repo(), repo({ full_name: 'other/x' })]),
     });
 
     expect(result.fetched).toBe(2);
@@ -51,9 +53,51 @@ describe('runFetchStage', () => {
     expect(result.dropped).toEqual([]);
   });
 
+  it('drops the repositories below the star threshold', async () => {
+    const result = await runFetchStage({
+      now: NOW,
+      minStars: 10,
+      fetchProjects: () =>
+        Promise.resolve([
+          repo({ full_name: 'a/popular', stargazers_count: 42 }),
+          repo({ full_name: 'b/quiet', stargazers_count: 3 }),
+        ]),
+    });
+
+    expect(result.entries.map((entry) => entry.id)).toEqual(['a/popular']);
+    expect(result.dropped).toHaveLength(1);
+    expect(result.dropped[0]?.entry.id).toBe('b/quiet');
+    expect(result.dropped[0]?.reason).toBe('prefilter: 3 stars < 10');
+  });
+
+  it('keeps the boundary repository with exactly the minimum stars', async () => {
+    const result = await runFetchStage({
+      now: NOW,
+      minStars: 10,
+      fetchProjects: () =>
+        Promise.resolve([repo({ full_name: 'a/boundary', stargazers_count: 10 })]),
+    });
+
+    expect(result.entries.map((entry) => entry.id)).toEqual(['a/boundary']);
+    expect(result.dropped).toEqual([]);
+  });
+
+  it('disables the prefilter when minStars is zero', async () => {
+    const result = await runFetchStage({
+      now: NOW,
+      minStars: 0,
+      fetchProjects: () =>
+        Promise.resolve([repo({ full_name: 'a/quiet', stargazers_count: 0 })]),
+    });
+
+    expect(result.entries.map((entry) => entry.id)).toEqual(['a/quiet']);
+    expect(result.dropped).toEqual([]);
+  });
+
   it('applies the maxProjects limit and reports the overflow as dropped', async () => {
     const result = await runFetchStage({
       now: NOW,
+      minStars: 0,
       maxProjects: 1,
       fetchProjects: () =>
         Promise.resolve([
@@ -64,15 +108,17 @@ describe('runFetchStage', () => {
     });
 
     expect(result.entries.map((entry) => entry.id)).toEqual(['a/one']);
-    expect(result.dropped.map((entry) => entry.id)).toEqual([
+    expect(result.dropped.map((drop) => drop.entry.id)).toEqual([
       'b/two',
       'c/three',
     ]);
+    expect(result.dropped[0]?.reason).toBe('fetch: max-projects limit');
   });
 
   it('keeps every project when maxProjects is zero', async () => {
     const result = await runFetchStage({
       now: NOW,
+      minStars: 0,
       maxProjects: 0,
       fetchProjects: () =>
         Promise.resolve([repo({ full_name: 'a/one' }), repo({ full_name: 'b/two' })]),

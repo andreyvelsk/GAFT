@@ -17,12 +17,14 @@ function makeConfig(overrides: Partial<AppConfig['github']> = {}): AppConfig {
 }
 
 describe('parseArgs', () => {
-  it('parses the window, limit and queries', () => {
+  it('parses the window, limit, star prefilter and queries', () => {
     const args = parseArgs([
       '--hours',
       '48',
       '--max-projects',
       '10',
+      '--min-stars',
+      '25',
       '--queries',
       '"ayn thor";aynthor',
       '--batch-size',
@@ -31,6 +33,7 @@ describe('parseArgs', () => {
 
     expect(args.lookbackHours).toBe(48);
     expect(args.maxProjects).toBe(10);
+    expect(args.minStars).toBe(25);
     expect(args.queries).toEqual(['"ayn thor"', 'aynthor']);
     expect(args.batchSize).toBe(5);
   });
@@ -106,6 +109,7 @@ describe('applyArgs', () => {
       help: false,
       lookbackHours: 12,
       maxProjects: 2,
+      minStars: 50,
       mode: 'full',
       filterBackend: 'jev',
       filterThreshold: 0.4,
@@ -115,6 +119,7 @@ describe('applyArgs', () => {
 
     expect(cfg.github.lookbackHours).toBe(12);
     expect(cfg.github.maxProjects).toBe(2);
+    expect(cfg.github.minStars).toBe(50);
     expect(cfg.github.mode).toBe('full');
     expect(cfg.backends.filter).toBe('jev');
     expect(cfg.thresholds.filter).toBe(0.4);
