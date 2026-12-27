@@ -1,0 +1,418 @@
+name: GitHub pipeline
+
+# Deterministic GitHub discovery pipeline: find repositories for dual-screen
+# Android handhelds created within the lookback window, run the LLM agents and,
+# when relevant candidates or new/updated pages appear, commit them to a single
+# long-lived branch and open/update a pull request into `main`.
+#
+# The script itself only writes files into the working tree; branch/commit/PR
+# handling lives here (mirrors reddit-pipeline.yml).
+
+on:
+  schedule:
+    # Once a day at 06:30 UTC (after the reddit pipeline at 06:00 UTC).
+    - cron: '30 6 * * *'
+  workflow_dispatch:
+    inputs:
+      # --- Run mode ---
+      mode:
+        description: 'Pipeline mode: review (ledger only) or full (create/update pages)'
+        type: choice
+        options:
+          - review
+          - full
+        default: review
+      dry_run:
+        description: 'Dry run: do not write any files'
+        type: boolean
+        default: false
+      # --- Discovery window ---
+      lookback_hours:
+        description: 'Lookback window in hours'
+        type: string
+        default: '24'
+      max_projects:
+        description: 'Max projects to process (0 = no limit)'
+        type: string
+        default: '0'
+      queries:
+        description: 'Semicolon-separated keyword queries (empty = built-in defaults)'
+        type: string
+        default: ''
+      batch_size:
+        description: 'Projects per LLM batch'
+        type: string
+        default: '10'
+      # --- Decision backends (filter / match / category) ---
+      backend:
+        description: 'Decision backend for all agents: jev|llm'
+        type: string
+        default: 'llm'
+      filter_backend:
+        description: 'Backend for the filter agent: jev|llm'
+        type: string
+        default: 'llm'
+      match_backend:
+        description: 'Backend for the match agent: jev|llm'
+        type: string
+        default: 'llm'
+      category_backend:
+        description: 'Backend for the category agent: jev|llm'
+        type: string
+        default: 'llm'
+      decisions_base_url:
+        description: 'Jev (System One) base URL'
+        type: string
+        default: 'https://openrouter.ai/api'
+      decisions_model:
+        description: 'Jev (System One) model'
+        type: string
+        default: 'typesafe/jev-1.13'
+      # --- Models ---
+      model:
+        description: 'Model for all agents'
+        type: string
+        default: '~deepseek/deepseek-v4-flash-latest'
+      filter_model:
+        description: 'Model for the filter agent'
+        type: string
+        default: '~deepseek/deepseek-v4-flash-latest'
+      match_model:
+        description: 'Model for the match agent'
+        type: string
+        default: '~deepseek/deepseek-v4-flash-latest'
+      create_model:
+        description: 'Model for the create agent'
+        type: string
+        default: '~deepseek/deepseek-v4-flash-latest'
+      update_model:
+        description: 'Model for the update agent'
+        type: string
+        default: '~deepseek/deepseek-v4-flash-latest'
+      category_model:
+        description: 'Model for the category agent'
+        type: string
+        default: '~deepseek/deepseek-v4-flash-latest'
+      # --- Thresholds (0..1) ---
+      threshold:
+        description: 'Threshold for all agents'
+        type: string
+        default: '0.8'
+      filter_threshold:
+        description: 'Threshold for the filter agent'
+        type: string
+        default: '0.8'
+      match_threshold:
+        description: 'Threshold for the match agent'
+        type: string
+        default: '0.8'
+      category_threshold:
+        description: 'Threshold for the category agent'
+        type: string
+        default: '0.8'
+      # --- Pull request ---
+      pr_branch:
+        description: 'Branch to create/update for the pull request'
+        type: string
+        default: 'github-pipeline/auto'
+      # --- Misc ---
+      now:
+        description: 'Reference time for the discovery window, ISO-8601 (empty = now)'
+        type: string
+        default: ''
+
+# Needed to push the automation branch, open/update the pull request and
+# create/find the labels applied to it (labels use the Issues API).
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+# Never run two pipeline jobs at once: they share the same PR branch.
+concurrency:
+  group: github-pipeline
+  cancel-in-progress: false
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    env:
+      # --- OpenRouter (secret) ---
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      # --- Non-secret configuration (Repository variables) ---
+      # Empty values fall back to the defaults in shared/lib/constants.ts.
+      OPENROUTER_BASE_URL: ${{ vars.OPENROUTER_BASE_URL }}
+      OPENROUTER_DEFAULT_MODEL: ${{ vars.OPENROUTER_DEFAULT_MODEL }}
+      GITHUB_FILTER_MODEL: ${{ vars.GITHUB_FILTER_MODEL }}
+      GITHUB_MATCH_MODEL: ${{ vars.GITHUB_MATCH_MODEL }}
+      GITHUB_CREATE_MODEL: ${{ vars.GITHUB_CREATE_MODEL }}
+      GITHUB_UPDATE_MODEL: ${{ vars.GITHUB_UPDATE_MODEL }}
+      GITHUB_CATEGORY_MODEL: ${{ vars.GITHUB_CATEGORY_MODEL }}
+      GITHUB_QUERIES: ${{ vars.GITHUB_QUERIES }}
+      GITHUB_LOOKBACK_HOURS: ${{ vars.GITHUB_LOOKBACK_HOURS }}
+      GITHUB_BATCH_SIZE: ${{ vars.GITHUB_BATCH_SIZE }}
+      # Manual dispatch inputs override the repository variables.
+      GITHUB_MAX_PROJECTS: ${{ github.event.inputs.max_projects || vars.GITHUB_MAX_PROJECTS }}
+      GITHUB_DRY_RUN: ${{ github.event.inputs.dry_run || vars.GITHUB_DRY_RUN }}
+      GITHUB_MODE: ${{ github.event.inputs.mode || vars.GITHUB_MODE || 'review' }}
+      # --- Pull request ---
+      PR_BRANCH: ${{ github.event.inputs.pr_branch || vars.GITHUB_PR_BRANCH || 'github-pipeline/auto' }}
+      PR_BASE: ${{ vars.GITHUB_PR_BASE || 'main' }}
+      PR_LABELS: ${{ vars.GITHUB_PR_LABELS || 'automation,github' }}
+      # --- GitHub API (provided automatically by Actions) ---
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          cache: yarn
+          cache-dependency-path: yarn.lock
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Configure git user
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+      - name: Switch to the automation branch
+        run: |
+          git fetch origin "$PR_BRANCH" || true
+          if git rev-parse --verify --quiet "origin/$PR_BRANCH" >/dev/null; then
+            git checkout -B "$PR_BRANCH" "origin/$PR_BRANCH"
+          else
+            git checkout -B "$PR_BRANCH"
+          fi
+
+      - name: Merge the base branch into the automation branch
+        run: |
+          # Keep the long-lived automation branch up to date with `main`.
+          # The merge is best-effort: if it conflicts (or cannot be performed),
+          # abort it and continue — the pipeline run itself must still happen.
+          git fetch origin "$PR_BASE" || true
+          if git merge "origin/$PR_BASE" --no-edit; then
+            echo "Merged origin/$PR_BASE into $PR_BRANCH."
+          else
+            echo "::warning::Merge of origin/$PR_BASE into $PR_BRANCH conflicts — skipping the merge, continuing the run."
+            git merge --abort || true
+          fi
+
+      - name: Check dry-run mode
+        run: |
+          case "$(echo "$GITHUB_DRY_RUN" | tr '[:upper:]' '[:lower:]')" in
+            true|1|yes)
+              echo "::warning::GITHUB_DRY_RUN is enabled — the pipeline will not write any files and no pull request will be created."
+              ;;
+          esac
+
+      - name: Detect pull request state
+        id: pr_state
+        run: |
+          open_pr="$(gh pr list --head "$PR_BRANCH" --state open --json number --jq '.[0].number')"
+          if [ -n "$open_pr" ]; then
+            echo "existing=true" >> "$GITHUB_OUTPUT"
+            echo "Open pull request #$open_pr already exists; preserving plans/ files."
+          else
+            echo "existing=false" >> "$GITHUB_OUTPUT"
+            echo "No open pull request exists; the next run will create a fresh report."
+          fi
+
+      - name: Clear stale pipeline reports for a new pull request
+        if: steps.pr_state.outputs.existing == 'false'
+        run: |
+          # Reports are run artifacts, not durable state. The review ledger is
+          # also reset here because a new PR must not inherit old decisions.
+          rm -f \
+            plans/github-pipeline-report.json \
+            plans/github-pipeline-report.md \
+            plans/github-pipeline-review.json \
+            plans/github-pipeline-review.md
+
+      - name: Run the github pipeline
+        env:
+          # Manual dispatch inputs. Empty values are skipped so the CLI falls
+          # back to the repository variables / defaults.
+          IN_MODE: ${{ github.event.inputs.mode }}
+          IN_DRY_RUN: ${{ github.event.inputs.dry_run }}
+          IN_LOOKBACK_HOURS: ${{ github.event.inputs.lookback_hours }}
+          IN_MAX_PROJECTS: ${{ github.event.inputs.max_projects }}
+          IN_QUERIES: ${{ github.event.inputs.queries }}
+          IN_BATCH_SIZE: ${{ github.event.inputs.batch_size }}
+          IN_BACKEND: ${{ github.event.inputs.backend }}
+          IN_FILTER_BACKEND: ${{ github.event.inputs.filter_backend }}
+          IN_MATCH_BACKEND: ${{ github.event.inputs.match_backend }}
+          IN_CATEGORY_BACKEND: ${{ github.event.inputs.category_backend }}
+          IN_DECISIONS_BASE_URL: ${{ github.event.inputs.decisions_base_url }}
+          IN_DECISIONS_MODEL: ${{ github.event.inputs.decisions_model }}
+          IN_MODEL: ${{ github.event.inputs.model }}
+          IN_FILTER_MODEL: ${{ github.event.inputs.filter_model }}
+          IN_MATCH_MODEL: ${{ github.event.inputs.match_model }}
+          IN_CREATE_MODEL: ${{ github.event.inputs.create_model }}
+          IN_UPDATE_MODEL: ${{ github.event.inputs.update_model }}
+          IN_CATEGORY_MODEL: ${{ github.event.inputs.category_model }}
+          IN_THRESHOLD: ${{ github.event.inputs.threshold }}
+          IN_FILTER_THRESHOLD: ${{ github.event.inputs.filter_threshold }}
+          IN_MATCH_THRESHOLD: ${{ github.event.inputs.match_threshold }}
+          IN_CATEGORY_THRESHOLD: ${{ github.event.inputs.category_threshold }}
+          IN_NOW: ${{ github.event.inputs.now }}
+        run: |
+          # Build the CLI arguments; empty inputs are skipped so the CLI falls
+          # back to the repository variables / defaults.
+          args=()
+          add() { if [ -n "$2" ]; then args+=("$1" "$2"); fi; }
+
+          add --mode "$IN_MODE"
+          add --hours "$IN_LOOKBACK_HOURS"
+          add --max-projects "$IN_MAX_PROJECTS"
+          add --queries "$IN_QUERIES"
+          add --batch-size "$IN_BATCH_SIZE"
+          add --backend "$IN_BACKEND"
+          add --filter-backend "$IN_FILTER_BACKEND"
+          add --match-backend "$IN_MATCH_BACKEND"
+          add --category-backend "$IN_CATEGORY_BACKEND"
+          add --decisions-base-url "$IN_DECISIONS_BASE_URL"
+          add --decisions-model "$IN_DECISIONS_MODEL"
+          add --model "$IN_MODEL"
+          add --filter-model "$IN_FILTER_MODEL"
+          add --match-model "$IN_MATCH_MODEL"
+          add --create-model "$IN_CREATE_MODEL"
+          add --update-model "$IN_UPDATE_MODEL"
+          add --category-model "$IN_CATEGORY_MODEL"
+          add --threshold "$IN_THRESHOLD"
+          add --filter-threshold "$IN_FILTER_THRESHOLD"
+          add --match-threshold "$IN_MATCH_THRESHOLD"
+          add --category-threshold "$IN_CATEGORY_THRESHOLD"
+          add --now "$IN_NOW"
+
+          case "$(echo "$IN_DRY_RUN" | tr '[:upper:]' '[:lower:]')" in
+            true|1|yes) args+=(--dry-run) ;;
+            false|0|no) args+=(--no-dry-run) ;;
+          esac
+
+          echo "Running: npx tsx scripts/github-pipeline/index.ts ${args[*]}"
+          npx tsx scripts/github-pipeline/index.ts "${args[@]}"
+
+      - name: Detect content changes
+        id: changes
+        run: |
+          # content/, public/, lib/tags.ts and the review ledger are committed;
+          # the run report is an artifact and must not trigger a pull request
+          # on its own.
+          status="$(git status --porcelain content/ public/ lib/tags.ts plans/github-pipeline-review.json plans/github-pipeline-review.md)"
+          echo "git status (content/, public/, lib/tags.ts, review ledger):"
+          echo "${status:-<clean>}"
+          if [ -n "$status" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit and push
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          git add content/ public/ lib/tags.ts
+          for f in plans/github-pipeline-review.json plans/github-pipeline-review.md; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          if [ "$GITHUB_MODE" = "review" ]; then
+            git commit -m "chore(github): update review ledger from repository discovery"
+          else
+            git commit -m "chore(github): update project pages from repository discovery"
+          fi
+          git push -u origin "$PR_BRANCH"
+
+      - name: Ensure PR labels exist
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          IFS=',' read -ra labels <<< "$PR_LABELS"
+          for label in "${labels[@]}"; do
+            trimmed="$(echo "$label" | xargs)"
+            [ -n "$trimmed" ] && gh label create "$trimmed" --force >/dev/null 2>&1 || true
+          done
+
+      - name: Open or update the pull request
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          if [ "$GITHUB_MODE" = "review" ]; then
+            title="chore(github): review ledger update"
+          else
+            title="chore(github): automated project pages update"
+          fi
+          body_file="$(mktemp)"
+          {
+            echo "Automated update generated by the GitHub discovery pipeline."
+            echo ""
+            if [ -f plans/github-pipeline-review.md ]; then
+              cat plans/github-pipeline-review.md
+              echo ""
+            fi
+            if [ -f plans/github-pipeline-report.md ]; then
+              cat plans/github-pipeline-report.md
+            else
+              echo "_Run report is available as the \`github-pipeline-report\` artifact._"
+            fi
+            echo ""
+            echo "---"
+            echo ""
+            echo "- Branch: \`$PR_BRANCH\`"
+            echo "- Base: \`$PR_BASE\`"
+            echo ""
+            echo "Review the changes and merge manually."
+            echo ""
+            echo "To approve repositories, comment \`/approved <owner/repo> [<owner/repo> ...]\` on this pull request."
+            echo ""
+            echo "To drop generated pages, comment \`/reject <slug> [<slug> ...]\` on this pull request."
+          } > "$body_file"
+
+          # Only an OPEN pull request should be updated. `gh pr view <branch>`
+          # also resolves merged/closed PRs, so after a previous PR for this
+          # branch was merged it would make us edit that merged PR instead of
+          # opening a new one.
+          open_pr="$(gh pr list --head "$PR_BRANCH" --state open --json number --jq '.[0].number' 2>/dev/null || true)"
+          if [ -n "$open_pr" ]; then
+            gh pr edit "$open_pr" --title "$title" --body-file "$body_file"
+          else
+            gh pr create \
+              --base "$PR_BASE" \
+              --head "$PR_BRANCH" \
+              --title "$title" \
+              --body-file "$body_file" \
+              --label "$PR_LABELS"
+          fi
+
+      - name: Publish run report to the job summary
+        if: always()
+        run: |
+          if [ -f plans/github-pipeline-report.md ]; then
+            cat plans/github-pipeline-report.md >> "$GITHUB_STEP_SUMMARY"
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -f plans/github-pipeline-report.json ]; then
+            {
+              echo '<details><summary>Raw JSON report</summary>'
+              echo ''
+              echo '```json'
+              cat plans/github-pipeline-report.json
+              echo '```'
+              echo ''
+              echo '</details>'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload run report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: github-pipeline-report
+          path: |
+            plans/github-pipeline-report.json
+            plans/github-pipeline-report.md
+          if-no-files-found: warn
