@@ -9,6 +9,12 @@ export interface FetchStageOptions {
   /** Maximum number of projects to keep, 0 = unlimited. */
   maxProjects?: number;
 
+  /**
+   * Minimum star count of a repository; repositories with fewer stars are
+   * dropped by the prefilter. `0` disables the prefilter (default: 10).
+   */
+  minStars?: number;
+
   /** Keyword queries of the repository search. */
   queries?: readonly string[];
 
@@ -31,6 +37,15 @@ export interface FetchStageOptions {
   fetchProjectByRef?: (ref: RepoRef) => Promise<RawGithubRepo | null>;
 }
 
+/** A repository dropped by the star prefilter. */
+export interface DroppedProject {
+  /** The normalized entry of the dropped repository. */
+  entry: ReportEntry;
+
+  /** Human-readable reason for dropping. */
+  reason: string;
+}
+
 /** A repository reference that could not be fetched. */
 export interface FetchStageError {
   /** The `owner/repo` reference. */
@@ -51,8 +66,8 @@ export interface FetchStageResult {
   /** Normalized entries, limited by `maxProjects`. */
   entries: ReportEntry[];
 
-  /** Projects dropped by the `maxProjects` limit (kept for the report). */
-  dropped: ReportEntry[];
+  /** Projects dropped by the star prefilter (kept for the report). */
+  dropped: DroppedProject[];
 
   /** References that could not be fetched (approve mode). */
   errors: FetchStageError[];

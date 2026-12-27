@@ -24,6 +24,15 @@ understand: `title` = repo name, `selftext` = description + topics,
 `create` agent fetches the README, releases and other research on its own, as
 it does for Reddit posts.
 
+## Star prefilter
+
+Before the LLM filter agent runs, a deterministic prefilter drops the
+repositories with fewer stars than `GITHUB_MIN_STARS` (default: **10**,
+`0` disables it; CLI: `--min-stars <n>`). Dropped repositories are recorded in
+the run report with a `prefilter: <n> stars < <min>` reason, so the decision is
+transparent. The prefilter is skipped in approve mode — an explicitly approved
+repository is always processed.
+
 ## Modes
 
 The pipeline supports the same modes as the reddit pipeline:

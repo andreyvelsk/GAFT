@@ -535,6 +535,7 @@ export async function runPipeline(
   const fetchOptions: FetchStageOptions = {
     lookbackHours: cfg.github.lookbackHours,
     maxProjects: cfg.github.maxProjects,
+    minStars: cfg.github.minStars,
     queries: cfg.github.queries,
     now: windowNow,
     ...stages.fetch,
@@ -557,11 +558,12 @@ export async function runPipeline(
   });
 
   for (const dropped of fetchResult.dropped) {
-    logger.info('fetch: dropped by the project limit', {
-      id: dropped.id,
-      title: dropped.title,
+    logger.info('prefilter: dropped', {
+      id: dropped.entry.id,
+      title: dropped.entry.title,
+      reason: dropped.reason,
     });
-    builder.add(projectEntry(dropped, 'skipped', 'fetch: max-projects limit'));
+    builder.add(projectEntry(dropped.entry, 'skipped', dropped.reason));
   }
 
   for (const error of fetchResult.errors) {

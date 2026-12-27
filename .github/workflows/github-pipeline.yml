@@ -35,6 +35,10 @@ on:
         description: 'Max projects to process (0 = no limit)'
         type: string
         default: '0'
+      min_stars:
+        description: 'Min repository stars, 0 = prefilter off'
+        type: string
+        default: '10'
       queries:
         description: 'Semicolon-separated keyword queries (empty = built-in defaults)'
         type: string
@@ -153,6 +157,7 @@ jobs:
       GITHUB_BATCH_SIZE: ${{ vars.GITHUB_BATCH_SIZE }}
       # Manual dispatch inputs override the repository variables.
       GITHUB_MAX_PROJECTS: ${{ github.event.inputs.max_projects || vars.GITHUB_MAX_PROJECTS }}
+      GITHUB_MIN_STARS: ${{ github.event.inputs.min_stars || vars.GITHUB_MIN_STARS || '10' }}
       GITHUB_DRY_RUN: ${{ github.event.inputs.dry_run || vars.GITHUB_DRY_RUN }}
       GITHUB_MODE: ${{ github.event.inputs.mode || vars.GITHUB_MODE || 'review' }}
       # --- Pull request ---
@@ -244,6 +249,7 @@ jobs:
           IN_DRY_RUN: ${{ github.event.inputs.dry_run }}
           IN_LOOKBACK_HOURS: ${{ github.event.inputs.lookback_hours }}
           IN_MAX_PROJECTS: ${{ github.event.inputs.max_projects }}
+          IN_MIN_STARS: ${{ github.event.inputs.min_stars }}
           IN_QUERIES: ${{ github.event.inputs.queries }}
           IN_BATCH_SIZE: ${{ github.event.inputs.batch_size }}
           IN_BACKEND: ${{ github.event.inputs.backend }}
@@ -272,6 +278,7 @@ jobs:
           add --mode "$IN_MODE"
           add --hours "$IN_LOOKBACK_HOURS"
           add --max-projects "$IN_MAX_PROJECTS"
+          add --min-stars "$IN_MIN_STARS"
           add --queries "$IN_QUERIES"
           add --batch-size "$IN_BATCH_SIZE"
           add --backend "$IN_BACKEND"
