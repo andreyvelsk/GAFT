@@ -100,6 +100,7 @@ export const TAG_VOCABULARY: Record<string, TagGroup> = {
   'tactics ogre': 'series',
   ff8: 'series',
   'paper mario': 'series',
+  'slay the spire': 'series',
   // specific game titles (sub-groups of a series)
   skyrim: 'series',
   morrowind: 'series',
