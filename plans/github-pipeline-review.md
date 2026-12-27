@@ -1,17 +1,16 @@
 # GitHub pipeline review
 
-> Pending: 3 · Approved: 1 · Rejected: 0
+> Pending: 2 · Approved: 1 · Rejected: 0
 
-## Pending (3)
+## Pending (2)
 
 - `1yn3z4l` — I built Heimdall — a free, open-source, no-root power/thermal & A/B benchmark app for Android handhelds (tested on Odin 2 Portal) — [source](https://www.reddit.com/r/AynThor/comments/1yn3z4l/i_built_heimdall_a_free_opensource_noroot/)
 - `1yn98pp` — AYN Thor (closed): CAD model, STL and 3D scan — [source](https://www.reddit.com/r/AynThor/comments/1yn98pp/ayn_thor_closed_cad_model_stl_and_3d_scan/)
-- `royal-leiru/evenwake` — evenwake — [source](https://github.com/Royal-Leiru/evenwake)
 
 To approve, comment on this pull request:
 
 ```
-/approved 1yn3z4l 1yn98pp royal-leiru/evenwake
+/approved 1yn3z4l 1yn98pp
 ```
 
 ## Approved (1)
