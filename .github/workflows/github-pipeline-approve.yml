@@ -1,0 +1,196 @@
+name: GitHub pipeline — approve repositories
+
+# Interactive companion to the GitHub pipeline. A user with write access to the
+# repository can comment `/approved <owner/repo> [<owner/repo> ...]` on the
+# pipeline pull request to run `match → category → create/update` for those
+# repositories and push the generated pages into the same pull request.
+# References may be separated by spaces and/or commas.
+#
+# The approval key is the `owner/repo` repository reference, because at the
+# review stage the real page slug is not known yet (it is produced by the
+# match agent).
+
+on:
+  issue_comment:
+    types: [created]
+
+# Needed to push the pull request branch and to post the confirmation comment.
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+# Share the pipeline's concurrency group so an approval never races a run that
+# is pushing to the same branch.
+concurrency:
+  group: github-pipeline
+  cancel-in-progress: false
+
+jobs:
+  approve:
+    # Only react to `/approved ...` comments left on pull requests.
+    if: |
+      github.event.issue.pull_request != null &&
+      startsWith(github.event.comment.body, '/approved')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # `gh` runs before actions/checkout, so it cannot infer the repository
+      # from a git remote — point it at the repository explicitly.
+      GH_REPO: ${{ github.repository }}
+      COMMENT_BODY: ${{ github.event.comment.body }}
+      COMMENTER: ${{ github.event.comment.user.login }}
+      PR_NUMBER: ${{ github.event.issue.number }}
+      # --- OpenRouter (secret) ---
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      # --- Non-secret configuration (Repository variables) ---
+      # Empty values fall back to the defaults in shared/lib/constants.ts.
+      OPENROUTER_BASE_URL: ${{ vars.OPENROUTER_BASE_URL }}
+      OPENROUTER_DEFAULT_MODEL: ${{ vars.OPENROUTER_DEFAULT_MODEL }}
+      GITHUB_FILTER_MODEL: ${{ vars.GITHUB_FILTER_MODEL }}
+      GITHUB_MATCH_MODEL: ${{ vars.GITHUB_MATCH_MODEL }}
+      GITHUB_CREATE_MODEL: ${{ vars.GITHUB_CREATE_MODEL }}
+      GITHUB_UPDATE_MODEL: ${{ vars.GITHUB_UPDATE_MODEL }}
+      GITHUB_CATEGORY_MODEL: ${{ vars.GITHUB_CATEGORY_MODEL }}
+      GITHUB_LOOKBACK_HOURS: ${{ vars.GITHUB_LOOKBACK_HOURS }}
+      GITHUB_BATCH_SIZE: ${{ vars.GITHUB_BATCH_SIZE }}
+      # The `--approve` flag also enables approve mode; the env keeps the two in
+      # sync for the ledger/commit steps.
+      GITHUB_MODE: approve
+      # --- GitHub API (provided automatically by Actions) ---
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    steps:
+      - name: Verify the commenter can write to the repository
+        id: permission
+        run: |
+          # The collaborators permission endpoint returns admin/maintain/write/
+          # read/none (or 404 for non-collaborators, mapped to `none`).
+          permission="$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$COMMENTER/permission" --jq '.permission' 2>/dev/null || echo 'none')"
+          echo "Commenter '$COMMENTER' permission: $permission"
+          case "$permission" in
+            admin|maintain|write)
+              echo "allowed=true" >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "allowed=false" >> "$GITHUB_OUTPUT"
+              gh pr comment "$PR_NUMBER" --body "🚫 @$COMMENTER, only users with write access to this repository can run \`/approved\`."
+              ;;
+          esac
+
+      - name: Resolve the pull request
+        id: pr
+        if: steps.permission.outputs.allowed == 'true'
+        run: |
+          head_ref="$(gh pr view "$PR_NUMBER" --json headRefName --jq '.headRefName')"
+          head_repo="$(gh pr view "$PR_NUMBER" --json headRepository --jq '.headRepository.nameWithOwner')"
+          echo "head_ref=$head_ref" >> "$GITHUB_OUTPUT"
+
+          if [ "$head_repo" != "$GITHUB_REPOSITORY" ]; then
+            echo "::error::PR #$PR_NUMBER comes from a fork ($head_repo); refusing to act."
+            gh pr comment "$PR_NUMBER" --body "🚫 \`/approved\` only works on pull requests opened from this repository."
+            exit 1
+          fi
+
+      - name: Parse the command
+        id: cmd
+        if: steps.permission.outputs.allowed == 'true'
+        run: |
+          # Accept one or more `owner/repo` references, separated by spaces
+          # and/or commas: `/approved owner/one owner/two,owner/three`
+          first_line="$(printf '%s\n' "$COMMENT_BODY" | head -n 1)"
+          args="$(printf '%s' "$first_line" | sed -E 's/^[[:space:]]*\/approved[[:space:]]*//')"
+          refs="$(printf '%s' "$args" | tr ',' ' ' | tr -s '[:space:]' ' ' | xargs)"
+
+          if [ -z "$refs" ]; then
+            echo "::error::Missing repository reference(s) in the '/approved' command."
+            gh pr comment "$PR_NUMBER" --body "🚫 Usage: \`/approved <owner/repo> [<owner/repo> ...]\` — e.g. \`/approved codm2000/Boxxy\`. References may be separated by spaces or commas."
+            exit 1
+          fi
+
+          valid=""
+          invalid=""
+          for ref in $refs; do
+            if printf '%s' "$ref" | grep -Eq '^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$'; then
+              valid="$valid $ref"
+            else
+              invalid="$invalid $ref"
+            fi
+          done
+          valid="$(printf '%s' "$valid" | xargs)"
+
+          if [ -n "$invalid" ]; then
+            echo "::error::Invalid repository reference(s):$invalid"
+            gh pr comment "$PR_NUMBER" --body "🚫 Invalid repository reference(s): \`$(printf '%s' "$invalid" | xargs)\`. Use the \`owner/repo\` form."
+            exit 1
+          fi
+
+          echo "refs=$valid" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout the pull request branch
+        if: steps.permission.outputs.allowed == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.pr.outputs.head_ref }}
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        if: steps.permission.outputs.allowed == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          cache: yarn
+          cache-dependency-path: yarn.lock
+
+      - name: Install dependencies
+        if: steps.permission.outputs.allowed == 'true'
+        run: yarn install --frozen-lockfile
+
+      - name: Configure git user
+        if: steps.permission.outputs.allowed == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+      - name: Run the pipeline in approve mode
+        id: approve
+        if: steps.permission.outputs.allowed == 'true'
+        run: |
+          refs="${{ steps.cmd.outputs.refs }}"
+          echo "Approving repository reference(s): $refs"
+          npx tsx scripts/github-pipeline/index.ts --approve "$refs"
+
+      - name: Detect changes
+        id: changes
+        if: steps.permission.outputs.allowed == 'true'
+        run: |
+          # content/, public/, lib/tags.ts and the review ledger are committed;
+          # the run report is an artifact and is not pushed.
+          status="$(git status --porcelain content/ public/ lib/tags.ts plans/github-pipeline-review.json plans/github-pipeline-review.md)"
+          echo "git status (content/, public/, lib/tags.ts, review ledger):"
+          echo "${status:-<clean>}"
+          if [ -n "$status" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit and push
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          git add content/ public/ lib/tags.ts
+          for f in plans/github-pipeline-review.json plans/github-pipeline-review.md; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          git commit -m "chore(github): approve repositories ${{ steps.cmd.outputs.refs }}"
+          git push origin "HEAD:${{ steps.pr.outputs.head_ref }}"
+
+      - name: Confirm
+        if: steps.permission.outputs.allowed == 'true'
+        run: |
+          refs="${{ steps.cmd.outputs.refs }}"
+          if [ "${{ steps.changes.outputs.changed }}" = "true" ]; then
+            gh pr comment "$PR_NUMBER" --body "✅ Approved repository reference(s): \`$refs\`. The generated pages were pushed to this pull request."
+          else
+            gh pr comment "$PR_NUMBER" --body "ℹ️ Nothing to change for repository reference(s) \`$refs\` (no page was generated). Check the run log for details."
+          fi

@@ -19,6 +19,7 @@
     "convert:previews": "node scripts/convert-previews.js",
     "convert:previews:all": "node scripts/convert-previews.js --all",
     "reddit:pipeline": "tsx scripts/reddit-pipeline/index.ts",
+    "github:pipeline": "tsx scripts/github-pipeline/index.ts",
     "reddit:create": "tsx scripts/reddit-pipeline/scripts/manual-agents.ts create",
     "github:create": "tsx scripts/github-create.ts",
     "reddit:update": "tsx scripts/reddit-pipeline/scripts/manual-agents.ts update",

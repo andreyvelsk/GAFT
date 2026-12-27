@@ -94,9 +94,19 @@ jobs:
             exit 1
           fi
 
+          # Only react to the reddit pipeline's own automation branch; pull
+          # requests of the other pipelines (e.g. github-pipeline/auto) are
+          # left to their own workflows.
+          if [ "$head_ref" != "${{ vars.PR_BRANCH || 'reddit-pipeline/auto' }}" ]; then
+            echo "Not a reddit pipeline pull request (head: $head_ref); skipping."
+            echo "matched=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "matched=true" >> "$GITHUB_OUTPUT"
+
       - name: Parse the command
         id: cmd
-        if: steps.permission.outputs.allowed == 'true'
+        if: steps.pr.outputs.matched == 'true'
         run: |
           # Accept one or more Reddit post ids, separated by spaces and/or
           # commas: `/approved 1abc2d3 4ef5g6,7hi8j9`
@@ -130,14 +140,14 @@ jobs:
           echo "ids=$valid" >> "$GITHUB_OUTPUT"
 
       - name: Checkout the pull request branch
-        if: steps.permission.outputs.allowed == 'true'
+        if: steps.pr.outputs.matched == 'true'
         uses: actions/checkout@v4
         with:
           ref: ${{ steps.pr.outputs.head_ref }}
           fetch-depth: 0
 
       - name: Setup Node.js
-        if: steps.permission.outputs.allowed == 'true'
+        if: steps.pr.outputs.matched == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: 'lts/*'
@@ -145,18 +155,18 @@ jobs:
           cache-dependency-path: yarn.lock
 
       - name: Install dependencies
-        if: steps.permission.outputs.allowed == 'true'
+        if: steps.pr.outputs.matched == 'true'
         run: yarn install --frozen-lockfile
 
       - name: Configure git user
-        if: steps.permission.outputs.allowed == 'true'
+        if: steps.pr.outputs.matched == 'true'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 
       - name: Run the pipeline in approve mode
         id: approve
-        if: steps.permission.outputs.allowed == 'true'
+        if: steps.pr.outputs.matched == 'true'
         run: |
           ids="${{ steps.cmd.outputs.ids }}"
           echo "Approving post id(s): $ids"
@@ -164,7 +174,7 @@ jobs:
 
       - name: Detect changes
         id: changes
-        if: steps.permission.outputs.allowed == 'true'
+        if: steps.pr.outputs.matched == 'true'
         run: |
           # content/, public/, lib/tags.ts and the review ledger are committed;
           # the run report is an artifact and is not pushed.
@@ -188,7 +198,7 @@ jobs:
           git push origin "HEAD:${{ steps.pr.outputs.head_ref }}"
 
       - name: Confirm
-        if: steps.permission.outputs.allowed == 'true'
+        if: steps.pr.outputs.matched == 'true'
         run: |
           ids="${{ steps.cmd.outputs.ids }}"
           if [ "${{ steps.changes.outputs.changed }}" = "true" ]; then

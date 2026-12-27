@@ -1,0 +1,311 @@
+name: GitHub pipeline — reject page
+
+# Interactive companion to the GitHub pipeline. A user with write access to the
+# repository can comment `/reject <slug> [<slug> ...]` on the pipeline pull
+# request to undo the pipeline's changes for those pages: pages created by the
+# PR are deleted, while pages that already existed are reverted to the base
+# branch. Slugs may be separated by spaces and/or commas.
+#
+# No persistent denylist is required: the pipeline only discovers repositories
+# created within a fixed window (GITHUB_LOOKBACK_HOURS, default 24h) and runs
+# once a day, so a rejected repository is not part of the next run's selection
+# and the page is not re-created.
+
+on:
+  issue_comment:
+    types: [created]
+
+# Needed to push the pull request branch and to post the confirmation comment.
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+# Share the pipeline's concurrency group so a rejection never races a run that
+# is pushing to the same branch.
+concurrency:
+  group: github-pipeline
+  cancel-in-progress: false
+
+jobs:
+  reject:
+    # Only react to `/reject ...` comments left on pull requests.
+    if: |
+      github.event.issue.pull_request != null &&
+      startsWith(github.event.comment.body, '/reject')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # `gh` runs before actions/checkout, so it cannot infer the repository
+      # from a git remote — point it at the repository explicitly.
+      GH_REPO: ${{ github.repository }}
+      COMMENT_BODY: ${{ github.event.comment.body }}
+      COMMENTER: ${{ github.event.comment.user.login }}
+      PR_NUMBER: ${{ github.event.issue.number }}
+      # Automation branch of this pipeline; `/reject` on other pull requests
+      # (e.g. the reddit pipeline's) is left to the owning workflow.
+      PR_BRANCH: ${{ vars.GITHUB_PR_BRANCH || 'github-pipeline/auto' }}
+
+    steps:
+      - name: Verify the commenter can write to the repository
+        id: permission
+        run: |
+          # The collaborators permission endpoint returns admin/maintain/write/
+          # read/none (or 404 for non-collaborators, mapped to `none`).
+          permission="$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$COMMENTER/permission" --jq '.permission' 2>/dev/null || echo 'none')"
+          echo "Commenter '$COMMENTER' permission: $permission"
+          case "$permission" in
+            admin|maintain|write)
+              echo "allowed=true" >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "allowed=false" >> "$GITHUB_OUTPUT"
+              gh pr comment "$PR_NUMBER" --body "🚫 @$COMMENTER, only users with write access to this repository can run \`/reject\`."
+              ;;
+          esac
+
+      - name: Resolve the pull request
+        id: pr
+        if: steps.permission.outputs.allowed == 'true'
+        run: |
+          head_ref="$(gh pr view "$PR_NUMBER" --json headRefName --jq '.headRefName')"
+          head_repo="$(gh pr view "$PR_NUMBER" --json headRepository --jq '.headRepository.nameWithOwner')"
+          base_ref="$(gh pr view "$PR_NUMBER" --json baseRefName --jq '.baseRefName')"
+          echo "head_ref=$head_ref" >> "$GITHUB_OUTPUT"
+          echo "base_ref=$base_ref" >> "$GITHUB_OUTPUT"
+
+          if [ "$head_repo" != "$GITHUB_REPOSITORY" ]; then
+            echo "::error::PR #$PR_NUMBER comes from a fork ($head_repo); refusing to act."
+            gh pr comment "$PR_NUMBER" --body "🚫 \`/reject\` only works on pull requests opened from this repository."
+            exit 1
+          fi
+
+          if [ "$head_ref" != "$PR_BRANCH" ]; then
+            echo "Not a github pipeline pull request (head: $head_ref, expected: $PR_BRANCH); skipping."
+            echo "matched=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "matched=true" >> "$GITHUB_OUTPUT"
+
+      - name: Parse the command
+        id: cmd
+        if: steps.pr.outputs.matched == 'true'
+        run: |
+          # Accept one or more slugs, separated by spaces and/or commas:
+          #   /reject slug-one slug-two,slug-three
+          first_line="$(printf '%s\n' "$COMMENT_BODY" | head -n 1)"
+          args="$(printf '%s' "$first_line" | sed -E 's/^[[:space:]]*\/reject[[:space:]]*//')"
+          slugs="$(printf '%s' "$args" | tr ',' ' ' | tr -s '[:space:]' ' ' | xargs)"
+
+          if [ -z "$slugs" ]; then
+            echo "::error::Missing slug(s) in the '/reject' command."
+            gh pr comment "$PR_NUMBER" --body "🚫 Usage: \`/reject <slug> [<slug> ...]\` — e.g. \`/reject my-project another-project\`. Slugs may be separated by spaces or commas and must match \`^[a-z0-9][a-z0-9-]*$\`."
+            exit 1
+          fi
+
+          valid=""
+          invalid=""
+          for slug in $slugs; do
+            if printf '%s' "$slug" | grep -Eq '^[a-z0-9][a-z0-9-]*$'; then
+              valid="$valid $slug"
+            else
+              invalid="$invalid $slug"
+            fi
+          done
+          valid="$(printf '%s' "$valid" | xargs)"
+
+          if [ -n "$invalid" ]; then
+            echo "::error::Invalid slug(s):$invalid"
+            gh pr comment "$PR_NUMBER" --body "🚫 Invalid slug(s): \`$(printf '%s' "$invalid" | xargs)\`. Slugs must match \`^[a-z0-9][a-z0-9-]*$\`."
+            exit 1
+          fi
+
+          echo "slugs=$valid" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout the pull request branch
+        if: steps.pr.outputs.matched == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.pr.outputs.head_ref }}
+          fetch-depth: 0
+
+      - name: Configure git user
+        if: steps.pr.outputs.matched == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+      - name: Delete created pages and revert updated ones
+        id: remove
+        if: steps.pr.outputs.matched == 'true'
+        run: |
+          slugs="${{ steps.cmd.outputs.slugs }}"
+          base="${{ steps.pr.outputs.base_ref }}"
+          # Make sure the base branch is available locally for the comparison
+          # and the revert (checkout already fetched all history, this is a
+          # best-effort safety net).
+          git fetch --no-tags origin "$base" >/dev/null 2>&1 || true
+
+          removed=""
+          reverted=""
+          missing=""
+          for slug in $slugs; do
+            in_base=false
+            if git cat-file -e "origin/$base:content/$slug" 2>/dev/null || \
+               git cat-file -e "origin/$base:public/content/$slug" 2>/dev/null; then
+              in_base=true
+            fi
+
+            if [ "$in_base" = true ]; then
+              # The page already existed before this PR: revert it to the base
+              # branch state instead of deleting it. Remove the current files
+              # first so that files added by the PR (e.g. new screenshots) are
+              # dropped, then restore the base versions.
+              git rm -r --ignore-unmatch "content/$slug" "public/content/$slug" >/dev/null
+              for path in "content/$slug" "public/content/$slug"; do
+                if git cat-file -e "origin/$base:$path" 2>/dev/null; then
+                  git checkout "origin/$base" -- "$path"
+                fi
+              done
+              reverted="$reverted $slug"
+            elif [ -e "content/$slug" ] || [ -e "public/content/$slug" ]; then
+              # The page was created by this PR: delete it.
+              git rm -r --ignore-unmatch "content/$slug" "public/content/$slug" >/dev/null
+              removed="$removed $slug"
+            else
+              missing="$missing $slug"
+            fi
+          done
+          removed="$(printf '%s' "$removed" | xargs)"
+          reverted="$(printf '%s' "$reverted" | xargs)"
+          missing="$(printf '%s' "$missing" | xargs)"
+
+          echo "removed=$removed" >> "$GITHUB_OUTPUT"
+          echo "reverted=$reverted" >> "$GITHUB_OUTPUT"
+          echo "missing=$missing" >> "$GITHUB_OUTPUT"
+
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            if [ -n "$missing" ]; then
+              gh pr comment "$PR_NUMBER" --body "ℹ️ Nothing to change: no page found for slug(s) \`$missing\` in this pull request."
+            else
+              gh pr comment "$PR_NUMBER" --body "ℹ️ Nothing to change: the requested page(s) already match the base branch."
+            fi
+          fi
+
+      - name: Setup Node.js
+        if: steps.remove.outputs.changed == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          cache: yarn
+          cache-dependency-path: yarn.lock
+
+      - name: Install dependencies
+        if: steps.remove.outputs.changed == 'true'
+        run: yarn install --frozen-lockfile
+
+      - name: Mark rejected repositories in the review ledger
+        id: ledger
+        if: steps.remove.outputs.changed == 'true'
+        run: |
+          # The ledger is keyed by `owner/repo` reference, while `/reject`
+          # works with page slugs. Map the rolled-back slugs back to their
+          # ledger entries (an approved repository stores its slug) and mark
+          # them `rejected`.
+          if [ ! -f plans/github-pipeline-review.json ]; then
+            echo "No review ledger on this branch; nothing to mark."
+            echo "marked=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          slugs="${{ steps.remove.outputs.removed }} ${{ steps.remove.outputs.reverted }}"
+          script=".github-mark-rejected.ts"
+          marked_file=".github-marked.txt"
+          trap 'rm -f "$script" "$marked_file"' EXIT
+
+          cat > "$script" <<'EOF'
+          import { writeFile } from 'node:fs/promises';
+
+          import {
+            loadReviewLedger,
+            markReviewRejected,
+            saveReviewLedger,
+          } from './scripts/github-pipeline/pipeline/review';
+
+          const slugs = (process.env.REJECTED_SLUGS ?? '')
+            .split(/\s+/)
+            .filter((slug) => slug.length > 0);
+
+          let ledger = await loadReviewLedger();
+          const marked: string[] = [];
+          for (const project of ledger.posts) {
+            if (
+              project.slug !== undefined &&
+              project.status === 'approved' &&
+              slugs.includes(project.slug)
+            ) {
+              ledger = markReviewRejected(ledger, project.id);
+              marked.push(project.id);
+            }
+          }
+          await saveReviewLedger(ledger);
+          if (process.env.MARKED_FILE !== undefined) {
+            await writeFile(process.env.MARKED_FILE, marked.join(' '));
+          }
+          EOF
+
+          REJECTED_SLUGS="$slugs" MARKED_FILE="$marked_file" npx tsx "$script"
+          marked="$(cat "$marked_file" 2>/dev/null || true)"
+          echo "marked=$marked" >> "$GITHUB_OUTPUT"
+
+      - name: Commit and push
+        if: steps.remove.outputs.changed == 'true'
+        run: |
+          removed="${{ steps.remove.outputs.removed }}"
+          reverted="${{ steps.remove.outputs.reverted }}"
+          message="chore(github): reject pages"
+          if [ -n "$removed" ]; then
+            message="$message; removed $removed"
+          fi
+          if [ -n "$reverted" ]; then
+            message="$message; reverted $reverted"
+          fi
+          for f in plans/github-pipeline-review.json plans/github-pipeline-review.md; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          git commit -m "$message"
+          git push origin "HEAD:${{ steps.pr.outputs.head_ref }}"
+
+      - name: Confirm
+        if: steps.remove.outputs.changed == 'true'
+        run: |
+          removed="${{ steps.remove.outputs.removed }}"
+          reverted="${{ steps.remove.outputs.reverted }}"
+          missing="${{ steps.remove.outputs.missing }}"
+          marked="${{ steps.ledger.outputs.marked }}"
+          message=""
+          if [ -n "$removed" ]; then
+            message="🗑️ Deleted created page(s): \`$removed\` (both \`content/<slug>\` and \`public/content/<slug>\`)."
+          fi
+          if [ -n "$reverted" ]; then
+            if [ -n "$message" ]; then
+              message="$message"$'\n\n'
+            fi
+            message="${message}↩️ Reverted updated page(s) to the base branch: \`$reverted\`."
+          fi
+          if [ -n "$missing" ]; then
+            if [ -n "$message" ]; then
+              message="$message"$'\n\n'
+            fi
+            message="${message}ℹ️ Not found and skipped: \`$missing\`."
+          fi
+          if [ -n "$marked" ]; then
+            if [ -n "$message" ]; then
+              message="$message"$'\n\n'
+            fi
+            message="${message}📝 Marked repository reference(s) \`$marked\` as \`rejected\` in the review ledger."
+          fi
+          gh pr comment "$PR_NUMBER" --body "$message"

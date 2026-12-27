@@ -76,9 +76,19 @@ jobs:
             exit 1
           fi
 
+          # Only react to the reddit pipeline's own automation branch; pull
+          # requests of the other pipelines (e.g. github-pipeline/auto) are
+          # left to their own workflows.
+          if [ "$head_ref" != "${{ vars.PR_BRANCH || 'reddit-pipeline/auto' }}" ]; then
+            echo "Not a reddit pipeline pull request (head: $head_ref); skipping."
+            echo "matched=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "matched=true" >> "$GITHUB_OUTPUT"
+
       - name: Parse the command
         id: cmd
-        if: steps.permission.outputs.allowed == 'true'
+        if: steps.pr.outputs.matched == 'true'
         run: |
           # Accept one or more slugs, separated by spaces and/or commas:
           #   /reject slug-one slug-two,slug-three
@@ -112,21 +122,21 @@ jobs:
           echo "slugs=$valid" >> "$GITHUB_OUTPUT"
 
       - name: Checkout the pull request branch
-        if: steps.permission.outputs.allowed == 'true'
+        if: steps.pr.outputs.matched == 'true'
         uses: actions/checkout@v4
         with:
           ref: ${{ steps.pr.outputs.head_ref }}
           fetch-depth: 0
 
       - name: Configure git user
-        if: steps.permission.outputs.allowed == 'true'
+        if: steps.pr.outputs.matched == 'true'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 
       - name: Delete created pages and revert updated ones
         id: remove
-        if: steps.permission.outputs.allowed == 'true'
+        if: steps.pr.outputs.matched == 'true'
         run: |
           slugs="${{ steps.cmd.outputs.slugs }}"
           base="${{ steps.pr.outputs.base_ref }}"
