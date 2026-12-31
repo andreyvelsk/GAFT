@@ -8,6 +8,8 @@ project_page: "https://github.com/SirTobyGirl/ICO-Dual-Screen"
 media:
   - type: "image"
     url: "/content/ico-dual-screen/preview.webp"
+  - type: "video"
+    url: "https://www.youtube.com/watch?v=bBO2z_EC8c0"
   - type: "image"
     url: "/content/ico-dual-screen/courtyard.webp"
 tags:
