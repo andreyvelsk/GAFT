@@ -11,7 +11,9 @@ tags:
   - port
   - touch controls
 generated: "ai"
-media: []
+media:
+  - type: "image"
+    url: "https://raw.githubusercontent.com/ocarina-of-code/link-to-the-past-2d-hd-for-android/refs/heads/main/docs/screenshots/thor-overworld-rain.png"
 source: "https://github.com/ocarina-of-code/link-to-the-past-2d-hd-for-android"
 project_page: "https://github.com/ocarina-of-code/link-to-the-past-2d-hd-for-android"
 ---
